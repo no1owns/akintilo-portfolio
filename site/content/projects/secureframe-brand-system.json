@@ -1,0 +1,286 @@
+{
+  "slug": "secureframe-brand-system",
+  "title": "Secureframe Brand System",
+  "category": "Brand Systems",
+  "order": 27,
+  "published": true,
+  "company": "Secureframe",
+  "role": "Principal Designer (Brand Systems and Growth)",
+  "summary": "Brand and website updates for Secureframe, built with an outside rebrand agency and extended into a Canva-based system the marketing team could run on their own.",
+  "overview": "Secureframe helps companies manage security and compliance. I led the brand and website updates, working with an outside agency on the rebrand. My part was figuring out how the identity would work day to day, from a social post to a page explaining the product.",
+  "projectBrief": {
+    "context": "Secureframe needed its rebrand to hold up in daily marketing use, not just on the website and in the brand guidelines.",
+    "challenge": "The identity had to flex across marketing, social, sales enablement, and print, working as well on a single social post as on a full product page.",
+    "contribution": "I led the brand and website updates for Secureframe, working with an outside agency on the rebrand, and figured out how the new identity would work day to day across the team's output.",
+    "approach": "I set up the brand in Canva and built templates the marketing team could adapt on their own, with room to vary headlines, photography, and layouts without needing a designer for every asset.",
+    "outcome": "Ad hoc design requests dropped by 40% once the marketing team had templates to work from."
+  },
+  "outcomes": [
+    {
+      "value": "40%",
+      "label": "Drop in ad hoc design requests after rolling out Canva templates"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-02.webp",
+      "alt": "The Secureframe wordmark centered on a dark navy gradient background",
+      "caption": "",
+      "width": "full",
+      "spacing": "regular"
+    },
+    {
+      "type": "sectionHeading",
+      "title": "The identity",
+      "overview": "The curves of the Secureframe mark gave us a graphic element we could use at almost any size. You can see it behind the wordmark and across the campaign banners.",
+      "spacing": "generous"
+    },
+    {
+      "type": "image",
+      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-03.webp",
+      "alt": "Three variations of the Secureframe S-mark from the brand guidelines, labeled Handshake, Integration, and Speed",
+      "caption": "",
+      "width": "full",
+      "spacing": "regular"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-04.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "A construction diagram of the Secureframe mark showing balanced positive and negative space, circular repetition, and its square form",
+          "caption": ""
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-05.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "A clear space diagram showing the minimum breathing room required around the Secureframe mark",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-06.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "A pie chart showing the relative usage of the Secureframe color palette: ink, greige, white, green, and secondary colors",
+          "caption": ""
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-07.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "A grid of color combinations for the Secureframe mark across the brand's primary and secondary palette",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-08.webp",
+      "alt": "The Secureframe mark and palette in use on a \"Total compliance. World class expertise.\" campaign layout",
+      "caption": "",
+      "width": "full",
+      "spacing": "regular"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-09.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "Secureframe social profile mockups: the LinkedIn company page and an X profile, both using the green S-mark",
+          "caption": ""
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-10.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "A mockup of the Secureframe LinkedIn company page with a custom banner reading \"Unlock growth with continuous security and privacy compliance\"",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Marketing applications",
+      "overview": "I set up the brand in Canva and built templates the marketing team could adapt on their own. That gave them room to try different headlines, photography and layouts. Ad hoc design requests dropped by 40%.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-16.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "A Canva template square titled \"Processing Integrity,\" explaining a SOC 2 Trust Service Criteria",
+          "caption": ""
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-17.webp",
+          "width": 1350,
+          "height": 1350,
+          "alt": "A Canva ad template reading \"Save 100s of hours on security compliance\" with a \"Book your personalized demo\" call to action",
+          "caption": ""
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-18.webp",
+          "width": 1350,
+          "height": 1350,
+          "alt": "A Canva template titled \"Benefits of RFP software,\" listing faster response times, improved accuracy, and greater team efficiency",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "One message, different formats",
+      "overview": "Some placements had room for little more than a headline. In others, I could show what tracking compliance looked like inside Secureframe.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "uniform",
+      "columns": "2",
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-19.webp",
+          "width": 900,
+          "height": 470,
+          "alt": "A dark campaign graphic reading \"Automate compliance with Secureframe AI,\" alongside a G2 Leader Winter 2023 badge",
+          "caption": ""
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-21.webp",
+          "width": 830,
+          "height": 312,
+          "alt": "A \"Build trust. Unlock growth.\" headline on a dark Secureframe campaign background",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "uniform",
+      "columns": "2",
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-22.webp",
+          "width": 1200,
+          "height": 630,
+          "alt": "A \"Build trust. Unlock growth.\" campaign layout showing compliance-standard progress indicators for SOC 2 and HIPAA",
+          "caption": ""
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-23.webp",
+          "width": 1200,
+          "height": 630,
+          "alt": "A \"Build trust. Unlock growth.\" campaign layout showing an expert chat prompt alongside compliance-standard details",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-20.webp",
+          "width": 1872,
+          "height": 320,
+          "alt": "A panoramic \"Automate compliance. Improve security. Reduce risk.\" banner listing SOC 2, ISO 27001, HIPAA, PCI DSS, CCPA, and GDPR",
+          "caption": "",
+          "reviewedRatio": true
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Physical applications",
+      "spacing": "generous"
+    },
+    {
+      "type": "image",
+      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-11.webp",
+      "alt": "The Secureframe wordmark on a dark, curved gradient background, used as a section transition",
+      "caption": "",
+      "width": "full",
+      "spacing": "regular"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-12.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "Mockups of a black cap and a t-shirt, both printed with the green Secureframe mark",
+          "caption": ""
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-14.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "A mockup of a white insulated water bottle etched with the Secureframe mark",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-13.webp",
+      "alt": "A mockup of two framed Secureframe posters displayed side by side on a textured wall",
+      "caption": "",
+      "width": "full",
+      "spacing": "regular"
+    },
+    {
+      "type": "image",
+      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-15.webp",
+      "alt": "A mockup of Secureframe ads displayed across a transit shelter's poster panels and digital screen",
+      "caption": "",
+      "width": "full",
+      "spacing": "regular"
+    }
+  ],
+  "cover": "/media/secureframe/secureframe-brand-system/secureframe-brand-hero.webp",
+  "coverAlt": "A desk mockup of the Secureframe website homepage shown on a desktop monitor and a tablet",
+  "coverPosition": "center",
+  "cardImage": "/media/secureframe/secureframe-brand-system/secureframe-brand-02.webp",
+  "cardImageAlt": "The Secureframe wordmark centered on a dark navy gradient background",
+  "socialImage": "/media/secureframe/secureframe-brand-system/secureframe-brand-02.webp",
+  "featured": false,
+  "relatedSlugs": ["brand-systems-and-web-performance", "linx-security", "ai-assisted-design-systems"],
+  "companyFolder": "secureframe",
+  "collection": "secureframe"
+}
