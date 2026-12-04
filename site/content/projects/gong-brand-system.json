@@ -18,22 +18,19 @@
   "outcomes": [],
   "blocks": [
     {
+      "type": "sectionHeading",
+      "title": "Reveal Podcast",
+      "spacing": "generous"
+    },
+    {
       "type": "gallery",
       "title": "",
       "spacing": "regular",
       "layout": "bento",
       "images": [
         {
-          "image": "/media/gong/gong-brand-system/gong-brand-21.webp",
-          "size": "feature",
-          "width": 1200,
-          "height": 628,
-          "alt": "A \"Reveal: The Revenue Intelligence Podcast\" episode card featuring guest Jane Kim, CRO of CircleCI",
-          "caption": ""
-        },
-        {
           "image": "/media/gong/gong-brand-system/gong-brand-22.webp",
-          "size": "square",
+          "size": "feature",
           "width": 600,
           "height": 600,
           "alt": "A square guest portrait of Jane Kim for the Reveal podcast series",
@@ -59,7 +56,7 @@
     },
     {
       "type": "sectionHeading",
-      "title": "Sales conversations",
+      "title": "Sales Conversations",
       "overview": "Gong's research often compared what top reps did differently. I used yellow and red to make the differences easy to follow from one chart to the next.",
       "spacing": "generous"
     },
@@ -124,6 +121,85 @@
         }
       ],
       "separate": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Pricing and Negotiation",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-33.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research chart on pricing conversations, shown as a line chart",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-34.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "The same Gong pricing research shown as a bar chart, for direct comparison with the line treatment",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-30.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research chart on negotiation conversations, shown as a line chart",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-29.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "The same Gong negotiation research shown as a bar chart, for direct comparison with the line treatment",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-31.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research chart on how close dates affect deal outcomes",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-32.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research chart on which value topics come up in winning sales conversations",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Holding Your Tongue?",
+      "spacing": "generous"
     },
     {
       "type": "gallery",
@@ -238,73 +314,9 @@
       "separate": true
     },
     {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "images": [
-        {
-          "image": "/media/gong/gong-brand-system/gong-brand-33.webp",
-          "width": 1200,
-          "height": 628,
-          "alt": "A Gong research chart on pricing conversations, shown as a line chart",
-          "caption": ""
-        },
-        {
-          "image": "/media/gong/gong-brand-system/gong-brand-34.webp",
-          "width": 1200,
-          "height": 628,
-          "alt": "The same Gong pricing research shown as a bar chart, for direct comparison with the line treatment",
-          "caption": ""
-        }
-      ],
-      "separate": true
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "images": [
-        {
-          "image": "/media/gong/gong-brand-system/gong-brand-30.webp",
-          "width": 1200,
-          "height": 628,
-          "alt": "A Gong research chart on negotiation conversations, shown as a line chart",
-          "caption": ""
-        },
-        {
-          "image": "/media/gong/gong-brand-system/gong-brand-29.webp",
-          "width": 1200,
-          "height": 628,
-          "alt": "The same Gong negotiation research shown as a bar chart, for direct comparison with the line treatment",
-          "caption": ""
-        }
-      ],
-      "separate": true
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "images": [
-        {
-          "image": "/media/gong/gong-brand-system/gong-brand-31.webp",
-          "width": 1200,
-          "height": 628,
-          "alt": "A Gong research chart on how close dates affect deal outcomes",
-          "caption": ""
-        },
-        {
-          "image": "/media/gong/gong-brand-system/gong-brand-32.webp",
-          "width": 1200,
-          "height": 628,
-          "alt": "A Gong research chart on which value topics come up in winning sales conversations",
-          "caption": ""
-        }
-      ],
-      "separate": true
+      "type": "sectionHeading",
+      "title": "Guides and Print",
+      "spacing": "generous"
     },
     {
       "type": "gallery",
