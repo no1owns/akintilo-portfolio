@@ -28,7 +28,7 @@ try{
   if(settings.siteUrl&&!unlistedRoutes.includes(route)){
     const canonical=new URL('/'+route,settings.siteUrl).href;
     meta+=`<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">`;
-    const coverSrc=p?.cover||col?.cover||exp?.cover;
+    const coverSrc=p?.socialImage||p?.cover||col?.cover||exp?.cover;
     const coverUrl=coverSrc?new URL(coverSrc,settings.siteUrl).href:null;
     if(coverUrl)meta+=`<meta property="og:image" content="${escape(coverUrl)}">`;
     meta+=`<meta name="twitter:card" content="${coverUrl?'summary_large_image':'summary'}"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(desc)}">`;
