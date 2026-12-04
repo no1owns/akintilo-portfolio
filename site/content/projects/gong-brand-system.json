@@ -1,0 +1,359 @@
+{
+  "slug": "gong-brand-system",
+  "title": "Gong Brand System",
+  "category": "Brand Systems",
+  "order": 28,
+  "published": true,
+  "company": "Gong",
+  "role": "Campaign Design, Forge HQ",
+  "summary": "Campaign graphics, guides, and webinar slides applying Gong's existing brand system to its own sales research, through Forge HQ.",
+  "overview": "Over several years, I designed campaign graphics, guides and webinar slides for Gong through Forge HQ. A lot of the work started with a question about how people sell. My job was to make the answer easy to spot, even in a chart someone might only glance at.",
+  "projectBrief": {
+    "context": "Gong already had its own brand identity and a large body of sales-conversation research. The ongoing need was campaign graphics, guides, and webinar slides that put that identity and data to work on new topics.",
+    "challenge": "Much of the material was data-driven, and each new chart or finding had to read clearly at a glance while staying consistent with Gong's existing look.",
+    "contribution": "Through Forge HQ, I designed campaign graphics, guides, and webinar slides for Gong across several years, applying its existing brand system to new research and formats.",
+    "approach": "I worked within Gong's established color system, using yellow and red consistently so comparisons were easy to follow from one chart to the next, regardless of the underlying topic.",
+    "outcome": "The work gave Gong a consistent way to present new research and formats, from a single social post to a full guide, within its existing identity."
+  },
+  "outcomes": [],
+  "blocks": [
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "bento",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-21.webp",
+          "size": "feature",
+          "width": 1200,
+          "height": 628,
+          "alt": "A \"Reveal: The Revenue Intelligence Podcast\" episode card featuring guest Jane Kim, CRO of CircleCI",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-22.webp",
+          "size": "square",
+          "width": 600,
+          "height": 600,
+          "alt": "A square guest portrait of Jane Kim for the Reveal podcast series",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-23.webp",
+          "size": "square",
+          "width": 710,
+          "height": 558,
+          "alt": "The Reveal podcast logo lockup on a dark purple background",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-18.webp",
+          "size": "wide",
+          "width": 2024,
+          "height": 750,
+          "alt": "A wide banner adaptation of the Reveal podcast artwork, pairing the guest photo with the show logo",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Sales conversations",
+      "overview": "Gong's research often compared what top reps did differently. I used yellow and red to make the differences easy to follow from one chart to the next.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-04.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research scatterplot titled \"Effect of Rep Company Pitch Duration,\" plotting win probability in yellow against how long reps spent pitching their own company",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-07.webp",
+          "width": 1201,
+          "height": 628,
+          "alt": "A Gong research chart on buyer questions during sales calls, in the brand's yellow-and-red color system",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-06.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong bar chart titled \"Average Sentiment Score,\" comparing won and lost deals in red and yellow",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-08.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research chart on business-level discussion during sales calls",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-09.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research chart on technical discussion during sales calls, paired directly with the business-discussion chart for comparison",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-14.webp",
+          "width": 1201,
+          "height": 702,
+          "alt": "A Gong webinar slide titled \"Holding your tongue?\" with a censored swear-word graphic (\"#$%@&!!\") and the brand's research on profanity in sales calls",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-12.webp",
+          "width": 1202,
+          "height": 495,
+          "alt": "A Gong research chart on language choices and win rates",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-13.webp",
+          "width": 1203,
+          "height": 687,
+          "alt": "A Gong research chart comparing prospect and rep language patterns",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-11.webp",
+          "width": 1203,
+          "height": 307,
+          "alt": "A thin Gong research strip listing the most common words in sales calls",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Product Partner",
+      "overview": "The Product Partner invitation had to fit a compact placement and a banner six times as wide as it was tall. I kept the headline and illustration together and changed how the copy wrapped.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "width": "two-thirds",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-25.webp",
+          "width": 730,
+          "height": 366,
+          "alt": "An invitation graphic for Gong's Product Partner program, in a compact format",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "width": "five-sixths",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-26.webp",
+          "width": 768,
+          "height": 192,
+          "alt": "A thin banner strip inviting customers to join Gong's Product Partner program",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-24.webp",
+          "width": 2880,
+          "height": 480,
+          "alt": "A wide masthead banner reading \"Become a Product Partner: Customers Only, Influence our Roadmap,\" with Gong's illustrated characters",
+          "caption": "",
+          "reviewedRatio": true
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-33.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research chart on pricing conversations, shown as a line chart",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-34.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "The same Gong pricing research shown as a bar chart, for direct comparison with the line treatment",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-30.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research chart on negotiation conversations, shown as a line chart",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-29.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "The same Gong negotiation research shown as a bar chart, for direct comparison with the line treatment",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-31.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research chart on how close dates affect deal outcomes",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-32.webp",
+          "width": 1200,
+          "height": 628,
+          "alt": "A Gong research chart on which value topics come up in winning sales conversations",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-03.webp",
+          "width": 3166,
+          "height": 4096,
+          "alt": "The front page of Gong's \"Discovery Call Cheat Sheet,\" a research-based guide to running better discovery calls",
+          "caption": ""
+        },
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-02.webp",
+          "width": 3166,
+          "height": 4096,
+          "alt": "The reverse page of Gong's \"Discovery Call Cheat Sheet\" guide",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "images": [
+        {
+          "image": "/media/gong/gong-brand-system/gong-brand-01.webp",
+          "width": 1500,
+          "height": 1125,
+          "alt": "A printed mockup of a separate Gong and Citrix co-branded user guide, shown open and closed on a tabletop",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    }
+  ],
+  "cover": "/media/gong/gong-brand-system/gong-brand-21.webp",
+  "coverAlt": "A \"Reveal: The Revenue Intelligence Podcast\" episode card featuring guest Jane Kim, CRO of CircleCI, on Gong's red-and-purple brand background",
+  "coverPosition": "center",
+  "featured": false,
+  "relatedSlugs": [
+    "brand-systems-and-web-performance",
+    "secureframe-brand-system",
+    "linx-security"
+  ],
+  "companyFolder": "gong"
+}
