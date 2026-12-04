@@ -279,7 +279,7 @@
   "cardImage": "/media/secureframe/secureframe-brand-system/secureframe-brand-02.webp",
   "cardImageAlt": "The Secureframe wordmark centered on a dark navy gradient background",
   "socialImage": "/media/secureframe/secureframe-brand-system/secureframe-brand-02.webp",
-  "featured": false,
+  "featured": true,
   "relatedSlugs": ["brand-systems-and-web-performance", "linx-security", "ai-assisted-design-systems"],
   "companyFolder": "secureframe",
   "collection": "secureframe"
