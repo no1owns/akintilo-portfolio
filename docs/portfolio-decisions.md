@@ -2,6 +2,26 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-05 (third pass) — MongoDB Events centered on World 2017
+
+**Decision:** `mongodb-events` keeps its route, title, Events and Environments category, order, MongoDB collection, company, role and summary. The project brief is replaced with the brief's narrative, and the page is centered on MongoDB World 2017.
+
+- **No World stage photograph exists in the repo**, so per the brief the Chicago opener film is the hero. A verified frame of the film (Cloud Gate with the World '17 mark and #MDBW17) is its poster, card image and share image. Because the opener is the hero, it isn't repeated in the films section.
+- **World 2017 guide.** Eight boards were exported from the Figma Events page: logo, primary and secondary colors, patterns, notebook, lanyards, desktop site and mobile site. Their source is the guide named `mongodb-world-2017-guide`. The secondary palette is included because the red Press badge comes from it. The email-style board was not needed.
+- **Films.** "Cube Reveal" and "For Giant Ideas" are a click-to-play pair with distinct posters taken from each film. None of the three films has an audio track.
+- **Speakers.** No clearly attributed speaker image exists, so the speakers copy sits as text before the film pair, and that heading is omitted.
+- **World 2018.** The six World '18 brand manual pages are a different year, so they are kept under their own "MongoDB World 2018" label.
+- **AWS re:Invent.** The section uses the booth render (© 2017 T3 Expo, dated 10/02/17) and the built-booth photo. The same booth appears in CRN's "15 Sights and Scenes From AWS re:Invent 2017".
+- **Not on the page.** The CRN screenshot stays as evidence only. The touchscreen-wall photo has no identifiable event, and the booth sketch would be a third re:Invent image, so neither is shown. The duplicated sketch (formerly the hero and the first gallery image) is gone. All files are kept.
+
+New opt-in options. None changes pages that don't use them:
+
+- **`coverVideo` on a project** plays a film in the hero, with the cover image as its poster. It autoplays muted and looping unless the visitor prefers reduced motion, and its controls always show.
+- **`caption` on a justified gallery** adds a visible caption under the whole gallery.
+- **The `videoPair` block** shows two videos side by side, stacked below 900px.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code. The CMS editor exposes each option.
+
 ## 2026-12-05 (second pass) — Dream Big rebuild; more opt-in gallery options
 
 **Decision:** `dream-big` keeps its route, title, category, order, collection, company, role and summary. The five-part project brief is replaced with the brief's short narrative in two sections: "A portrait made of smaller pieces" and "A different take on the same idea".

@@ -114,6 +114,11 @@
 .lightbox-close:hover,.lightbox-prev:hover,.lightbox-next:hover{opacity:1}
 .lightbox-close:focus-visible,.lightbox-prev:focus-visible,.lightbox-next:focus-visible{outline:3px solid var(--focus);outline-offset:2px;opacity:1}
 @media(max-width:560px){.lightbox-prev,.lightbox-next{font-size:1.5rem;padding:8px}}
+/* Opt-in video pair (2026-12): two films side by side, stacked in reading order below 900px. */
+.video-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+@media(max-width:900px){.video-pair{grid-template-columns:1fr}}
+/* Opt-in hero film (coverVideo, 2026-12): keep 16:9 at the hero width despite its width/height attributes. */
+.project-hero .hero-video{height:auto}
 /* Opt-in viewerPan (2026-12): on phones the viewer shows a very wide image at up to its
    native height, panned sideways, instead of shrinking it to the screen width. */
 @media(max-width:560px){.lightbox-figure.pan-x{width:100%;overflow-x:auto;align-items:flex-start;overscroll-behavior-x:contain}.lightbox-figure.pan-x .lightbox-img{max-width:none;width:auto;height:auto;max-height:60vh}}
