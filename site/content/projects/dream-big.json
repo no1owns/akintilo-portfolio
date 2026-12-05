@@ -7,104 +7,120 @@
   "company": "MongoDB",
   "role": "Creative Director",
   "summary": "A MongoDB product launch experience connecting the venue, technical presentations, and supporting creative.",
-  "overview": "I directed the brand and creative for MongoDB's Dream Big launch experience in San Francisco. Working with technical presenters, marketing partners, and production teams, I connected the product story across the venue and presentation design.",
+  "overview": "I directed the creative for MongoDB’s Dream Big launch in San Francisco. We built the campaign around portraits of inventors and thinkers.\n\nI worked with technical presenters, marketing partners and the production team on the venue and the presentations.",
   "outcomes": [],
-  "projectBrief": {
-    "context": "MongoDB's Dream Big event introduced a product story to a live audience in San Francisco.",
-    "challenge": "The technical narrative needed to stay clear and engaging as it moved between the physical environment and on-stage presentation.",
-    "contribution": "I directed the event brand and creative, working with technical presenters, marketing partners, and production teams.",
-    "approach": "I aligned environmental graphics, stage presentation design, and supporting launch assets around one visual and narrative direction.",
-    "outcome": "The event delivered a connected launch experience across the venue, technical presentation, and supporting creative."
-  },
   "blocks": [
     {
-      "type": "gallery",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/dream-big/06e24ed91089e549.webp",
-          "width": 1920,
-          "height": 3202,
-          "alt": "A \"Dream Big, Build Tomorrow\" MongoDB campaign billboard mounted above a Los Angeles storefront, showing a forest-and-branches double-exposure portrait in profile",
-          "caption": ""
-        }
-      ],
-      "layout": "justified"
+      "type": "sectionHeading",
+      "title": "A portrait made of smaller pieces",
+      "overview": "From a distance, you see a familiar profile. Up close, you can start to follow the lines that make up the face.",
+      "spacing": "generous"
     },
     {
       "type": "gallery",
       "title": "",
-      "columns": "2",
       "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "stackOnPhone": true,
       "images": [
         {
-          "image": "/media/mongodb/dream-big/00baddead56745b6.webp",
-          "width": 1920,
-          "height": 1920,
-          "alt": "A \"Dream Big, Build Tomorrow\" campaign graphic: a forest-and-branches double-exposure portrait in profile beside the headline treatment",
+          "image": "/media/mongodb/dream-big/5b707012ec55ead5.webp",
+          "width": 1000,
+          "height": 1000,
+          "alt": "“Dream Big, Build Tomorrow” layout: a man’s profile built from forest and branch imagery beside the headline, placeholder Latin body text and the “For Giant Ideas, MongoDB” lockup.",
           "caption": ""
         },
         {
-          "image": "/media/mongodb/dream-big/c8aa966d61b9b1e9.webp",
-          "width": 1920,
-          "height": 1920,
-          "alt": "A \"Dream Big\" campaign graphic showing four forest-double-exposure portrait silhouettes in a row beside the MongoDB wordmark",
+          "image": "/media/mongodb/dream-big/dream-big-portrait-linework-detail.webp",
+          "width": 840,
+          "height": 1120,
+          "alt": "Close detail of the same profile: branches and autumn leaves forming the forehead, eye, nose and lips against the white background.",
           "caption": ""
         }
       ],
-      "layout": "justified"
+      "separate": true
     },
     {
       "type": "gallery",
       "title": "",
-      "columns": "1",
       "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/mongodb/dream-big/e38d443e4a73f868.webp",
           "width": 1550,
           "height": 500,
-          "alt": "A wide \"Dream Big, Build Tomorrow\" banner showing the same four-portrait silhouette lineup beside the MongoDB logo",
-          "caption": ""
+          "alt": "Wide “Dream Big, Build Tomorrow” strip lining up four portraits built from forest imagery, ending with the man in profile, beside the MongoDB logo.",
+          "caption": "",
+          "viewerPan": true
         }
       ],
-      "layout": "justified"
+      "separate": true
     },
     {
       "type": "gallery",
       "title": "",
-      "columns": "2",
       "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "width": "two-thirds",
       "images": [
+        {
+          "image": "/media/mongodb/dream-big/00baddead56745b6.webp",
+          "width": 1920,
+          "height": 1920,
+          "alt": "“Dream Big, Build Tomorrow” portrait of a woman speaking into a microphone, built from forest and branch imagery. She is the third face in the strip above.",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "A different take on the same idea",
+      "overview": "The portraits changed from one execution to the next. In the Einstein piece, a handful of green leaves carries the idea into the hashtag.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/dream-big/c32f9a74e8b4120f.webp",
+          "width": 1920,
+          "height": 1920,
+          "alt": "Dark “#DreamBig” artwork: a black-and-white portrait of Albert Einstein, with green leaves drifting up to the hashtag and the “For Giant Ideas, MongoDB” lockup.",
+          "caption": ""
+        },
+        {
+          "image": "/media/mongodb/dream-big/11a9284397ff494a.webp",
+          "width": 1600,
+          "height": 1600,
+          "alt": "The Einstein artwork set in a MongoDB Facebook post layout, with the line “Dream big and take the next leap. Join us at LaunchPad.”",
+          "caption": ""
+        },
         {
           "image": "/media/mongodb/dream-big/1f73cc3575048e13.webp",
           "width": 400,
           "height": 400,
-          "alt": "A \"#DreamBig\" campaign graphic featuring a black-and-white portrait of Steve Jobs inside a green ink-splatter frame, beside the \"For Giant Ideas, MongoDB\" lockup",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/dream-big/72d52c2ee3a05a1b.webp",
-          "width": 400,
-          "height": 400,
-          "alt": "A \"#DreamBig\" campaign graphic featuring a black-and-white portrait of Albert Einstein on a dark background, beside the \"For Giant Ideas, MongoDB\" lockup",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/dream-big/5b707012ec55ead5.webp",
-          "width": 1000,
-          "height": 1000,
-          "alt": "A \"Dream Big, Build Tomorrow\" campaign template: the forest-portrait silhouette beside placeholder body copy and the \"For Giant Ideas, MongoDB\" lockup",
-          "caption": ""
+          "alt": "Lighter “#DreamBig” artwork: a black-and-white portrait inside a green ink splash, with green leaves around the hashtag.",
+          "caption": "",
+          "maxWidth": 320
         }
       ],
-      "layout": "justified"
+      "separate": true
     }
   ],
   "cover": "/media/mongodb/dream-big/a02cfeea3168f96d.webp",
-  "coverAlt": "A \"Dream Big, Build Tomorrow\" MongoDB campaign billboard mounted above a Los Angeles storefront",
+  "coverAlt": "Street presentation mockup of a “Dream Big, Build Tomorrow” billboard above a storefront: a man’s profile built from forest and branch imagery beside the headline.",
+  "coverWidth": 1920,
+  "coverHeight": 1501,
+  "coverCaption": "Billboard presentation mockup.",
   "coverPosition": "center",
   "featured": false,
   "companyFolder": "mongodb",

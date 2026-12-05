@@ -94,7 +94,22 @@ export function computeJustifiedRows(images, containerWidth, gap, options = {}) 
   const phone = containerWidth <= PHONE_MAX_WIDTH;
   if (options.singleRow && !phone && images.length) {
     const items = images.map((image, index) => ({ ...image, index, ratio: image.width && image.height ? image.width / image.height : 1.5 }));
-    return [{ images: items, height: stretchedHeight(items, containerWidth, gap), incomplete: false }];
+    // Optional per-image maxWidth (CSS px, 2026-12): a capped image keeps its cap and sits
+    // smaller beside the others, which share the remaining width at one height. If that
+    // would leave a capped image taller than the shared row, it joins the row instead.
+    let capped = items.filter((im) => im.maxWidth > 0);
+    let height;
+    for (;;) {
+      const free = items.filter((im) => !capped.includes(im));
+      if (!free.length) { height = Math.max(...capped.map((im) => im.maxWidth / im.ratio)); break; }
+      const reserved = capped.reduce((sum, im) => sum + im.maxWidth, 0);
+      height = (containerWidth - (items.length - 1) * gap - reserved) / free.reduce((sum, im) => sum + im.ratio, 0);
+      const tooTall = capped.filter((im) => im.maxWidth / im.ratio > height);
+      if (!tooTall.length) break;
+      capped = capped.filter((im) => !tooTall.includes(im));
+    }
+    capped.forEach((im) => { im.displayHeight = im.maxWidth / im.ratio; });
+    return [{ images: items, height, incomplete: false }];
   }
   const rows = [];
   let row = [], widthAtTarget = 0;
@@ -125,6 +140,8 @@ export function computeJustifiedRows(images, containerWidth, gap, options = {}) 
       const singleExtreme = row.length === 1 && (row[0].ratio < RATIO_WARN_MIN || row[0].ratio > RATIO_WARN_MAX);
       height = singleExtreme && natural > targetHeight ? targetHeight : natural;
     }
+    // A lone image with a maxWidth (see singleRow above) never renders wider than its cap.
+    if (row.length === 1 && row[0].maxWidth > 0) height = Math.min(height, row[0].maxWidth / row[0].ratio);
     rows.push({ images: row, height, incomplete: !!incomplete });
     row = []; widthAtTarget = 0;
   };
@@ -138,6 +155,9 @@ export function computeJustifiedRows(images, containerWidth, gap, options = {}) 
     const isLast = index === images.length - 1;
 
     if (phone) {
+      // options.stackOnPhone (opt-in per gallery block, 2026-12): every image takes its
+      // own full-width row on phones, so a side-by-side comparison reads top to bottom.
+      if (options.stackOnPhone) { row = [item]; closeRow(false); return; }
       const isBanner = ratio * targetHeight >= containerWidth;
       if (isBanner) { closeRow(false); row = [item]; closeRow(false); return; }
       row.push(item);

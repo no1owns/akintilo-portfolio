@@ -214,7 +214,7 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
     >
       <button ref={closeRef} className="lightbox-close" aria-label="Close image viewer" onClick={onClose}>&times;</button>
       {images.length > 1 && <button className="lightbox-prev" aria-label="Previous image" onClick={() => onNavigate(-1)}>&lsaquo;</button>}
-      <figure className="lightbox-figure">
+      <figure className={`lightbox-figure${image.viewerPan ? ' pan-x' : ''}`}>
         <Img className="lightbox-img" src={mediaURL(view.src)} alt={view.alt} loading="eager" />
         {image.caption && <figcaption className="lightbox-caption">{image.caption}</figcaption>}
       </figure>
@@ -240,7 +240,7 @@ function JustifiedGallery({block}) {
     return () => observer.disconnect();
   }, []);
   const gap = containerWidth >= 640 ? 12 : 8;
-  const rows = computeJustifiedRows(images, containerWidth, gap, {singleRow: !!block.singleRow});
+  const rows = computeJustifiedRows(images, containerWidth, gap, {singleRow: !!block.singleRow, stackOnPhone: !!block.stackOnPhone});
   const openLightbox = (event, index) => {
     triggerRef.current = event.currentTarget;
     setLightboxIndex(index);
@@ -250,11 +250,11 @@ function JustifiedGallery({block}) {
       {rows.map((row, i) => (
         <div key={i} className={`justified-row${row.incomplete ? ' incomplete' : ''}`} style={{gap}}>
           {row.images.map((image) => (
-            <figure key={image.index} style={{width: image.ratio * row.height}}>
+            <figure key={image.index} style={{width: image.ratio * (image.displayHeight || row.height), alignSelf: image.displayHeight ? 'flex-end' : undefined}}>
               <button
                 type="button"
                 className="justified-trigger"
-                style={{height: row.height}}
+                style={{height: image.displayHeight || row.height}}
                 aria-label={`View full size: ${viewerImage(image, image.index + 1, images.length).label}`}
                 onClick={(event) => openLightbox(event, image.index)}
               >
@@ -476,7 +476,7 @@ function Project({p}){
     window.addEventListener('scroll',onScroll,{passive:true});
     return ()=>window.removeEventListener('scroll',onScroll);
   },[p.slug]);
-  return <><header className="project-intro"><a className="eyebrow" href={'/?category='+encodeURIComponent(p.category)+'#work'}>All {p.category.toLowerCase()} <Arrow/></a>{collection&&<a className="eyebrow collection-link" href={'/'+collection.slug}>Part of the {collection.company} collection <Arrow/></a>}<h1>{p.title}</h1><p className="summary">{p.summary}</p><dl><div><dt>Company</dt><dd>{p.company}</dd></div><div><dt>Role</dt><dd>{p.role}</dd></div></dl></header><figure className="project-hero"><Img src={mediaURL(p.cover)} alt={p.coverAlt} width={p.coverWidth} height={p.coverHeight} loading="eager"/></figure><section className="overview"><h2>The work</h2><div><Text>{p.overview}</Text></div></section><ProjectBrief brief={p.projectBrief}/>{p.outcomes?.length>0&&<section className="outcomes" aria-label="Project outcomes">{p.outcomes.map((o,i)=><div key={i}><strong>{o.value}</strong><p>{o.label}</p></div>)}</section>}<Blocks blocks={p.blocks}/>{related.length>0&&<section className="related-projects" aria-label="Related projects"><p className="eyebrow">Related work</p><div className="related-grid">{related.map(r=><Card key={r.slug} p={r} context="related"/>)}</div></section>}<nav className="project-next" aria-label="Next project"><span>Next project</span><a href={'/'+next.slug} onClick={()=>track('next_project_click',{slug:next.slug,title:next.title})}>{next.title}<Arrow/></a></nav></>;}
+  return <><header className="project-intro"><a className="eyebrow" href={'/?category='+encodeURIComponent(p.category)+'#work'}>All {p.category.toLowerCase()} <Arrow/></a>{collection&&<a className="eyebrow collection-link" href={'/'+collection.slug}>Part of the {collection.company} collection <Arrow/></a>}<h1>{p.title}</h1><p className="summary">{p.summary}</p><dl><div><dt>Company</dt><dd>{p.company}</dd></div><div><dt>Role</dt><dd>{p.role}</dd></div></dl></header><figure className="project-hero"><Img src={mediaURL(p.cover)} alt={p.coverAlt} width={p.coverWidth} height={p.coverHeight} loading="eager"/>{p.coverCaption&&<figcaption>{p.coverCaption}</figcaption>}</figure><section className="overview"><h2>The work</h2><div><Text>{p.overview}</Text></div></section><ProjectBrief brief={p.projectBrief}/>{p.outcomes?.length>0&&<section className="outcomes" aria-label="Project outcomes">{p.outcomes.map((o,i)=><div key={i}><strong>{o.value}</strong><p>{o.label}</p></div>)}</section>}<Blocks blocks={p.blocks}/>{related.length>0&&<section className="related-projects" aria-label="Related projects"><p className="eyebrow">Related work</p><div className="related-grid">{related.map(r=><Card key={r.slug} p={r} context="related"/>)}</div></section>}<nav className="project-next" aria-label="Next project"><span>Next project</span><a href={'/'+next.slug} onClick={()=>track('next_project_click',{slug:next.slug,title:next.title})}>{next.title}<Arrow/></a></nav></>;}
 function Collection({c}){const linked=(c.linkedProjects||[]).map(s=>projects.find(p=>p.slug===s)).filter(Boolean);return <><header className="project-intro collection-intro"><p className="eyebrow">Company collection</p><h1>{c.company}</h1><p className="summary">{c.scope}</p><dl>{c.role&&<div><dt>Role</dt><dd>{c.role}</dd></div>}{c.tenure&&<div><dt>Tenure</dt><dd>{c.tenure}</dd></div>}</dl></header>{c.cover&&<figure className="project-hero"><Img src={mediaURL(c.cover)} alt={c.coverAlt||c.company} loading="eager"/></figure>}<Blocks blocks={c.blocks}/>{linked.length>0&&<section className="collection-projects" aria-label="Projects in this collection"><h2>Projects</h2><div className="project-grid columns-2 gap-comfortable">{linked.map(p=><Card key={p.slug} p={p}/>)}</div></section>}{c.additionalWork?.length>0&&<section className="additional-work" aria-label="Additional work"><h2>Additional work</h2><p className="additional-work-intro">Work that doesn't yet have a standalone case study but is part of the record.</p><div className="additional-work-grid">{c.additionalWork.map((item,i)=><figure key={i} className="additional-work-item"><Img src={mediaURL(item.image)} alt={item.imageAlt||item.title||''}/><figcaption><strong>{item.title}</strong>{item.note&&<span>{item.note}</span>}</figcaption></figure>)}</div></section>}</>;}
 function About(){return <section className="simple-page"><div className="about-intro"><div><p className="eyebrow">About Ayo</p><h1>The story.<br/>The system.<br/>The people using it.</h1></div>{settings.aboutPhoto&&<figure className="about-photo"><Img src={mediaURL(settings.aboutPhoto)} alt={settings.aboutPhotoAlt||''} loading="eager"/></figure>}</div><Text>{settings.about}</Text><a href="/resume" className="text-link" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a>{settings.awards?.length>0&&<section className="awards" aria-label="Awards and recognitions"><p className="eyebrow">Awards and recognitions</p>{settings.awards.map((a,i)=><div key={i}><h2>{a.title}</h2><p>{a.detail}</p></div>)}</section>}</section>;}
 function Resume(){return <section className="simple-page"><p className="eyebrow">Experience</p><h1>Brand, web,<br/>and creative direction.</h1>{settings.resume&&<a className="text-link" href={mediaURL(settings.resume)} download onClick={()=>track('resume_download',{})}>Download résumé <Arrow/></a>}<div className="experience">{[['AppOmni','Senior Visual Designer','Dec 2024–Oct 2026'],['Forge HQ','Founder, Creative Director','2020–Present'],['Meta, via TEKSystems','Creative Consultant, Keynote Storytelling (Contract)','2025'],['Secureframe','Principal Designer','2022–2024'],['Navan (TripActions)','Director of Design','2019–2022'],['MongoDB','Creative Director','2015–2019'],['DocuSign','Director of Creative Services','2012–2015']].map(([a,b,c])=><div key={a}><h2>{a}</h2><p>{b}</p><span>{c}</span></div>)}</div></section>;}

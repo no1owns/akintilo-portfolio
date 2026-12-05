@@ -2,6 +2,24 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-05 (second pass) — Dream Big rebuild; more opt-in gallery options
+
+**Decision:** `dream-big` keeps its route, title, category, order, collection, company, role and summary. The five-part project brief is replaced with the brief's short narrative in two sections: "A portrait made of smaller pieces" and "A different take on the same idea".
+
+- **Media.** All six Figma selections are pixel-identical to files already in `site/public/media/mongodb/dream-big/`, so none were re-exported. The Campaigns page names each frame after its local file. The only new file is `dream-big-portrait-linework-detail.webp`, an 840×1120 crop of the 1920px profile portrait (`c8aa966d61b9b1e9`).
+- **No launch documentation.** None of the four remaining images shows the San Francisco launch: two are campaign portraits, one is a 400px copy of the Einstein artwork, and one is a tall street mockup of the billboard. Per the brief, the launch sentence moved into the intro and the launch heading was dropped. The woman's portrait (`00baddead56745b6`) sits directly under the cast strip, where her face is the third portrait. `06e24ed91089e549`, `72d52c2ee3a05a1b` and the full `c8aa966d61b9b1e9` are no longer shown. All original files are kept.
+- **Billboard caption.** The hero billboard is captioned as a presentation mockup, because nothing in the source confirms it was ever placed.
+- **Placeholder copy.** The 1000px "Dream Big, Build Tomorrow" layout (`5b707012ec55ead5`) carries placeholder Latin body text in the source file. It is shown as-is and is flagged for Ayodeji.
+
+New opt-in options. None changes pages that don't use them:
+
+- **`maxWidth` on a justified image** (CSS px) caps how wide it renders. In a `singleRow` gallery it sits smaller and bottom-aligned beside the others; when the cap would make it taller than the shared row, it joins the row instead. A lone capped image never exceeds its cap.
+- **`stackOnPhone` on a justified gallery** gives each image its own full-width row on phones.
+- **`viewerPan` on a gallery image** makes the viewer on phones show the image at up to 60vh tall, panned sideways, instead of shrinking it to the screen width. It is used for the four-portrait strip.
+- **`coverCaption` on a project** adds a visible caption under the hero.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code. Tests are in `tests/justified.test.mjs`, and the CMS editor exposes each option.
+
 ## 2026-12-05 — MongoDB Brand System rebuild; opt-in gallery options
 
 **Decision:** `mongodb-the-next-generation-database` (route and ID unchanged) is now "MongoDB Brand System", rebuilt as seven short sections from the Figma originals. The old cover, gallery order and unused web/UX references are recorded in `mongodb-brand-system-handoff.md`. All four new options are opt-in, so pages that don't use them render as before.
