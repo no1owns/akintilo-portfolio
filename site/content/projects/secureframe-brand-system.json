@@ -101,6 +101,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-09.webp",
@@ -129,6 +130,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-16.webp",
@@ -210,6 +212,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-20.webp",
@@ -239,6 +242,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-12.webp",

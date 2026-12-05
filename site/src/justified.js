@@ -82,10 +82,20 @@ function rebalanceFinalRows(prevRow, lastRow, containerWidth, gap, targetHeight)
 // rebalanced together with the row before it instead of left alone; if nothing
 // improves on it, it renders at target height, left-aligned, unstretched (unchanged
 // Adobe Portfolio-style fallback).
-export function computeJustifiedRows(images, containerWidth, gap) {
+//
+// options.singleRow (opt-in per gallery block, 2026-12): above phone widths, every image
+// stays in one row stretched to the container width. For a deliberate pair or triptych
+// (or one image meant to span the column) whose combined width at target height would
+// otherwise fall short and render as a left-aligned, unstretched row. Phone widths keep
+// the pairing rules above, so a pair that would be too small still splits into rows.
+export function computeJustifiedRows(images, containerWidth, gap, options = {}) {
   if (!containerWidth) return [];
   const targetHeight = justifiedTargetHeight(containerWidth);
   const phone = containerWidth <= PHONE_MAX_WIDTH;
+  if (options.singleRow && !phone && images.length) {
+    const items = images.map((image, index) => ({ ...image, index, ratio: image.width && image.height ? image.width / image.height : 1.5 }));
+    return [{ images: items, height: stretchedHeight(items, containerWidth, gap), incomplete: false }];
+  }
   const rows = [];
   let row = [], widthAtTarget = 0;
 

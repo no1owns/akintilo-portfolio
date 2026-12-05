@@ -1,267 +1,370 @@
 {
   "slug": "mongodb-the-next-generation-database",
-  "title": "MongoDB Design Systems and Web Experience",
+  "title": "MongoDB Brand System",
   "category": "Brand Systems",
   "order": 16,
   "published": true,
   "company": "MongoDB",
-  "companyFolder": "mongodb",
-  "collection": "mongodb",
   "role": "Creative Director",
-  "relatedSlugs": [
-    "mongodb-web"
-  ],
-  "summary": "Design systems, user research, and accessibility improvements across MongoDB's web, product, and print experiences.",
-  "overview": "I co-managed MongoDB's web development team and led design-system work across web, product, and print. User research, usability testing, and collaboration with Product Design improved consistency and accessibility on priority pages.",
+  "summary": "A shared set of icons, illustrations and design standards for MongoDB’s developer community and the teams behind the brand.",
+  "overview": "At MongoDB, I led the design team and worked directly on the icons we used across the website and presentations. A developer reading a code example and an employee walking past a poster in the office had very different needs. We had to decide what should stay familiar and where the brand could stretch.\n\nI also launched a brand asset platform so teams could find approved artwork and templates without sending every request through design.",
   "outcomes": [],
-  "projectBrief": {
-    "context": "MongoDB's developer platform was represented across a growing set of web, product, and print experiences.",
-    "challenge": "Teams needed a more consistent design language and stronger accessibility while continuing to support technical content and frequent launches.",
-    "contribution": "I co-managed the web development team, led design-system work, ran user research and usability testing, and partnered with Product Design on a WCAG AA accessibility initiative.",
-    "approach": "I combined shared patterns with research and testing, then applied the findings to priority pages and cross-platform standards.",
-    "outcome": "The work contributed to a 30% reduction in site drop-off and a 20% reduction in project cycle time."
-  },
   "blocks": [
     {
+      "type": "sectionHeading",
+      "title": "The identity",
+      "overview": "The leaf gave us a familiar starting point. On the web, we also needed a clear hierarchy for long technical headlines, supporting copy and code.",
+      "spacing": "generous"
+    },
+    {
       "type": "gallery",
-      "layout": "justified",
       "title": "",
-      "columns": "2",
       "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/7c6b01881ec8dae9.webp",
-          "width": 1790,
-          "height": 1120,
-          "alt": "Modern UX for a Leading Developer Platform project work",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-leaf-light-dark-study.webp",
+          "width": 2274,
+          "height": 1378,
+          "alt": "The MongoDB leaf on a light background and on a dark background, each with its matching pair of color swatches.",
           "caption": ""
         },
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/1cc4be57c148074f.webp",
-          "width": 1790,
-          "height": 1080,
-          "alt": "Modern UX for a Leading Developer Platform project work",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-type-pairing-desktop.webp",
+          "width": 1760,
+          "height": 780,
+          "alt": "Desktop type specimen: the eyebrow “Database as a Service,” the headline “Automated cloud service for MongoDB on Microsoft Azure” and the supporting line “MongoDB Atlas is the easiest way to deploy, run, and scale MongoDB on Microsoft Azure.”",
           "caption": ""
         },
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/3e1cee678e96cd7c.webp",
-          "width": 1790,
-          "height": 1642,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/b2e5b6c4f5a57f32.webp",
-          "width": 1790,
-          "height": 1499,
-          "alt": "Modern UX for a Leading Developer Platform project work",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-type-pairing-mobile.webp",
+          "width": 640,
+          "height": 820,
+          "alt": "The same eyebrow, headline and supporting line set for a phone screen, with the headline wrapping over four lines.",
           "caption": ""
         }
-      ]
+      ],
+      "separate": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Drawing a database",
+      "overview": "An icon that works on a presentation screen also has to hold up beside a few lines of text. Here’s how the database symbol comes together, from the curves that define its shape to the detail that survives at a smaller size.",
+      "spacing": "generous"
     },
     {
       "type": "gallery",
-      "layout": "justified",
       "title": "",
-      "columns": "1",
       "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/3cca0128e318bb65.webp",
-          "width": 1920,
-          "height": 2230,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "layout": "justified",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/7de98809a07add62.webp",
-          "width": 1440,
-          "height": 800,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "layout": "justified",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/aa343f0c4baaa521.webp",
-          "width": 1920,
-          "height": 1067,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "layout": "justified",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/6a5b2746603b14af.webp",
-          "width": 1920,
-          "height": 1067,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "layout": "justified",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/598892888449e600.webp",
-          "width": 1849,
-          "height": 1101,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "layout": "justified",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/adf4d63351a07a39.webp",
-          "width": 1874,
-          "height": 1132,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "layout": "justified",
-      "title": "",
-      "columns": "2",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/1d861de950f80d35.webp",
-          "width": 1920,
-          "height": 1440,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/1ec01e2b9b885527.webp",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-database-icon-construction.webp",
           "width": 1382,
           "height": 734,
-          "alt": "Modern UX for a Leading Developer Platform project work",
+          "alt": "Construction drawing of the database icon: a green cylinder traced with pink ellipse guides at its top, middle band and base, with the guides repeated on their own beside it.",
           "caption": ""
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "layout": "justified",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
+        },
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/732334e3ce2b9386.webp",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-database-icon-sizes.webp",
           "width": 1000,
           "height": 1285,
-          "alt": "Modern UX for a Leading Developer Platform project work",
+          "alt": "The finished database icon on a large rounded tile, and again at a small size between curly braces above the label “Document Database.”",
           "caption": ""
         }
-      ]
+      ],
+      "separate": true
     },
     {
       "type": "gallery",
-      "layout": "justified",
       "title": "",
-      "columns": "2",
       "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/363114bb20bd7ceb.webp",
-          "width": 1920,
-          "height": 538,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        },
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-web-icons-rows.webp",
+          "width": 2875,
+          "height": 936,
+          "alt": "Three rows from the MongoDB web icon set, drawn in a thin gray line style with labels such as Security, Highly Available, Backup, Integrations, API, Privacy, Call, Search and Download.",
+          "caption": "",
+          "fullImage": "/media/mongodb/mongodb-the-next-generation-database/mongodb-web-icons-sheet.webp",
+          "fullImageAlt": "The complete MongoDB Web Icons sheet: seven rows of labeled line icons, a scaling chart from 16px to 256px, and the icons in four color themes."
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Illustrating technical ideas",
+      "overview": "The illustrations gave us more room to tell a story. We could pull back to show how parts of a system connect, or move closer to show someone using it.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/d32cfc5bf3ee67e0.webp",
-          "width": 1920,
-          "height": 538,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/84b1b7e72dd17e7f.webp",
-          "width": 1920,
-          "height": 1326,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/b3965de9e5e658c0.webp",
-          "width": 1920,
-          "height": 1326,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/c5b8e93421a6222f.webp",
-          "width": 1920,
-          "height": 1326,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/87bcad90c59b6149.webp",
-          "width": 1920,
-          "height": 1005,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/c11af0b10dffb37c.webp",
-          "width": 1920,
-          "height": 2796,
-          "alt": "Modern UX for a Leading Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/46915cc43bf11d94.webp",
-          "width": 1920,
-          "height": 1392,
-          "alt": "Modern UX for a Leading Developer Platform project work",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-illustration-store-network.webp",
+          "width": 2880,
+          "height": 1988,
+          "alt": "An isometric illustration on a green gradient: a storefront at the center, linked by dotted lines to four phones showing location pins and data.",
           "caption": ""
         }
-      ]
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-illustration-data-journey.webp",
+          "width": 2880,
+          "height": 806,
+          "alt": "A wide isometric illustration: people watching a chart on a screen, developers at desks, a cloud holding the MongoDB leaf, and commuters beside a train, all linked by data paths.",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-illustration-driving.webp",
+          "width": 2732,
+          "height": 1536,
+          "alt": "An isometric illustration in pale green: cars driving on a road between buildings and trees, one marked with a location pin.",
+          "caption": ""
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-illustration-gaming.webp",
+          "width": 2219,
+          "height": 1247,
+          "alt": "An illustration of a man on a couch playing a video game, with game data and a brain shown in bubbles beside the screen.",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Designing for developers",
+      "overview": "On a developer site, color has a job to do inside a code sample. Looking at the same syntax through a color vision simulation shows which distinctions are harder to see.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-syntax-palette-atom-base16.webp",
+          "width": 2560,
+          "height": 877,
+          "alt": "Eight syntax colors from the Atom Base16 theme on a dark background, labeled Red, Orange, Yellow, Green, Cyan, Blue, Purple and Brown.",
+          "caption": "Atom Base16"
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-syntax-palette-deuteranomaly.webp",
+          "width": 2560,
+          "height": 877,
+          "alt": "The same eight syntax colors as they appear through a deuteranomaly color vision simulation, where red, green and brown shift toward similar browns.",
+          "caption": "Deuteranomaly simulation"
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-product-overview-code.webp",
+          "width": 1380,
+          "height": 476,
+          "alt": "A “What is MongoDB?” section of the website: a short introduction and a MongoDB University link beside a dark code window, with lines tracing document fields such as name, age, status and groups to “field: value” labels.",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "text",
+      "title": "",
+      "body": "I co-managed the web development team, ran user research and usability testing, and worked with Product Design to improve accessibility on priority pages toward WCAG AA.",
+      "align": "left",
+      "spacing": "regular"
+    },
+    {
+      "type": "text",
+      "title": "",
+      "body": "Site drop-off fell 30% as part of the broader web work. Reusable templates helped cut project cycle time by 20%.",
+      "align": "left",
+      "spacing": "tight"
+    },
+    {
+      "type": "sectionHeading",
+      "title": "MongoDB Atlas",
+      "overview": "The tall Atlas ad has room for an illustration and a fuller pitch. At 320 pixels wide and 50 pixels high, the message has to land in a few words.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "formats",
+      "pixelRatio": 2,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-ad-300x600.webp",
+          "width": 600,
+          "height": 1200,
+          "alt": "MongoDB Atlas ad, 300 by 600, on dark gray: the Atlas wordmark, “Officially Hosted MongoDB,” the line “The fast & easy way to try out MongoDB. Deploy a free cluster in minutes” and a Get Started Free button.",
+          "caption": ""
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-ad-250x320.webp",
+          "width": 500,
+          "height": 640,
+          "alt": "MongoDB Atlas ad, 250 by 320, on a light background: a laptop showing a database icon, “Atlas Database as a Service,” the line “Create a fully elastic MongoDB cluster in minutes. Start free.” and a Get Started Free button.",
+          "caption": "",
+          "row": 1
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-ad-320x50.webp",
+          "width": 640,
+          "height": 100,
+          "alt": "MongoDB Atlas ad, 320 by 50: “Officially Hosted MongoDB,” the Atlas wordmark and the MongoDB logo in a single strip.",
+          "caption": "",
+          "row": 1
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-ad-920x250.webp",
+          "width": 1840,
+          "height": 500,
+          "alt": "MongoDB Atlas ad, 920 by 250, on dark gray: the Atlas wordmark beside the line “The fast & easy way to try out MongoDB. Deploy a free cluster in minutes” and a Get Started Free button.",
+          "caption": "",
+          "row": 2
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Company values",
+      "overview": "For the office posters, the words became the artwork. Each value had its own composition, with the leaf tying the series together.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-build-together.webp",
+          "width": 1500,
+          "height": 843,
+          "alt": "A poster for the value “Build Together”: the words in white on a black square, with two people stepping out from behind it.",
+          "caption": ""
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-be-intellectually-honest.webp",
+          "width": 1500,
+          "height": 843,
+          "alt": "A poster for the value “Be Intellectually Honest”: the words above a man lounging on a red sofa.",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "width": "five-sixths",
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-poster-series.webp",
+          "width": 1786,
+          "height": 1526,
+          "alt": "Five dark office posters hung from clips, one per value: Think Big, Go Far; Make It Matter; Build Together; Be Intellectually Honest; and Own What You Do, each set in green and white between gray curly braces.",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "width": "two-thirds",
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-tshirt-front.webp",
+          "width": 900,
+          "height": 1202,
+          "alt": "Front of a black MongoDB T-shirt, with the green leaf on the chest.",
+          "caption": "The values T-shirt, with the leaf on the front and the five values on the back."
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-tshirt-back.webp",
+          "width": 900,
+          "height": 1231,
+          "alt": "Back of the T-shirt: “MongoDB unleashes the power of software and data for innovators everywhere,” above the five values: Think big, go far; Make it matter; Build together; Be intellectually honest; Own what you do.",
+          "caption": ""
+        }
+      ],
+      "separate": true
     }
   ],
-  "cover": "/media/mongodb/mongodb-the-next-generation-database/74461a78a3c15abf.webp",
-  "coverAlt": "Modern UX for a Leading Developer Platform project collage",
+  "cover": "/media/mongodb/mongodb-the-next-generation-database/mongodb-next-generation-homepage.webp",
+  "coverAlt": "MongoDB homepage hero headlined “The Next Generation of MongoDB,” with the line “MongoDB Server 4.0 with multi-document ACID transactions, to mobile, serverless and cloud updates” and a Start free button, beside an isometric scene of a split leaf rising from glass data blocks, linked to people at desks and on their phones.",
+  "coverWidth": 2880,
+  "coverHeight": 1620,
   "coverPosition": "center",
-  "featured": false
+  "cardImage": "/media/mongodb/mongodb-the-next-generation-database/mongodb-next-generation-leaf-detail.webp",
+  "cardImageAlt": "Detail of the Next Generation homepage illustration: a split leaf rising from glass data blocks, linked to people at desks and on their phones.",
+  "featured": false,
+  "relatedSlugs": [
+    "mongodb-web",
+    "dream-big",
+    "mongodb-events"
+  ],
+  "companyFolder": "mongodb",
+  "collection": "mongodb"
 }

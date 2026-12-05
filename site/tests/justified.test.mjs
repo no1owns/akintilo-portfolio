@@ -180,3 +180,40 @@ test("a pairing that clears both the width and height floors is still accepted (
   const rows = computeJustifiedRows(square(5), 390, 8); // from the existing "phone widths cap rows at 2 images" fixture
   assert.deepEqual(rows.map((r) => r.images.length), [2, 2, 1]);
 });
+
+// --- singleRow opt-in (2026-12) ---------------------------------------------------
+//
+// A deliberate pair of 16:9 images at a 1313px container (1440 viewport) packs as an
+// incomplete row (1221px wide at target height, left-aligned). singleRow keeps the
+// block in one row stretched to the full width instead; phone widths are unchanged.
+
+test("without singleRow, a 16:9 pair at 1313px stays an unstretched incomplete row (existing behavior)", () => {
+  const rows = computeJustifiedRows([img(1920, 1080, "a"), img(1920, 1080, "b")], 1313, 12);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].incomplete, true);
+  assert.equal(rows[0].height, 340);
+});
+
+test("singleRow stretches a pair with different ratios to fill the container exactly, in order", () => {
+  const images = [img(1382, 734, "wide"), img(1000, 1285, "tall")];
+  const rows = computeJustifiedRows(images, 1313, 12, { singleRow: true });
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].incomplete, false);
+  const used = rows[0].images.reduce((sum, im) => sum + im.ratio * rows[0].height, 0) + 12;
+  assert.ok(Math.abs(used - 1313) < 1e-6, `row fills ${used}px, expected 1313`);
+  assert.deepEqual(rows[0].images.map((im) => im.image), ["wide", "tall"]);
+});
+
+test("singleRow keeps a single image spanning the container instead of rendering at target height", () => {
+  const rows = computeJustifiedRows([img(2048, 1414, "solo")], 1313, 12, { singleRow: true });
+  assert.equal(rows.length, 1);
+  assert.ok(Math.abs(rows[0].height * (2048 / 1414) - 1313) < 1e-6);
+});
+
+test("singleRow does not change phone layouts: a pair too narrow to read still splits", () => {
+  const images = [img(1382, 734, "wide"), img(1000, 1285, "tall")];
+  const plain = computeJustifiedRows(images, 346, 8);
+  const single = computeJustifiedRows(images, 346, 8, { singleRow: true });
+  assert.deepEqual(single, plain);
+  assert.deepEqual(single.map((r) => r.images.length), [1, 1]);
+});

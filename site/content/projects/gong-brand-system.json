@@ -65,6 +65,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-04.webp",
@@ -81,6 +82,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-07.webp",
@@ -104,6 +106,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-08.webp",
@@ -132,6 +135,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-33.webp",
@@ -155,6 +159,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-30.webp",
@@ -178,6 +183,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-31.webp",
@@ -206,6 +212,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-14.webp",
@@ -222,6 +229,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-12.webp",
@@ -245,6 +253,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-11.webp",
@@ -267,6 +276,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "width": "two-thirds",
       "images": [
         {
@@ -284,6 +294,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "width": "five-sixths",
       "images": [
         {
@@ -301,6 +312,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-24.webp",
@@ -323,6 +335,7 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-03.webp",
@@ -346,6 +359,8 @@
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
+      "width": "two-thirds",
       "images": [
         {
           "image": "/media/gong/gong-brand-system/gong-brand-01.webp",
