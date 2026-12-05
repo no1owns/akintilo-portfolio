@@ -226,6 +226,7 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
 function JustifiedGallery({block}) {
   const ref = useRef(null);
   const [containerWidth, setContainerWidth] = useState(1200);
+  const [viewportWidth, setViewportWidth] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const triggerRef = useRef(null);
   const images = block.images || [];
@@ -235,12 +236,15 @@ function JustifiedGallery({block}) {
     const observer = new ResizeObserver(([entry]) => {
       const width = entry?.contentRect.width;
       if (width) setContainerWidth(width);
+      setViewportWidth(window.innerWidth);
     });
     observer.observe(gallery);
     return () => observer.disconnect();
   }, []);
   const gap = containerWidth >= 640 ? 12 : 8;
-  const rows = computeJustifiedRows(images, containerWidth, gap, {singleRow: !!block.singleRow, stackOnPhone: !!block.stackOnPhone});
+  const rows = computeJustifiedRows(images, containerWidth, gap, {singleRow: !!block.singleRow, stackOnPhone: !!block.stackOnPhone,
+    // Optional stackBelow (viewport px, 2026-12): one image per row below that width.
+    stack: !!block.stackBelow && viewportWidth !== null && viewportWidth < Number(block.stackBelow)});
   const openLightbox = (event, index) => {
     triggerRef.current = event.currentTarget;
     setLightboxIndex(index);

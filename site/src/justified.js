@@ -92,7 +92,7 @@ export function computeJustifiedRows(images, containerWidth, gap, options = {}) 
   if (!containerWidth) return [];
   const targetHeight = justifiedTargetHeight(containerWidth);
   const phone = containerWidth <= PHONE_MAX_WIDTH;
-  if (options.singleRow && !phone && images.length) {
+  if (options.singleRow && !phone && !options.stack && images.length) {
     const items = images.map((image, index) => ({ ...image, index, ratio: image.width && image.height ? image.width / image.height : 1.5 }));
     // Optional per-image maxWidth (CSS px, 2026-12): a capped image keeps its cap and sits
     // smaller beside the others, which share the remaining width at one height. If that
@@ -154,10 +154,13 @@ export function computeJustifiedRows(images, containerWidth, gap, options = {}) 
     const item = { ...image, index, ratio };
     const isLast = index === images.length - 1;
 
+    // options.stack (2026-12): every image takes its own full-width row at this width.
+    // JustifiedGallery sets it below a block's stackBelow viewport width. stackOnPhone
+    // (opt-in per gallery block) does the same at phone widths only, so a side-by-side
+    // comparison reads top to bottom.
+    if (options.stack || (phone && options.stackOnPhone)) { row = [item]; closeRow(false); return; }
+
     if (phone) {
-      // options.stackOnPhone (opt-in per gallery block, 2026-12): every image takes its
-      // own full-width row on phones, so a side-by-side comparison reads top to bottom.
-      if (options.stackOnPhone) { row = [item]; closeRow(false); return; }
       const isBanner = ratio * targetHeight >= containerWidth;
       if (isBanner) { closeRow(false); row = [item]; closeRow(false); return; }
       row.push(item);

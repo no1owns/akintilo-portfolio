@@ -7,7 +7,7 @@
   "company": "MongoDB",
   "role": "Creative Director",
   "summary": "A MongoDB product launch experience connecting the venue, technical presentations, and supporting creative.",
-  "overview": "I directed the creative for MongoDB’s Dream Big launch in San Francisco. We built the campaign around portraits of inventors and thinkers.\n\nI worked with technical presenters, marketing partners and the production team on the venue and the presentations.",
+  "overview": "I directed the creative for MongoDB’s Dream Big launch in San Francisco. The work shown here pairs portraits of inventors and thinkers with a photographic series about the people behind the code.\n\nI worked with technical presenters, marketing partners and the production team on the venue and the presentations.",
   "outcomes": [],
   "blocks": [
     {
@@ -111,6 +111,105 @@
           "alt": "Lighter “#DreamBig” artwork: a black-and-white portrait inside a green ink splash, with green leaves around the hashtag.",
           "caption": "",
           "maxWidth": 320
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "For Giant Ideas",
+      "overview": "The photographs pick up on everyday moments, from a team gathered around a laptop to someone riding the train. Look closely and you’ll see lines of code in the windows and walls.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/dream-big/for-giant-ideas-e0fb2079322085-5cbf9cdf0c977.webp",
+          "width": 1200,
+          "height": 500,
+          "alt": "A team working around a laptop in woven chairs, blending into a close portrait of a woman in glasses on the right, with lines of code over the room and the hashtag #ForGiantIdeas.",
+          "caption": "",
+          "viewerPan": true
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/dream-big/for-giant-ideas-9f21f279322085-5cbf9cdf0cc66.webp",
+          "width": 2880,
+          "height": 1200,
+          "alt": "Brighter treatment of the team photograph: five people gathered around a laptop in woven chairs, with faint lines of code across the room.",
+          "caption": "",
+          "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/dream-big/for-giant-ideas-ae7b2379322085-5cbf9cdf0ce35.webp",
+          "width": 1200,
+          "height": 500,
+          "alt": "Darker treatment of the same team photograph, with lines of code across the upper half and the hashtag #ForGiantIdeas.",
+          "caption": "",
+          "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/dream-big/for-giant-ideas-af841679322085-5cbf9bdeefcc9.webp",
+          "width": 1200,
+          "height": 500,
+          "alt": "A woman in glasses and a scarf on a train beside her reflection in the window, with a green leaf, a line of code and the “mongoDB For Giant Ideas” lockup.",
+          "caption": "",
+          "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/dream-big/for-giant-ideas-f9128d79322085-5cbf9bdeef5ea.webp",
+          "width": 1200,
+          "height": 500,
+          "alt": "A man in glasses with earbuds standing on a train, with a green leaf, code in the window and the “mongoDB For Giant Ideas” lockup.",
+          "caption": "",
+          "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/dream-big/for-giant-ideas-8bcb0a79322085-5cbf9bdeeef41.webp",
+          "width": 1200,
+          "height": 500,
+          "alt": "A woman in a blue jacket with earbuds, with a green leaf, a line of code on the wall behind her and the “mongoDB For Giant Ideas” lockup.",
+          "caption": "",
+          "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/dream-big/for-giant-ideas-fb5f7979322085-5cbf9bdeeffe6.webp",
+          "width": 1200,
+          "height": 500,
+          "alt": "A seated passenger in glasses holding a tablet by a train window, with a green leaf, code in the window and the “mongoDB For Giant Ideas” lockup.",
+          "caption": "",
+          "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/dream-big/for-giant-ideas-8d443f79322085-5cbf9bdeef2b5.webp",
+          "width": 1200,
+          "height": 500,
+          "alt": "Passengers by the windows of a train, three of them marked with green leaves, beside the “mongoDB For Giant Ideas” lockup.",
+          "caption": "",
+          "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/dream-big/for-giant-ideas-c6bda079322085-5cbf9bdeef95c.webp",
+          "width": 1200,
+          "height": 500,
+          "alt": "Three framed portraits of commuters side by side on a dark background, each topped with a green leaf, above the “mongoDB For Giant Ideas” lockup.",
+          "caption": "",
+          "viewerPan": true
         }
       ],
       "separate": true

@@ -256,3 +256,19 @@ test("stackOnPhone gives each image its own row on phones and changes nothing ab
   assert.deepEqual(computeJustifiedRows(images, 1313, 12, { singleRow: true, stackOnPhone: true }),
     computeJustifiedRows(images, 1313, 12, { singleRow: true }));
 });
+
+test("stack puts every image in its own full-width row at any width, overriding singleRow", () => {
+  const images = [img(2880, 1200, "a"), img(1200, 500, "b")];
+  const rows = computeJustifiedRows(images, 820, 12, { singleRow: true, stack: true });
+  assert.deepEqual(rows.map((r) => r.images.map((im) => im.image)), [["a"], ["b"]]);
+  assert.ok(rows.every((r) => Math.abs(r.images[0].ratio * r.height - 820) < 1e-6));
+});
+
+test("four 12:5 images pack two per row from a 820px to a 1459px column", () => {
+  const images = Array.from({ length: 8 }, (_, i) => img(1200, 500, `p${i}`));
+  for (const width of [820, 912, 1003, 1167, 1313, 1459]) {
+    const rows = computeJustifiedRows(images, width, 12);
+    assert.deepEqual(rows.map((r) => r.images.length), [2, 2, 2, 2], `at ${width}px`);
+    assert.ok(rows.every((r) => !r.incomplete));
+  }
+});

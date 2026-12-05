@@ -17,6 +17,15 @@ New opt-in options. None changes pages that don't use them:
 - **`stackOnPhone` on a justified gallery** gives each image its own full-width row on phones.
 - **`viewerPan` on a gallery image** makes the viewer on phones show the image at up to 60vh tall, panned sideways, instead of shrinking it to the screen width. It is used for the four-portrait strip.
 - **`coverCaption` on a project** adds a visible caption under the hero.
+- **`stackBelow` on a justified gallery** (viewport px) gives each image its own full-width row below that width. It is used at 900px for the photo series.
+
+**Revision 2 (same day).** Ayodeji confirmed that the "For Giant Ideas" team and individual photography belongs on this page. That overrides the first pass's exclusion of photographic banners. A third section now follows the two portrait sections, and the intro uses the revised quote. The nine photographs are not in the repo anywhere else. They are exported from the Campaigns page, verified by eye and saved as `for-giant-ideas-<original filename>.webp`. That naming tells apart the three treatments of the team photo:
+
+- `e0fb2079322085…` opens the section, with the team scene blending into a commuter portrait.
+- `9f21f279322085…` is the brighter 2880px version. Its source PNG is partly transparent, so the file uses Figma's own opaque render; it matches the source composited over a light backdrop, with no extra darkening.
+- `ae7b2379322085…` is the darker version.
+
+The opening image spans the column. The other eight pack two per row from 900px up, and every image keeps its 12:5 ratio. Below 900px the series is one column, and each image pans sideways in the viewer on phones. The Twitter and Facebook profile mockups on that page are excluded.
 
 **Decided by:** Ayodeji (brief); implemented by Claude Code. Tests are in `tests/justified.test.mjs`, and the CMS editor exposes each option.
 
