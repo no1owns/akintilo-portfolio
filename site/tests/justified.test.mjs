@@ -217,3 +217,58 @@ test("singleRow does not change phone layouts: a pair too narrow to read still s
   assert.deepEqual(single, plain);
   assert.deepEqual(single.map((r) => r.images.length), [1, 1]);
 });
+
+// --- maxWidth cap (2026-12) ---------------------------------------------------------
+//
+// A small source image (a 400px square) beside two large squares in a singleRow keeps
+// its cap and sits smaller; the uncapped images share the remaining width.
+
+test("singleRow: a capped image keeps its maxWidth and the others fill the remaining width", () => {
+  const images = [img(1920, 1920, "art"), img(1600, 1600, "post"), { ...img(400, 400, "small"), maxWidth: 320 }];
+  const [row] = computeJustifiedRows(images, 1313, 12, { singleRow: true });
+  const small = row.images.find((im) => im.image === "small");
+  assert.equal(small.displayHeight, 320);
+  assert.ok(Math.abs(row.height - (1313 - 24 - 320) / 2) < 1e-6);
+  assert.equal(row.images.filter((im) => im.displayHeight).length, 1);
+});
+
+test("singleRow: a capped image that would end up taller than the row joins it at the shared height", () => {
+  const images = [img(1920, 1920, "art"), img(1600, 1600, "post"), { ...img(400, 400, "small"), maxWidth: 320 }];
+  const [row] = computeJustifiedRows(images, 720, 12, { singleRow: true });
+  assert.ok(row.images.every((im) => !im.displayHeight));
+  assert.ok(Math.abs(row.height - (720 - 24) / 3) < 1e-6);
+  assert.ok(row.height <= 320);
+});
+
+test("phone: a capped image alone in its row renders at its cap, not the full width", () => {
+  const images = [img(1920, 1920, "art"), img(1600, 1600, "post"), { ...img(400, 400, "small"), maxWidth: 320 }];
+  const rows = computeJustifiedRows(images, 346, 8, { singleRow: true });
+  assert.deepEqual(rows.map((r) => r.images.map((im) => im.image)), [["art", "post"], ["small"]]);
+  assert.equal(rows[1].height, 320);
+});
+
+test("stackOnPhone gives each image its own row on phones and changes nothing above phone widths", () => {
+  const images = [img(1000, 1000, "square"), img(840, 1120, "detail")];
+  assert.deepEqual(computeJustifiedRows(images, 346, 8).map((r) => r.images.length), [2], "baseline pairs them");
+  const stacked = computeJustifiedRows(images, 346, 8, { stackOnPhone: true });
+  assert.deepEqual(stacked.map((r) => r.images.map((im) => im.image)), [["square"], ["detail"]]);
+  assert.ok(stacked.every((r) => Math.abs(r.images[0].ratio * r.height - 346) < 1e-6));
+  assert.deepEqual(computeJustifiedRows(images, 1313, 12, { singleRow: true, stackOnPhone: true }),
+    computeJustifiedRows(images, 1313, 12, { singleRow: true }));
+});
+
+test("stack puts every image in its own full-width row at any width, overriding singleRow", () => {
+  const images = [img(2880, 1200, "a"), img(1200, 500, "b")];
+  const rows = computeJustifiedRows(images, 820, 12, { singleRow: true, stack: true });
+  assert.deepEqual(rows.map((r) => r.images.map((im) => im.image)), [["a"], ["b"]]);
+  assert.ok(rows.every((r) => Math.abs(r.images[0].ratio * r.height - 820) < 1e-6));
+});
+
+test("four 12:5 images pack two per row from a 820px to a 1459px column", () => {
+  const images = Array.from({ length: 8 }, (_, i) => img(1200, 500, `p${i}`));
+  for (const width of [820, 912, 1003, 1167, 1313, 1459]) {
+    const rows = computeJustifiedRows(images, width, 12);
+    assert.deepEqual(rows.map((r) => r.images.length), [2, 2, 2, 2], `at ${width}px`);
+    assert.ok(rows.every((r) => !r.incomplete));
+  }
+});
