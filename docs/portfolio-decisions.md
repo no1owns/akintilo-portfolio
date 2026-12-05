@@ -2,6 +2,17 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-05 — MongoDB Brand System rebuild; opt-in gallery options
+
+**Decision:** `mongodb-the-next-generation-database` (route and ID unchanged) is now "MongoDB Brand System", rebuilt as seven short sections from the Figma originals. The old cover, gallery order and unused web/UX references are recorded in `mongodb-brand-system-handoff.md`. All four new options are opt-in, so pages that don't use them render as before.
+
+- **`singleRow: true` on a justified gallery** keeps every image in one row stretched to the full width at desktop and tablet sizes. Without it, a pair whose combined width at target height falls short of the container renders left-aligned and unstretched. On a 1313px column, two 16:9 images come out 1221px wide, which still happens on other projects' pairs. Phone widths keep their existing pairing rules. Tests are in `tests/justified.test.mjs`.
+- **`fullImage` / `fullImageAlt` on a gallery image** make the viewer open a different file than the page shows. This is used so a crop of three icon rows opens the complete Web Icons sheet.
+- **`layout: "formats"`** shows a set of ad formats at one shared scale on a neutral field. The first image is the lead format at left, and the rest sit in rows (`row: 1, 2, …`) to its right. Below 1100px it wraps at native size (`pixelRatio`), pairing tall formats only when both fit and giving each wide format its own row.
+- **`coverWidth` / `coverHeight` on a project** give the hero `width`/`height` attributes so its space is reserved before it loads.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code. The CMS editor exposes all four options.
+
 ## 2026-10-26 (fifth pass) — Atlas cluster builder animation frame added to Designing for a Developer Platform
 
 Ayodeji pasted a single image (a white-card-to-dark-card UI transition, 600×338) and asked for it to be added to `mongodb-web.json`. The image alone didn't show enough to confidently caption on sight -- no MongoDB branding or recognizable product UI was visible, just an abstract card reveal -- so rather than guess, asked what it was. Ayodeji confirmed: "its the animation of the atlas cluster builder for mongodb," which also lines up with the project's existing overview text ("I also pitched and built an interactive cluster builder for the Atlas announcement"). Added as a new full-width (`narrow`) `image` block at the end of the page's blocks, with alt text describing only what's actually visible and a caption carrying the attribution Ayodeji gave. Saved as `mongodb-atlas-cluster-builder-animation.webp`. Native resolution is low (600×338, a chat-pasted image rather than a full export) -- displayed at `narrow` width specifically to limit upscaling; flagged here rather than silently using it at full width.
