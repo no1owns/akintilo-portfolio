@@ -59,7 +59,7 @@ function Img({src, alt, width, height, className='', loading='lazy', style}) {
     onError={() => setStatus('error')}
   />;
 }
-function Video({block,context}){const [play,setPlay]=useState(false);const playedRef=useRef(false);const source=block.file||block.url||'';const media=mediaURL(source);const isVideoFile=source.startsWith('/media/')||/\.mp4(?:$|\?)/i.test(source);let host='';try{host=new URL(media).hostname;}catch{}const trusted=['www.youtube.com','www.youtube-nocookie.com','player.vimeo.com'].includes(host);const loop=block.playback!=='controls';const onPlayStart=()=>{if(context==='reel'&&!playedRef.current){playedRef.current=true;track('reel_play',{title:block.title});}};const onLoadClick=()=>{setPlay(true);onPlayStart();};return <section className="video-block"><h3>{block.title}</h3>{isVideoFile?<video className="project-video" autoPlay={loop} muted={loop} loop={loop} controls playsInline preload="metadata" poster={block.poster?mediaURL(block.poster):undefined} onPlay={onPlayStart}><source src={media}/></video>:trusted?play?<iframe title={block.title||'Project video'} src={media} allow="fullscreen; picture-in-picture" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/>:<button className="video-load" onClick={onLoadClick}>Load video <Arrow/><small>Video loads from {host} when you choose to play.</small></button>:media?<a className="text-link" href={media} target="_blank" rel="noreferrer">View embedded project <Arrow/></a>:null}</section>;}
+function Video({block,context}){const [play,setPlay]=useState(false);const playedRef=useRef(false);const source=block.file||block.url||'';const media=mediaURL(source);const isVideoFile=source.startsWith('/media/')||/\.mp4(?:$|\?)/i.test(source);let host='';try{host=new URL(media).hostname;}catch{}const trusted=['www.youtube.com','www.youtube-nocookie.com','player.vimeo.com'].includes(host);const loop=block.playback!=='controls';const onPlayStart=()=>{if(context==='reel'&&!playedRef.current){playedRef.current=true;track('reel_play',{title:block.title});}};const onLoadClick=()=>{setPlay(true);onPlayStart();};return <section className="video-block"><h3>{block.title}</h3>{isVideoFile?<video className="project-video" autoPlay={loop} muted={loop} loop={loop} controls playsInline preload="metadata" poster={block.poster?mediaURL(block.poster):undefined} onPlay={onPlayStart}><source src={media}/></video>:trusted?play?<iframe title={block.title||'Project video'} src={media} allow="fullscreen; picture-in-picture" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/>:<button className="video-load" onClick={onLoadClick}>Load video <Arrow/><small>Video loads from {host} when you choose to play.</small></button>:media?<a className="text-link" href={media} target="_blank" rel="noreferrer">View embedded project <Arrow/></a>:null}{block.caption&&<p className="justified-caption">{block.caption}</p>}</section>;}
 // Deterministic bento grid (2026-10): tile shapes are a fixed 12-column CSS Grid with
 // constant row-spans per shape -- see .gallery.layout-bento in styles.css. There is no
 // runtime measurement here (no ResizeObserver, no getBoundingClientRect, no rAF, no
@@ -179,7 +179,7 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
       if (event.key === 'ArrowLeft') { onNavigate(-1); return; }
       if (event.key === 'ArrowRight') { onNavigate(1); return; }
       if (event.key === 'Tab') {
-        const focusable = Array.from(dialogRef.current?.querySelectorAll('button') || []);
+        const focusable = Array.from(dialogRef.current?.querySelectorAll('button, .lightbox-figure[tabindex]') || []);
         if (!focusable.length) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
@@ -214,7 +214,13 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
     >
       <button ref={closeRef} className="lightbox-close" aria-label="Close image viewer" onClick={onClose}>&times;</button>
       {images.length > 1 && <button className="lightbox-prev" aria-label="Previous image" onClick={() => onNavigate(-1)}>&lsaquo;</button>}
-      <figure className={`lightbox-figure${image.viewerPan ? ' pan-x' : ''}`}>
+      {/* viewerScroll (2026-12): a long page opens at readable width and scrolls inside the
+          viewer instead of shrinking to fit the screen height. Keyed so each opens at the top. */}
+      <figure
+        key={index}
+        className={`lightbox-figure${image.viewerPan ? ' pan-x' : ''}${image.viewerScroll ? ' scroll-y' : ''}`}
+        {...(image.viewerScroll ? {tabIndex: 0, role: 'group', 'aria-label': `${label} (scrollable)`} : {})}
+      >
         <Img className="lightbox-img" src={mediaURL(view.src)} alt={view.alt} loading="eager" />
         {image.caption && <figcaption className="lightbox-caption">{image.caption}</figcaption>}
       </figure>
@@ -242,7 +248,7 @@ function JustifiedGallery({block}) {
     return () => observer.disconnect();
   }, []);
   const gap = containerWidth >= 640 ? 12 : 8;
-  const rows = computeJustifiedRows(images, containerWidth, gap, {singleRow: !!block.singleRow, stackOnPhone: !!block.stackOnPhone,
+  const rows = computeJustifiedRows(images, containerWidth, gap, {singleRow: !!block.singleRow, sameScale: !!block.sameScale, stackOnPhone: !!block.stackOnPhone,
     // Optional stackBelow (viewport px, 2026-12): one image per row below that width.
     stack: !!block.stackBelow && viewportWidth !== null && viewportWidth < Number(block.stackBelow)});
   const openLightbox = (event, index) => {
@@ -254,7 +260,7 @@ function JustifiedGallery({block}) {
       {rows.map((row, i) => (
         <div key={i} className={`justified-row${row.incomplete ? ' incomplete' : ''}`} style={{gap}}>
           {row.images.map((image) => (
-            <figure key={image.index} style={{width: image.ratio * (image.displayHeight || row.height), alignSelf: image.displayHeight ? 'flex-end' : undefined}}>
+            <figure key={image.index} style={{width: image.ratio * (image.displayHeight || row.height), alignSelf: image.displayHeight && !image.alignTop ? 'flex-end' : undefined}}>
               <button
                 type="button"
                 className="justified-trigger"

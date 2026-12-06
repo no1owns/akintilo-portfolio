@@ -94,6 +94,15 @@ export function computeJustifiedRows(images, containerWidth, gap, options = {}) 
   const phone = containerWidth <= PHONE_MAX_WIDTH;
   if (options.singleRow && !phone && !options.stack && images.length) {
     const items = images.map((image, index) => ({ ...image, index, ratio: image.width && image.height ? image.width / image.height : 1.5 }));
+    // options.sameScale (2026-12): one shared scale instead of one shared height. Widths
+    // follow each file's pixel width and tops align, so crops of different heights cut
+    // from same-width pages keep their navigation level side by side.
+    if (options.sameScale) {
+      const native = (im) => im.width || im.ratio * 1000;
+      const scale = (containerWidth - (items.length - 1) * gap) / items.reduce((sum, im) => sum + native(im), 0);
+      items.forEach((im) => { im.displayHeight = native(im) * scale / im.ratio; im.alignTop = true; });
+      return [{ images: items, height: Math.max(...items.map((im) => im.displayHeight)), incomplete: false }];
+    }
     // Optional per-image maxWidth (CSS px, 2026-12): a capped image keeps its cap and sits
     // smaller beside the others, which share the remaining width at one height. If that
     // would leave a capped image taller than the shared row, it joins the row instead.

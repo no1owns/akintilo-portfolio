@@ -8,113 +8,108 @@
   "companyFolder": "mongodb",
   "collection": "mongodb",
   "role": "Creative Director",
-  "summary": "Launch campaigns, web experiences, and an interactive cluster builder for MongoDB Stitch and Atlas.",
-  "overview": "For the MongoDB Stitch launch, I worked with product marketing and product management on web pages, campaigns, videos, and visual assets. For the Atlas announcement, I pitched and built an interactive cluster builder that let prospects explore product features.",
-  "projectBrief": {
-    "context": "MongoDB was introducing Stitch and Atlas as distinct additions to its developer platform.",
-    "challenge": "Each launch needed to explain a technical product clearly while giving developers a more engaging way to understand what it could do.",
-    "contribution": "I partnered with product marketing and product management on the Stitch campaign, then pitched and built the interactive cluster builder for the Atlas announcement.",
-    "approach": "I connected web pages, campaigns, videos, and visual assets around each launch, using interaction to make the Atlas feature story more tangible.",
-    "outcome": "The work delivered coordinated launch creative for Stitch and an interactive product-exploration experience for Atlas."
-  },
+  "summary": "For the Stitch launch, I showed developers how an app comes together. For Atlas, I gave them a way to try building a cluster.",
+  "overview": "I worked with product marketing and product management on the Stitch launch, from the product pages and videos to the illustrations. For Atlas, I pitched and built an interactive cluster builder so developers could explore the service before launch.",
   "outcomes": [],
   "blocks": [
     {
-      "type": "gallery",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/ed0933c1bfb92429.webp",
-          "width": 1920,
-          "height": 1536,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        }
-      ],
-      "layout": "justified"
+      "type": "sectionHeading",
+      "title": "Building a cluster",
+      "overview": "Choosing where to run a database is easier to understand when you can see the options together. The cluster builder gave developers a way to try those choices for themselves.",
+      "spacing": "generous"
     },
     {
       "type": "gallery",
       "title": "",
-      "columns": "2",
       "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-web/8a1748fd114498f6.webp",
-          "width": 1920,
-          "height": 1651,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/b21ba1bb8890a733.webp",
-          "width": 1440,
-          "height": 971,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/24a8bc97c5759ba9.webp",
-          "width": 1440,
-          "height": 1425,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/27228e2e17c1a51b.webp",
-          "width": 1440,
-          "height": 1505,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/f18d80655dcf16aa.webp",
-          "width": 1920,
-          "height": 1440,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-azure-region-cost-estimate.webp",
+          "width": 2380,
+          "height": 1060,
+          "alt": "Atlas on Azure page module headed “Custom clusters can be configured according to your app’s requirements”: a Microsoft Azure badge, a region menu set to us-west-1 (N. California), M2, M5, M20 and M30 cluster tiers with their RAM and storage, and a cost estimate of $0.013/hr per 3-node replica set.",
+          "caption": "Atlas on Azure · page design"
         }
-      ],
-      "layout": "justified"
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "One service across cloud providers",
+      "overview": "Atlas was available through several cloud providers. The pages shared a structure, with room for the details developers needed for each provider.",
+      "spacing": "generous"
     },
     {
       "type": "gallery",
       "title": "",
-      "columns": "2",
       "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-web/624a22815369f949.webp",
-          "width": 1440,
-          "height": 571,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-aws-page-top.webp",
+          "width": 2880,
+          "height": 1950,
+          "alt": "Top of the Atlas on AWS page: MongoDB site navigation, the headline “MongoDB Atlas, powered by AWS” with “The best way to run MongoDB on AWS”, a Get started button and a cluster-and-globe illustration, above an introduction to Atlas on Amazon Web Services.",
+          "caption": "Atlas on AWS · page design",
+          "fullImage": "/media/mongodb/mongodb-web/mongodb-atlas-aws-page-full.webp",
+          "fullImageAlt": "Full Atlas on AWS page design: hero, introduction, six feature summaries, AWS integration guides, a map of AWS regions, pricing with the cluster configuration module, customer logos and a sign-up form.",
+          "viewerScroll": true
         },
         {
-          "image": "/media/mongodb/mongodb-web/8d01ec222e636917.webp",
-          "width": 1440,
-          "height": 833,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/79c6e6ffacf52d3e.webp",
-          "width": 1440,
-          "height": 509,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/f9605d41e98ae451.webp",
-          "width": 1440,
-          "height": 568,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-google-cloud-page-top.webp",
+          "width": 2880,
+          "height": 1950,
+          "alt": "Top of the Atlas on Google Cloud page: the same site navigation, the headline “Managed MongoDB service on Google Cloud Platform”, a Get started button and the cluster-and-globe illustration with a Google Cloud Platform badge, above an introduction to Atlas on Google Cloud Platform.",
+          "caption": "Atlas on Google Cloud · page design",
+          "fullImage": "/media/mongodb/mongodb-web/mongodb-atlas-google-cloud-page-full.webp",
+          "fullImageAlt": "Full Atlas on Google Cloud page design: hero, introduction, six feature summaries, pricing with the cluster configuration module, a map of Google Cloud Platform regions and a sign-up form.",
+          "viewerScroll": true
         }
-      ],
-      "layout": "justified"
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Explaining Stitch",
+      "overview": "For developers looking at Stitch, the question was simple. How much of the backend would they still need to build themselves?",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-stitch-page-opening.webp",
+          "width": 2880,
+          "height": 1240,
+          "alt": "Opening of the MongoDB Stitch page: site navigation over a green hero reading “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons, above Services, Features, Pricing and FAQ links."
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "caption": "MongoDB Stitch · page design",
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-stitch-services-module.webp",
+          "width": 2880,
+          "height": 1540,
+          "alt": "Stitch services module headed “Build better apps, faster with MongoDB Stitch services”: QueryAnywhere, Functions, Triggers and Mobile Sync (marked Coming Soon), each with an icon, a description and an example use, above a White paper button."
+        }
+      ]
     },
     {
       "type": "video",
@@ -122,68 +117,48 @@
       "spacing": "regular",
       "file": "/media/mongodb/mongodb-web/video-mongodb-stitch.mp4",
       "poster": "/media/mongodb/mongodb-web/video-mongodb-stitch-poster.webp",
-      "playback": "controls"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/1e5dceccf338eca9.webp",
-          "width": 1920,
-          "height": 1472,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        }
-      ],
-      "layout": "justified"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/c77f502821a11fc6.webp",
-          "width": 1440,
-          "height": 793,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        }
-      ],
-      "layout": "justified"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/20de535d5e754219.webp",
-          "width": 1920,
-          "height": 1800,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        }
-      ],
-      "layout": "justified"
-    },
-    {
-      "type": "video",
-      "title": "Interactive Atlas cluster builder",
-      "file": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-animation.mp4",
-      "poster": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-animation-poster.webp",
       "playback": "controls",
-      "spacing": "regular"
+      "caption": "Worked with MongoDB product marketing and product management on the web, campaign, and video assets for the Stitch launch."
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Finding the right download",
+      "overview": "The next step depended on what someone wanted to do. A developer looking for a local download needed a different path from someone ready to start a cluster in the cloud.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "sameScale": true,
+      "stackBelow": 900,
+      "caption": "Download Center designs",
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-download-center-community.webp",
+          "width": 2880,
+          "height": 2090,
+          "alt": "Download Center design, Servers tab: MongoDB Community Server selected beside Enterprise Server, with Server, Platform, Version and Package menus and a green Download button."
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-download-center-atlas.webp",
+          "width": 2880,
+          "height": 2536,
+          "alt": "Download Center design, Cloud tab: “MongoDB Atlas - Database as a Service” with a list of Atlas features beside a “Get started free! No credit card required” sign-up form ending in a Submit button."
+        }
+      ]
     }
   ],
-  "cover": "/media/mongodb/mongodb-web/5d63296aaf9fa184.webp",
-  "coverAlt": "Designing for a Developer Platform project collage",
-  "coverPosition": "center",
+  "cover": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-walkthrough-poster.webp",
+  "coverAlt": "Atlas cluster builder walkthrough: a Cloud Provider & Region panel with AWS, Google Cloud and Azure options and a region list, beside the matching API request for the cluster.",
+  "coverWidth": 600,
+  "coverHeight": 338,
+  "coverVideo": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-animation.mp4",
+  "coverCaption": "Atlas cluster builder walkthrough",
+  "coverPosition": "left",
   "featured": true,
   "relatedSlugs": [
     "mongodb-the-next-generation-database",

@@ -2,6 +2,25 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-06 — MongoDB Web led by the Atlas cluster builder
+
+**Decision:** `mongodb-web` keeps its route, title, Technical Storytelling category, order, MongoDB collection, company, role, featured flag and related work. The project brief is replaced with the brief's narrative. The summary, card and share preview now use the same intro line and the same cluster builder frame.
+
+- **Hero.** The cluster builder recording is the hero film, labelled "Atlas cluster builder walkthrough". Its poster is a frame at 5.0s that shows the Cloud Provider & Region step in progress. That frame is also the card and share image, cropped from the left so the panel reads on a card. The recording appears once, so the old video block at the end of the page is gone.
+- **Building a cluster.** A detail of the Atlas on Azure page shows region selection and the cost estimate. It is captioned "Atlas on Azure · page design" and kept separate from the recording.
+- **One service across cloud providers.** The AWS and Google Cloud upper-page crops are cut at the same height, so the navigation and first heading align. Each opens its full page in the viewer. Azure is left out of this pair because its configuration detail already appears above.
+- **Explaining Stitch.** The page shows the Stitch opening and the services module, cut from one page frame. "Designing for a Developer Platform" (frame-checked as Stitch launch content) sits below them with its reel credit as a caption. The mobile frame checked for pairing is Atlas content, not Stitch, so nothing is paired with it.
+- **Finding the right download.** The page shows the Community and Atlas Download Center designs at one shared scale, so their navigation lines up. The Community crop ends above overlapping text that exists in the design frame itself. The Compass frame was left out because its Download action repeats Community's.
+- **Not on the page.** The homepage mockups, collage, Atlas feature modules, earlier Stitch hero, Stitch page mockup and T-shirt are no longer on the page. Per the brief, the homepage and other broader web work stay with Brand System. All files are kept.
+
+New opt-in options. None changes pages that don't use them:
+
+- **`sameScale` on a one-row justified gallery** sizes each image by its file width, with tops aligned, instead of matching heights.
+- **`viewerScroll` on a gallery image** opens a long page at readable width (up to 1100px) and scrolls it inside the viewer, which takes keyboard focus. Each image opens at the top.
+- **`caption` on a video block** adds a visible caption under the video.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code. The CMS editor exposes each option.
+
 ## 2026-12-05 (third pass) — MongoDB Events centered on World 2017
 
 **Decision:** `mongodb-events` keeps its route, title, Events and Environments category, order, MongoDB collection, company, role and summary. The project brief is replaced with the brief's narrative, and the page is centered on MongoDB World 2017.
