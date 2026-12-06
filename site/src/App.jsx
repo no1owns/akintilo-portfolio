@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef, useLayoutEffect} from 'react';
+import React, {useState, useEffect, useRef, useLayoutEffect, useId} from 'react';
 import {flushSync} from 'react-dom';
 import {HiArrowLongRight} from 'react-icons/hi2';
 import settings from '../content/settings.json';
@@ -172,10 +172,18 @@ function viewerImage(image, position, total) {
 function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
+  const figureRef = useRef(null);
+  // Optional viewerZoom (2026-12): an image can be opened at its full pixel size, scrolling
+  // inside the viewer. While zoomed, arrow keys scroll the image instead of changing it.
+  const [zoomed, setZoomed] = useState(false);
+  const zoomedRef = useRef(false);
+  useEffect(() => { setZoomed(false); }, [index]);
+  useEffect(() => { zoomedRef.current = zoomed; if (zoomed) figureRef.current?.focus(); }, [zoomed]);
   useEffect(() => {
     closeRef.current?.focus();
     const onKeyDown = (event) => {
       if (event.key === 'Escape') { onClose(); return; }
+      if (zoomedRef.current && event.key.startsWith('Arrow')) return;
       if (event.key === 'ArrowLeft') { onNavigate(-1); return; }
       if (event.key === 'ArrowRight') { onNavigate(1); return; }
       if (event.key === 'Tab') {
@@ -203,6 +211,7 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
   const image = images[index];
   const view = viewerImage(image, index + 1, images.length);
   const label = view.label;
+  const canZoom = !!image.viewerZoom;
   return (
     <div
       ref={dialogRef}
@@ -213,8 +222,14 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
       <button ref={closeRef} className="lightbox-close" aria-label="Close image viewer" onClick={onClose}>&times;</button>
+      {canZoom && <button type="button" className="lightbox-zoom" aria-pressed={zoomed} onClick={() => setZoomed((z) => !z)}>{zoomed ? 'Fit to screen' : 'Zoom to full size'}</button>}
       {images.length > 1 && <button className="lightbox-prev" aria-label="Previous image" onClick={() => onNavigate(-1)}>&lsaquo;</button>}
-      <figure className={`lightbox-figure${image.viewerPan ? ' pan-x' : ''}`}>
+      <figure
+        ref={figureRef}
+        tabIndex={zoomed ? 0 : undefined}
+        aria-label={zoomed ? `${label}, full size. Scroll to explore.` : undefined}
+        onClick={canZoom ? () => setZoomed((z) => !z) : undefined}
+        className={`lightbox-figure${image.viewerPan && !zoomed ? ' pan-x' : ''}${canZoom ? ' zoomable' : ''}${zoomed ? ' zoomed' : ''}`}>
         <Img className="lightbox-img" src={mediaURL(view.src)} alt={view.alt} loading="eager" />
         {image.caption && <figcaption className="lightbox-caption">{image.caption}</figcaption>}
       </figure>
@@ -277,10 +292,11 @@ function JustifiedGallery({block}) {
       )}
       {!featureStack && rows.map((row, i) => (
         // Optional centerRows (2026-12): a row narrower than the column, e.g. one image held
-        // back by its maxWidth, sits centered instead of at the left edge.
+        // back by its maxWidth, sits centered instead of at the left edge. Optional alignCenter
+        // (2026-12): such an image also sits at the row's vertical middle, not its baseline.
         <div key={i} className={`justified-row${row.incomplete ? ' incomplete' : ''}`} style={{gap, justifyContent: block.centerRows ? 'center' : undefined}}>
           {row.images.map((image) => (
-            <figure key={image.index} style={{width: image.ratio * (image.displayHeight || row.height), alignSelf: image.displayHeight ? 'flex-end' : undefined}}>
+            <figure key={image.index} style={{width: image.ratio * (image.displayHeight || row.height), alignSelf: image.displayHeight ? (block.alignCenter ? 'center' : 'flex-end') : undefined}}>
               <button
                 type="button"
                 className="justified-trigger"
@@ -325,7 +341,9 @@ function SceneBlock({block, eager = false}) {
   const [index, setIndex] = useState(null);
   const triggerRef = useRef(null);
   if (!screens.length) return null;
-  const variant = block.variant === 'monitor' ? 'monitor' : 'browsers';
+  // variant "pages" (2026-12): printed pages side by side on a light field, each page's
+  // width share set by its `share` (e.g. 58 and 42), stacked full width on phones.
+  const variant = ['monitor', 'pages'].includes(block.variant) ? block.variant : 'browsers';
   const open = (event, i) => { triggerRef.current = event.currentTarget; setIndex(i); };
   const shot = (s, i) => (
     <button type="button" className="scene-trigger" aria-label={`View full size: ${s.caption || s.alt || `Screen ${i + 1}`}`} onClick={(event) => open(event, i)}>
@@ -339,6 +357,10 @@ function SceneBlock({block, eager = false}) {
           <div className="monitor">
             <div className="monitor-bezel">{shot(screens[0], 0)}</div>
             <div className="monitor-stand" aria-hidden="true"><span className="monitor-neck" /><span className="monitor-foot" /></div>
+          </div>
+        ) : variant === 'pages' ? (
+          <div className="scene-pages-row">
+            {screens.map((s, i) => <div key={i} className="scene-page" style={{'--share': Number(s.share) || 1}}>{shot(s, i)}</div>)}
           </div>
         ) : screens.map((s, i) => (
           <div key={i} className={`scene-window scene-window-${i + 1}`}>
@@ -360,6 +382,54 @@ function SceneBlock({block, eager = false}) {
   );
 }
 
+// Guide viewer (2026-12, opt-in "guide" block): one large sheet at a time, chosen from a
+// named tab list (arrow keys, Home and End, visible focus, the current sheet marked), with
+// the shared viewer for full-size zoom. Only the selected sheet loads, and every sheet keeps
+// its own width and height so switching doesn't shift the layout. Nothing advances on its own.
+function GuideViewer({block}) {
+  const sheets = block.sheets || [];
+  const [current, setCurrent] = useState(() => Math.min(Math.max(0, Number(block.defaultIndex) || 0), Math.max(0, sheets.length - 1)));
+  const [open, setOpen] = useState(false);
+  const zoomRef = useRef(null);
+  const tabRefs = useRef([]);
+  const id = useId();
+  if (!sheets.length) return null;
+  const sheet = sheets[current];
+  const select = (i, focus) => { setCurrent(i); if (focus) tabRefs.current[i]?.focus(); };
+  const onKeyDown = (event) => {
+    const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[event.key];
+    const target = step !== undefined ? (current + step + sheets.length) % sheets.length : event.key === 'Home' ? 0 : event.key === 'End' ? sheets.length - 1 : null;
+    if (target === null) return;
+    event.preventDefault();
+    select(target, true);
+  };
+  const viewerSheets = sheets.map((s) => ({...s, caption: s.label, viewerZoom: true, viewerPan: true}));
+  return (
+    <figure className="guide-viewer">
+      <div className="guide-tabs" role="tablist" aria-label={block.label || 'Guide pages'} onKeyDown={onKeyDown}>
+        {sheets.map((s, i) => (
+          <button key={i} ref={(el) => { tabRefs.current[i] = el; }} type="button" role="tab" id={`${id}-tab-${i}`} className="guide-tab"
+            aria-selected={i === current} aria-controls={`${id}-panel`} tabIndex={i === current ? 0 : -1} onClick={() => select(i)}>{s.label}</button>
+        ))}
+      </div>
+      <div className="guide-panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${current}`}>
+        <div className="guide-sheet" onClick={() => setOpen(true)}>
+          <Img key={sheet.image} src={mediaURL(sheet.image)} alt={sheet.alt || ''} width={sheet.width} height={sheet.height} loading="lazy" />
+        </div>
+        <div className="guide-meta">
+          <span>{sheet.label} · {current + 1} of {sheets.length}</span>
+          <button ref={zoomRef} type="button" className="guide-zoom" onClick={() => setOpen(true)}>View full size</button>
+        </div>
+      </div>
+      {block.caption && <figcaption>{block.caption}</figcaption>}
+      {open && (
+        <Lightbox images={viewerSheets} index={current} onClose={() => setOpen(false)}
+          onNavigate={(dir) => setCurrent((c) => (c + dir + sheets.length) % sheets.length)} restoreFocusRef={zoomRef} />
+      )}
+    </figure>
+  );
+}
+
 function groupGalleries(blocks){return blocks.reduce((result,block)=>{const previous=result[result.length-1];const layout=block.layout||'bento';const previousLayout=previous?.layout||'bento';if(block.type==='gallery'&&previous?.type==='gallery'&&layout===previousLayout&&!block.title&&!previous.title&&!block.separate&&!block.singleRow&&!previous.singleRow){previous.images=[...(previous.images||[]),...(block.images||[])];return result;}result.push({...block,images:block.images?[...block.images]:block.images});return result;},[]);}
 export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><div key={i} className={`block space-${b.spacing||'regular'} type-${b.type}`}>
  {b.type==='sectionHeading'&&<>{b.eyebrow&&<p className="eyebrow section-eyebrow">{b.eyebrow}</p>}<h2 className="project-section-heading">{b.title}</h2>{b.overview&&<div className="text-block section-overview"><Text>{b.overview}</Text></div>}</>}
@@ -372,6 +442,7 @@ export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><di
  {b.type==='split'&&<div className={`split image-${b.side||'left'}`}><Img src={mediaURL(b.image)} alt={b.alt||''} loading="lazy"/><div><h2>{b.title}</h2><Text>{b.body}</Text></div></div>}
  {b.type==='video'&&(b.width==='two-thirds'?<div className="width-two-thirds"><Video block={b}/></div>:<Video block={b}/>)}
  {b.type==='scene'&&<SceneBlock block={b}/>}
+ {b.type==='guide'&&<GuideViewer block={b}/>}
  {b.type==='videoPair'&&<div className="video-pair">{(b.videos||[]).map((v,j)=><Video key={j} block={v}/>)}</div>}
  {b.type==='caseSection'&&<div className="case-section">{b.eyebrow&&<p className="eyebrow">{b.eyebrow}</p>}<h2 className="project-section-heading">{b.title}</h2><div className="text-block"><Text>{b.body}</Text></div>{b.visual&&<figure className="case-visual"><Img src={mediaURL(b.visual)} alt={b.visualAlt||''} loading="lazy"/></figure>}{b.linkHref&&b.linkLabel&&<a className="text-link" href={b.linkHref}>{b.linkLabel} <Arrow/></a>}</div>}
  {b.type==='responsibility'&&<div className="responsibility-block">
@@ -558,7 +629,7 @@ function Project({p}){
     window.addEventListener('scroll',onScroll,{passive:true});
     return ()=>window.removeEventListener('scroll',onScroll);
   },[p.slug]);
-  return <><header className="project-intro"><a className="eyebrow" href={'/?category='+encodeURIComponent(p.category)+'#work'}>All {p.category.toLowerCase()} <Arrow/></a>{collection&&<a className="eyebrow collection-link" href={'/'+collection.slug}>Part of the {collection.company} collection <Arrow/></a>}<h1>{p.title}</h1><p className="summary">{p.summary}</p><dl><div><dt>Company</dt><dd>{p.company}</dd></div><div><dt>Role</dt><dd>{p.role}</dd></div></dl></header>{p.heroScene?<div className="project-hero-scene"><SceneBlock block={p.heroScene} eager/></div>:<figure className="project-hero">{p.coverVideo?<HeroVideo p={p}/>:<Img src={mediaURL(p.cover)} alt={p.coverAlt} width={p.coverWidth} height={p.coverHeight} loading="eager"/>}{p.coverCaption&&<figcaption>{p.coverCaption}</figcaption>}</figure>}<section className="overview"><h2>The work</h2><div><Text>{p.overview}</Text></div></section><ProjectBrief brief={p.projectBrief}/>{p.outcomes?.length>0&&<section className="outcomes" aria-label="Project outcomes">{p.outcomes.map((o,i)=><div key={i}><strong>{o.value}</strong><p>{o.label}</p></div>)}</section>}<Blocks blocks={p.blocks}/>{related.length>0&&<section className="related-projects" aria-label="Related projects"><p className="eyebrow">Related work</p><div className="related-grid">{related.map(r=><Card key={r.slug} p={r} context="related"/>)}</div></section>}<nav className="project-next" aria-label="Next project"><span>Next project</span><a href={'/'+next.slug} onClick={()=>track('next_project_click',{slug:next.slug,title:next.title})}>{next.title}<Arrow/></a></nav></>;}
+  return <><header className="project-intro"><a className="eyebrow" href={'/?category='+encodeURIComponent(p.category)+'#work'}>All {p.category.toLowerCase()} <Arrow/></a>{collection&&<a className="eyebrow collection-link" href={'/'+collection.slug}>Part of the {collection.company} collection <Arrow/></a>}<h1>{p.title}</h1><p className="summary">{p.summary}</p><dl><div><dt>Company</dt><dd>{p.company}</dd></div><div><dt>Role</dt><dd>{p.role}</dd></div>{p.period&&<div><dt>Period</dt><dd>{p.period}</dd></div>}</dl></header>{p.heroScene?<div className="project-hero-scene"><SceneBlock block={p.heroScene} eager/></div>:<figure className="project-hero">{p.coverVideo?<HeroVideo p={p}/>:<Img src={mediaURL(p.cover)} alt={p.coverAlt} width={p.coverWidth} height={p.coverHeight} loading="eager"/>}{p.coverCaption&&<figcaption>{p.coverCaption}</figcaption>}</figure>}<section className="overview"><h2>The work</h2><div><Text>{p.overview}</Text></div></section><ProjectBrief brief={p.projectBrief}/>{p.outcomes?.length>0&&<section className="outcomes" aria-label="Project outcomes">{p.outcomes.map((o,i)=><div key={i}><strong>{o.value}</strong><p>{o.label}</p></div>)}</section>}<Blocks blocks={p.blocks}/>{related.length>0&&<section className="related-projects" aria-label="Related projects"><p className="eyebrow">Related work</p><div className="related-grid">{related.map(r=><Card key={r.slug} p={r} context="related"/>)}</div></section>}<nav className="project-next" aria-label="Next project"><span>Next project</span><a href={'/'+next.slug} onClick={()=>track('next_project_click',{slug:next.slug,title:next.title})}>{next.title}<Arrow/></a></nav></>;}
 function Collection({c}){const linked=(c.linkedProjects||[]).map(s=>projects.find(p=>p.slug===s)).filter(Boolean);return <><header className="project-intro collection-intro"><p className="eyebrow">Company collection</p><h1>{c.company}</h1><p className="summary">{c.scope}</p><dl>{c.role&&<div><dt>Role</dt><dd>{c.role}</dd></div>}{c.tenure&&<div><dt>Tenure</dt><dd>{c.tenure}</dd></div>}</dl></header>{c.cover&&<figure className="project-hero"><Img src={mediaURL(c.cover)} alt={c.coverAlt||c.company} loading="eager"/></figure>}<Blocks blocks={c.blocks}/>{linked.length>0&&<section className="collection-projects" aria-label="Projects in this collection"><h2>Projects</h2><div className="project-grid columns-2 gap-comfortable">{linked.map(p=><Card key={p.slug} p={p}/>)}</div></section>}{c.additionalWork?.length>0&&<section className="additional-work" aria-label="Additional work"><h2>Additional work</h2><p className="additional-work-intro">Work that doesn't yet have a standalone case study but is part of the record.</p><div className="additional-work-grid">{c.additionalWork.map((item,i)=><figure key={i} className="additional-work-item"><Img src={mediaURL(item.image)} alt={item.imageAlt||item.title||''}/><figcaption><strong>{item.title}</strong>{item.note&&<span>{item.note}</span>}</figcaption></figure>)}</div></section>}</>;}
 function About(){return <section className="simple-page"><div className="about-intro"><div><p className="eyebrow">About Ayo</p><h1>The story.<br/>The system.<br/>The people using it.</h1></div>{settings.aboutPhoto&&<figure className="about-photo"><Img src={mediaURL(settings.aboutPhoto)} alt={settings.aboutPhotoAlt||''} loading="eager"/></figure>}</div><Text>{settings.about}</Text><a href="/resume" className="text-link" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a>{settings.awards?.length>0&&<section className="awards" aria-label="Awards and recognitions"><p className="eyebrow">Awards and recognitions</p>{settings.awards.map((a,i)=><div key={i}><h2>{a.title}</h2><p>{a.detail}</p></div>)}</section>}</section>;}
 function Resume(){return <section className="simple-page"><p className="eyebrow">Experience</p><h1>Brand, web,<br/>and creative direction.</h1>{settings.resume&&<a className="text-link" href={mediaURL(settings.resume)} download onClick={()=>track('resume_download',{})}>Download résumé <Arrow/></a>}<div className="experience">{[['AppOmni','Senior Visual Designer','Dec 2024–Oct 2026'],['Forge HQ','Founder, Creative Director','2020–Present'],['Meta, via TEKSystems','Creative Consultant, Keynote Storytelling (Contract)','2025'],['Secureframe','Principal Designer','2022–2024'],['Navan (TripActions)','Director of Design','2019–2022'],['MongoDB','Creative Director','2015–2019'],['DocuSign','Director of Creative Services','2012–2015']].map(([a,b,c])=><div key={a}><h2>{a}</h2><p>{b}</p><span>{c}</span></div>)}</div></section>;}

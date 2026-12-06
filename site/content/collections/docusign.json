@@ -10,6 +10,7 @@
   "cover": "/media/docusign/docusign-enterprise-campaign/d03bc46e4cc2acdf.webp",
   "coverAlt": "Enterprise Brand Campaigns project collage",
   "linkedProjects": [
+    "docusign-brand-system",
     "docusign-enterprise-campaign",
     "microsoft-docusign",
     "docusign-momentum"

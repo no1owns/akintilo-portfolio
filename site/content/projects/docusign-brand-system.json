@@ -1,0 +1,268 @@
+{
+  "slug": "docusign-brand-system",
+  "title": "DocuSign Brand System",
+  "category": "Brand Systems",
+  "order": 11.5,
+  "published": true,
+  "company": "DocuSign",
+  "role": "Director of Creative Services",
+  "period": "2012–2015",
+  "summary": "DocuSign’s 2014 brand guidelines alongside campaign photography, outdoor advertising and a signing demo built with PowerForms.",
+  "overview": "I led creative for DocuSign’s demand generation campaigns and built a team of seven. I built and maintained a shared library of brand assets and created presentation templates for everyone from webinar hosts to executives.",
+  "outcomes": [],
+  "cover": "/media/docusign/docusign-brand-system/docusign-guide-cover.webp",
+  "coverAlt": "Cover of DocuSign’s Visual & brand guidelines, dated October 31, 2014: the white DocuSign wordmark and the line “The Global Standard for Digital Transaction Management” on blue.",
+  "coverWidth": 2000,
+  "coverHeight": 1294,
+  "coverPosition": "center",
+  "heroScene": {
+    "variant": "pages",
+    "background": "#e7e9ec",
+    "caption": "Visual & brand guidelines, October 2014: the cover and the primary brand marks.",
+    "screens": [
+      {
+        "image": "/media/docusign/docusign-brand-system/docusign-guide-cover.webp",
+        "width": 2000,
+        "height": 1294,
+        "share": 58,
+        "alt": "Cover of DocuSign’s Visual & brand guidelines, dated October 31, 2014: the white DocuSign wordmark and the line “The Global Standard for Digital Transaction Management” on blue.",
+        "caption": "Guide cover"
+      },
+      {
+        "image": "/media/docusign/docusign-brand-system/docusign-guide-primary-brand-marks.webp",
+        "width": 2000,
+        "height": 1294,
+        "share": 42,
+        "alt": "Guide page “Primary brand marks”: three yellow signing tabs with a red down arrow, one carrying the DocuSign wordmark and one set in a blue mobile icon, beside a blue outline house icon.",
+        "caption": "Primary brand marks"
+      }
+    ]
+  },
+  "cardImage": "/media/docusign/docusign-brand-system/docusign-brand-system-card.webp",
+  "cardImageAlt": "The blue cover of DocuSign’s 2014 brand guidelines, with the primary brand marks page and its yellow signing tabs in front.",
+  "socialImage": "/media/docusign/docusign-brand-system/docusign-brand-system-social.webp",
+  "featured": false,
+  "relatedSlugs": [
+    "docusign-enterprise-campaign",
+    "microsoft-docusign",
+    "docusign-momentum"
+  ],
+  "companyFolder": "docusign",
+  "collection": "docusign",
+  "blocks": [
+    {
+      "type": "sectionHeading",
+      "title": "The signing tab",
+      "overview": "The yellow tab shows you where to sign. We used it alongside a photo of someone signing on a tablet, then gave it a much bigger role on a billboard.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/docusign/docusign-brand-system/docusign-ad-tablet-signing-tube.webp",
+          "width": 425,
+          "height": 285,
+          "alt": "Ad photo: a man on a train signing on a tablet, with the DocuSign wordmark, “a business contract while riding the tube,” a yellow Sign Here tab and the line “Sign anything, anywhere, anytime and on any device. #SignHere”.",
+          "caption": "Ad photography",
+          "maxWidth": 570
+        },
+        {
+          "image": "/media/docusign/docusign-enterprise-campaign/0b8d388023b31144.webp",
+          "width": 1500,
+          "height": 1125,
+          "alt": "Billboard concept on a city street: a large yellow signing tab beside “DocuSigned locally. Trusted globally.” above the line “The global standard for business transactions.”",
+          "caption": "Billboard concept",
+          "maxWidth": 510
+        }
+      ],
+      "centerRows": true,
+      "stackBelow": 600
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Inside the guide",
+      "overview": "The 2014 guide shows how much the placement mattered. A website header had room for the wordmark. The full signature with the tagline could sit in the footer. The same approach carried over to print.",
+      "spacing": "generous"
+    },
+    {
+      "type": "guide",
+      "label": "Brand guide pages",
+      "spacing": "regular",
+      "sheets": [
+        {
+          "label": "Digital placement",
+          "image": "/media/docusign/docusign-brand-system/docusign-guide-logo-placement-digital.webp",
+          "width": 2000,
+          "height": 1294,
+          "alt": "Guide page “Logo placement for digital materials”: a website with the DocuSign wordmark in its header and the full tagline lockup in its footer, beside an email with the wordmark at the top and the tagline lockup at the bottom."
+        },
+        {
+          "label": "Print placement",
+          "image": "/media/docusign/docusign-brand-system/docusign-guide-logo-placement-print.webp",
+          "width": 2000,
+          "height": 1294,
+          "alt": "Guide page “Logo placement for print materials”: a data sheet and a print ad, each with the wordmark at the top and the tagline lockup in a blue footer."
+        },
+        {
+          "label": "Logo with tagline",
+          "image": "/media/docusign/docusign-brand-system/docusign-guide-corporate-logo-tagline.webp",
+          "width": 2000,
+          "height": 1294,
+          "alt": "Guide page “Corporate logo with tagline”: the DocuSign wordmark with “The Global Standard for Digital Transaction Management” in horizontal and vertical lockups, in full color, in blue and reversed on blue."
+        },
+        {
+          "label": "Typography",
+          "image": "/media/docusign/docusign-brand-system/docusign-guide-typography.webp",
+          "width": 2000,
+          "height": 1294,
+          "alt": "Guide page “Approved typography”: alphabets in Maven Pro Light, Regular, Medium and Bold, with Arial and Helvetica as alternative typefaces."
+        },
+        {
+          "label": "Primary palette",
+          "image": "/media/docusign/docusign-brand-system/docusign-guide-primary-palette.webp",
+          "width": 2000,
+          "height": 1294,
+          "alt": "Guide page “Primary color palette”: blue, black and cool gray, with Pantone, CMYK, RGB and hex values for each."
+        },
+        {
+          "label": "Secondary palette",
+          "image": "/media/docusign/docusign-brand-system/docusign-guide-secondary-palette.webp",
+          "width": 2000,
+          "height": 1294,
+          "alt": "Guide page “Secondary color palette”: yellow, red, blue, gray blue, dark gray and light gray, with Pantone, CMYK, RGB and hex values for each."
+        },
+        {
+          "label": "Customer imagery",
+          "image": "/media/docusign/docusign-brand-system/docusign-guide-customer-imagery.webp",
+          "width": 2000,
+          "height": 1294,
+          "alt": "Guide page “Approved customer imagery”: a grid of photos of people at work, most with a small yellow signing tab placed where they interact with a document or device."
+        },
+        {
+          "label": "Product imagery",
+          "image": "/media/docusign/docusign-brand-system/docusign-guide-product-imagery.webp",
+          "width": 2000,
+          "height": 1294,
+          "alt": "Guide page “Approved product imagery”: DocuSign screens on phones, tablets and laptops, with a few close-ups of signing."
+        },
+        {
+          "label": "Content icons",
+          "image": "/media/docusign/docusign-brand-system/docusign-guide-content-iconography.webp",
+          "width": 2000,
+          "height": 1294,
+          "alt": "Guide page “Approved content iconography”: a grid of blue icons for content types such as white papers, case studies, webinars and demos."
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "One campaign, three messages",
+      "overview": "For credit unions, the message changed from trust to integration to accuracy. The yellow bands gave each ad room for a different set of symbols while keeping the series together.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/docusign/docusign-enterprise-campaign/fa6b59e1d4c9da56.webp",
+          "width": 600,
+          "height": 600,
+          "alt": "Credit union ad on navy: “Your members trust you. Credit Unions trust DocuSign.” beside a yellow band carrying BSI ISO 27001, TRUSTe and AICPA SOC seals and a download-arrow tab.",
+          "caption": "Trust"
+        },
+        {
+          "image": "/media/docusign/docusign-enterprise-campaign/9516a24b707bb519.webp",
+          "width": 600,
+          "height": 600,
+          "alt": "Credit union ad on navy: “Integrated to the CORE” beside a yellow band linking CRM, CLM and ERP around a download-arrow tab.",
+          "caption": "Integration"
+        },
+        {
+          "image": "/media/docusign/docusign-enterprise-campaign/b21399e6aa2bd182.webp",
+          "width": 600,
+          "height": 600,
+          "alt": "Credit union ad on navy: “100% In Good Order” beside a broad yellow band.",
+          "caption": "Accuracy"
+        }
+      ],
+      "stackBelow": 600
+    },
+    {
+      "type": "sectionHeading",
+      "title": "From the ad to the demo",
+      "overview": "For the Nest giveaway, people could try DocuSign as they entered. I built signing templates in PowerForms so we could reuse the experience for other industries by changing the artwork and the message.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/docusign/docusign-brand-system/docusign-ad-nest-sales-trail.webp",
+          "width": 600,
+          "height": 315,
+          "alt": "Ad with a glowing Nest thermostat: “Sales trail gone cold? Warm it up and close the deal. Demo DocuSign and enter to win a Nest.”",
+          "caption": "Ad",
+          "maxWidth": 600
+        },
+        {
+          "image": "/media/docusign/docusign-brand-system/docusign-nest-powerform-demo.webp",
+          "width": 768,
+          "height": 768,
+          "alt": "DocuSign PowerForm for the Nest giveaway: a blue header reading “Demo DocuSign and enter to win a Nest” above a Nest thermostat on a wood wall, with fields for full name, home size, central air and a signature.",
+          "caption": "Signing demo built in PowerForms",
+          "maxWidth": 768
+        }
+      ],
+      "centerRows": true,
+      "alignCenter": true,
+      "stackBelow": 900
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Out in the world",
+      "overview": "I directed photography for print, digital and outdoor campaigns. A transit placement gave riders time to read the copy. For the billboard concept, the headline had to work at a glance.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/docusign/docusign-brand-system/docusign-transit-placement.webp",
+          "width": 1920,
+          "height": 1284,
+          "alt": "Inside a train car, a passenger holds the rail beside a DocuSign card reading “Close deals faster.”",
+          "caption": "Transit placement"
+        },
+        {
+          "image": "/media/docusign/docusign-enterprise-campaign/ff2b5139f1e9bfaa.webp",
+          "width": 1500,
+          "height": 1125,
+          "alt": "Roadside billboard mockup on navy: a yellow signing tab in the corner and “The most trusted signature on the planet” under the DocuSign wordmark.",
+          "caption": "Billboard concept"
+        }
+      ],
+      "stackBelow": 600
+    }
+  ]
+}
