@@ -41,6 +41,12 @@ Shared fix: in a `singleRow` gallery where every image has a `maxWidth` and the 
 
 **Decided by:** Ayodeji (brief); implemented by Claude Code.
 
+## 2026-12-06 (fourth pass) — MongoDB Events: booth sketch restored to AWS re:Invent
+
+**Decision:** Ayodeji's notebook booth sketch (`526ddbba3ae29231.webp`, an earlier upload, not in Figma) goes back on `mongodb-events`. It opens the AWS re:Invent row, so the row reads sketch, render, built booth. This reverses the 2026-12-05 third-pass call to leave it out as a third re:Invent image. The sketch matches the built booth (logo tower and ring, front desk, code stations, storage), and its notebook date, 9/20, comes before the render's 10/02/17. It appears once; the hero and cover are unchanged.
+
+**Decided by:** Ayodeji; implemented by Claude Code.
+
 ## 2026-12-06 (third pass) — MongoDB Web Design: homepage concepts and device scenes
 
 **Decision:** `mongodb-web` now leads with a desktop monitor holding the homepage design. A new "Homepage concepts" section follows "The work". The 19 existing stills and both films are kept, and 11 new crops are added. The route, title, role, company, category, order, collection, card image, related work and project navigation are unchanged. Status: ready for review, not merged or published.
