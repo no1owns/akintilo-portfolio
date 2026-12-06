@@ -8,10 +8,73 @@
   "companyFolder": "mongodb",
   "collection": "mongodb",
   "role": "Creative Director",
-  "summary": "For the Stitch launch, I showed developers how an app comes together. For Atlas, I gave them a way to try building a cluster.",
-  "overview": "I worked with product marketing and product management on the Stitch launch, from the product pages and videos to the illustrations. For Atlas, I pitched and built an interactive cluster builder so developers could explore the service before launch.",
+  "summary": "I worked on how people found their way through MongoDB’s website, from comparing products to choosing a download. For developers exploring Atlas, I pitched and built a way to try configuring a cluster before launch.",
+  "overview": "I led a team of designers through a review and redesign of MongoDB’s design system across web, product and print. On the website, that work showed up in details like how navigation, forms and tables fit together across different pages.",
   "outcomes": [],
   "blocks": [
+    {
+      "type": "sectionHeading",
+      "title": "Across the site",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-homepage-editorial.webp",
+          "width": 2480,
+          "height": 2620,
+          "caption": "Homepage · editorial stories",
+          "alt": "Homepage design, editorial section: Events, Webinars, User Groups and University tabs over a large photo story inviting visitors to MongoDB events, above three smaller story cards for an analyst report, a white paper and an online course.",
+          "maxWidth": 600
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-world-2018-announcements.webp",
+          "width": 2560,
+          "height": 1736,
+          "caption": "Product announcements · MongoDB World 2018",
+          "alt": "Product announcements page design for MongoDB World 2018: the page title beside geometric pink, yellow and blue cube artwork, Day 1 and Day 2 tabs, and the first two announcement cards with placeholder text and Read the blog links."
+        }
+      ],
+      "centerRows": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-charts-data-sources.webp",
+          "width": 2520,
+          "height": 1080,
+          "caption": "MongoDB Charts page",
+          "alt": "MongoDB Charts page design: a New Data Source dialog setting permissions for users, beside the heading “Connect data sources securely” and a short explanation of data source access.",
+          "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-careers-photos.webp",
+          "width": 2480,
+          "height": 1460,
+          "caption": "Careers page · photo sequence",
+          "alt": "Careers page photo sequence: a MongoDB office lounge with green chairs and plants above two photos of open-plan desks and a seating area."
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Finding a product",
+      "spacing": "generous"
+    },
     {
       "type": "gallery",
       "title": "",
@@ -47,26 +110,12 @@
       "stackBelow": 900,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-web/mongodb-stitch-product-page.webp",
-          "width": 2880,
-          "height": 1906,
-          "caption": "Stitch product page",
-          "alt": "Opening of the MongoDB Stitch product page: a green hero reading “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons, Services, Features, Pricing and FAQ links, and four Stitch services: QueryAnywhere, Functions, Triggers and Mobile Sync, marked Coming Soon.",
-          "mobileImage": "/media/mongodb/mongodb-web/mongodb-stitch-product-page-hero.webp",
-          "mobileWidth": 1160,
-          "mobileHeight": 760,
-          "mobileAlt": "Hero of the MongoDB Stitch product page: “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons on green."
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/mongodb-atlas-feature-navigation.webp",
-          "width": 2280,
-          "height": 2112,
-          "caption": "Atlas feature navigation",
-          "alt": "Atlas feature navigation: “Much more than MongoDB hosting” above a list of Data explorer, Queryable backups (selected), Real-time performance panel and Live import, beside a laptop illustration with a magnified view of query results.",
-          "fullImage": "/media/mongodb/mongodb-web/mongodb-atlas-feature-navigation-section.webp",
-          "mobileImage": "/media/mongodb/mongodb-web/mongodb-atlas-feature-navigation-section.webp",
-          "mobileWidth": 2280,
-          "mobileHeight": 1140
+          "image": "/media/mongodb/mongodb-web/mongodb-site-navigation.webp",
+          "width": 2928,
+          "height": 890,
+          "caption": "Site navigation · primary and secondary",
+          "alt": "Site navigation designs: the primary navigation with utility links, Free Sandbox and Download buttons, the MongoDB logo and main menu, and below it a secondary navigation bar with Welcome selected among Meet the Team, Locations, Departments, Engineering, Sales and New Grads/Students.",
+          "viewerPan": true
         }
       ]
     },
@@ -80,30 +129,103 @@
       "stackBelow": 900,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-web/mongodb-code-snippet-component.webp",
-          "width": 1266,
-          "height": 918,
-          "caption": "Code snippet component",
-          "alt": "Code snippet component: a five-line sample that creates a MongoDB client from a connection string, on a dark panel with line numbers, syntax colors and a green Copy snippet button.",
-          "fullImage": "/media/mongodb/mongodb-web/mongodb-code-snippet-component-section.webp",
-          "mobileImage": "/media/mongodb/mongodb-web/mongodb-code-snippet-component-section.webp",
-          "mobileWidth": 1266,
-          "mobileHeight": 652
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/mongodb-download-center-form.webp",
-          "width": 2332,
-          "height": 1208,
-          "caption": "Download Center",
-          "alt": "Download Center form: MongoDB Community Server selected beside Enterprise Server, with Server, Platform, Version and Package menus, a green Download button and the download link."
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-feature-selector.webp",
+          "width": 2480,
+          "height": 1100,
+          "caption": "Atlas feature navigation",
+          "alt": "Atlas feature navigation design: “Much more than MongoDB hosting” above a list of Data explorer, Queryable backups (selected), Real-time performance panel and Live import, beside a laptop illustration with a magnified view of query results.",
+          "viewerPan": true
         }
       ]
     },
     {
       "type": "sectionHeading",
-      "title": "Explaining Stitch",
-      "overview": "For developers looking at Stitch, the question was simple. How much of the backend would they still need to build themselves?",
+      "title": "Choosing and configuring Atlas",
       "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-azure-regions.webp",
+          "width": 2880,
+          "height": 1976,
+          "caption": "Region availability · Atlas on Azure",
+          "alt": "Region availability design for Atlas on Azure: a dark world map with green markers for each region, above region lists for the Americas, EMEA and Asia.",
+          "maxWidth": 867
+        }
+      ],
+      "centerRows": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-pricing-calculator.webp",
+          "width": 1280,
+          "height": 1280,
+          "caption": "Pricing calculator",
+          "alt": "Pricing calculator design: AWS, Google Cloud Platform and Azure provider choices, a region menu, an instance slider set to M20 with 2 GB RAM and 10 GB storage, an estimated cost of $0.08 per hour and a Get started free button.",
+          "maxWidth": 560
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-signup-faq.webp",
+          "width": 2200,
+          "height": 1460,
+          "caption": "Sign-up and FAQs",
+          "alt": "Atlas sign-up design: a “Get started free, no credit card required” form with password rules and a Get started free button, beside a Frequently Asked Questions column."
+        }
+      ],
+      "centerRows": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Explaining Stitch",
+      "spacing": "generous",
+      "overview": "I worked with product marketing and product management on the Stitch launch, from the product pages and videos to the illustrations."
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-stitch-product-page.webp",
+          "width": 2880,
+          "height": 1906,
+          "caption": "Stitch product page",
+          "alt": "Opening of the MongoDB Stitch product page: a green hero reading “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons, Services, Features, Pricing and FAQ links, and four Stitch services: QueryAnywhere, Functions, Triggers and Mobile Sync, marked Coming Soon.",
+          "mobileImage": "/media/mongodb/mongodb-web/mongodb-stitch-product-page-hero.webp",
+          "mobileWidth": 1160,
+          "mobileHeight": 760,
+          "mobileAlt": "Hero of the MongoDB Stitch product page: “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons on green."
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-mobile-product-modules.webp",
+          "width": 662,
+          "height": 734,
+          "caption": "Mobile layout exploration · Atlas copy",
+          "alt": "Mobile product page exploration with Atlas copy: two stacked feature modules, Automated operations with a rocket icon and Secure from the start with a lock icon, each with a short description.",
+          "maxWidth": 520
+        }
+      ],
+      "centerRows": true
     },
     {
       "type": "video",
@@ -113,6 +235,88 @@
       "poster": "/media/mongodb/mongodb-web/video-mongodb-stitch-poster.webp",
       "playback": "controls",
       "caption": "Worked with MongoDB product marketing and product management on the web, campaign, and video assets for the Stitch launch."
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Web components in context",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-download-center-form.webp",
+          "width": 2332,
+          "height": 1208,
+          "caption": "Download Center",
+          "alt": "Download Center form: MongoDB Community Server selected beside Enterprise Server, with Server, Platform, Version and Package menus, a green Download button and the download link."
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-download-confirmation.webp",
+          "width": 1446,
+          "height": 676,
+          "caption": "Download confirmation",
+          "alt": "Download confirmation dialog design: a download arrow, “Thank you for downloading MongoDB.”, “Your download should begin shortly.”, a Download not starting? link and a close button."
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-comparison-table.webp",
+          "width": 2360,
+          "height": 1000,
+          "caption": "Comparison table",
+          "alt": "Comparison table design: MongoDB Atlas and mLab compared on cloud provider support, sharded clusters, cross-region replication, instance configuration and availability of the latest MongoDB version, with the Atlas column highlighted in green.",
+          "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-form-feedback.webp",
+          "width": 1580,
+          "height": 890,
+          "caption": "Form feedback",
+          "alt": "Form field designs: default, disabled, focused and error states, including the message “Please enter a valid email address”, closed and open select menus, a filled field, a text area, and checked and disabled radio buttons and checkboxes."
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-customer-story-rbs.webp",
+          "width": 2532,
+          "height": 1180,
+          "caption": "Customer story",
+          "alt": "Customer story design: a green Royal Bank of Scotland panel beside a summary of RBS’s data-as-a-service work, a quotation about Data Fabric, a Learn more button and carousel dots.",
+          "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-code-snippet-example.webp",
+          "width": 1266,
+          "height": 770,
+          "caption": "Code snippet component",
+          "alt": "Code snippet component: a five-line sample that creates a MongoDB client from a connection string, on a dark panel with line numbers, syntax colors and a green Copy snippet button."
+        }
+      ]
     }
   ],
   "cover": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-walkthrough-poster.webp",
