@@ -2,7 +2,7 @@
   "slug": "mongodb-the-next-generation-database",
   "title": "MongoDB Brand System",
   "category": "Brand Systems",
-  "order": 16,
+  "order": 0.2,
   "published": true,
   "company": "MongoDB",
   "role": "Creative Director",
@@ -522,7 +522,7 @@
   "coverPosition": "center",
   "cardImage": "/media/mongodb/mongodb-the-next-generation-database/mongodb-next-generation-leaf-detail.webp",
   "cardImageAlt": "Detail of the Next Generation homepage illustration: a split leaf rising from glass data blocks, linked to people at desks and on their phones.",
-  "featured": false,
+  "featured": true,
   "relatedSlugs": [
     "mongodb-web",
     "dream-big",
