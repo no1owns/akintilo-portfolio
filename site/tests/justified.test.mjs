@@ -240,6 +240,16 @@ test("singleRow: a capped image that would end up taller than the row joins it a
   assert.ok(row.height <= 320);
 });
 
+test("singleRow: when every image is capped, the caps hold if they fit and the row shrinks to fit if not", () => {
+  const images = [{ ...img(1760, 780, "desktop"), maxWidth: 635 }, { ...img(640, 820, "phone"), maxWidth: 220 }];
+  const [wide] = computeJustifiedRows(images, 1313, 12, { singleRow: true });
+  assert.deepEqual(wide.images.map((im) => Math.round(im.ratio * (im.displayHeight || wide.height))), [635, 220]);
+  const [tablet] = computeJustifiedRows(images, 720, 12, { singleRow: true });
+  const widths = tablet.images.map((im) => im.ratio * (im.displayHeight || tablet.height));
+  assert.ok(Math.abs(widths[0] + widths[1] + 12 - 720) < 1e-3, "fills the column without overflowing");
+  assert.ok(tablet.images.every((im) => !im.displayHeight), "neither image is past its cap, so they share one height");
+});
+
 test("phone: a capped image alone in its row renders at its cap, not the full width", () => {
   const images = [img(1920, 1920, "art"), img(1600, 1600, "post"), { ...img(400, 400, "small"), maxWidth: 320 }];
   const rows = computeJustifiedRows(images, 346, 8, { singleRow: true });

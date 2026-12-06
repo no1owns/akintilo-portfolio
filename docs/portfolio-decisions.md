@@ -2,6 +2,45 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-06 (fifth pass) — MongoDB Brand System follow-up: decisions on color, scale, tone and format
+
+**Decision:** `mongodb-the-next-generation-database` keeps its route, ID, title, category, credits, related work, navigation and card image (the leaf detail). The page now shows how decisions were made, not just the range of work. All 21 existing examples that were on the page stay, except the three-row icon crop, which a tighter two-row crop replaces. 13 new files come from the Figma originals. Status: local branch for review, not pushed or merged.
+
+- **Opening:**
+  - **Hero:** the horizontal street-wall mockup (2031:15201), exported from the 1920px source photo with a light top trim. The headline, leaf, people and street edge all stay in frame, and the caption calls it a mockup. The share image follows the new cover.
+  - **Phones:** the vertical billboard (2031:15156) was tried for narrow screens and not used. Its headline reads smaller than the street wall's.
+  - **Files:** the previous homepage hero file is kept, and the old local copies of both photos match the Figma sources.
+- **"The work":** the brief's suggested two paragraphs, covering the team review, Ayodeji's own icon work, documentation, training and the brand asset platform. No site copy or career notes mention training, so that sentence comes from the brief alone.
+- **Identity:**
+  - **Marks:** the full wordmark (0:4987, white margins added on its own white ground) sits beside the leaf light/dark study.
+  - **Type:** the desktop and phone type specimens are a pair.
+  - **Color:** color combination studies (0:558) sit beside the same colors applied in icons and illustrations (0:672). Both are cropped to content and captioned as studies, not approved standards.
+- **Drawing a database:**
+  - **Construction:** construction and small-size examples, unchanged.
+  - **Icon families:** two rows (20 icons) instead of three, still opening the full Web Icons sheet in the viewer.
+  - **Icon scaling:** the brief's protected scaling evidence, shown full width at the same scale as the family rows. The 16–256px and stroke labels are readable.
+  - **Color themes:** a smaller crop showing all four treatments.
+- **Illustrating technical ideas:**
+  - **Storefronts:** the light storefront (2034:24505) and the green one (2034:24507) at equal scale. Both come from 4096px sources resized identically, so the shop sits in the same place, with the brief's caption.
+  - **Scenes:** the wide connected scene and the driving/gaming pair, unchanged.
+  - **Sketches:** the two transaction sketches (2034:24872, 2034:24871) sit last, at one shared scale, as a separate study captioned "Two ways to illustrate transactions."
+- **Developers:**
+  - **Syntax palettes:** Base16 and the deuteranomaly simulation sit side by side in one row, with the same swatch order. They are about 650px shorter than the two full-width panels they replace.
+  - **Code and recruiting:** the annotated code example stays the larger piece. The "We're Hiring!" graphic (2034:24873) sits beside it, captioned as recruiting.
+  - **Copy:** the verified WCAG and outcome sentences are unchanged.
+- **Atlas:**
+  - **Caption:** corrected to the brief's copy; the banner sentence was checked against the ad.
+  - **Lockup:** the stacked lockup (2027:13728) was not added. It is a 192×110 logo that repeats the wordmark already in every ad.
+- **Values:**
+  - **Order:** the tone exploration (2034:24405) leads at full width, with its axis labels legible at 1440 and named again in the caption. The five color panels (2034:24449) follow in order. Then come the two photo posters, then the hanging posters beside the brace cards (2032:15211), and the T-shirt front and back last as a smaller detail.
+  - **Section text:** uses the brief's caption.
+  - **Panel resolution:** the color panels come from a 926px source, so they are slightly soft at full width.
+- **Phones:** pairs stack below 600px wide. The icon scaling board, tone exploration and color panels pan sideways in the viewer.
+
+Shared fix: in a `singleRow` gallery where every image has a `maxWidth` and the caps don't fit side by side (e.g. the type pair on a tablet), the row now shrinks to fill the column instead of overflowing. The test is in `tests/justified.test.mjs`. The only other all-capped rows are two single images on MongoDB Web Design, and they render the same as before.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code.
+
 ## 2026-12-06 (fourth pass) — MongoDB Events: booth sketch restored to AWS re:Invent
 
 **Decision:** Ayodeji's notebook booth sketch (`526ddbba3ae29231.webp`, an earlier upload, not in Figma) goes back on `mongodb-events`. It opens the AWS re:Invent row, so the row reads sketch, render, built booth. This reverses the 2026-12-05 third-pass call to leave it out as a third re:Invent image. The sketch matches the built booth (logo tower and ring, front desk, code stations, storage), and its notebook date, 9/20, comes before the render's 10/02/17. It appears once; the hero and cover are unchanged.

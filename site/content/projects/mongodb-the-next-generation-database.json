@@ -7,7 +7,7 @@
   "company": "MongoDB",
   "role": "Creative Director",
   "summary": "A shared set of icons, illustrations and design standards for MongoDB’s developer community and the teams behind the brand.",
-  "overview": "At MongoDB, I led the design team and worked directly on the icons we used across the website and presentations. A developer reading a code example and an employee walking past a poster in the office had very different needs. We had to decide what should stay familiar and where the brand could stretch.\n\nI also launched a brand asset platform so teams could find approved artwork and templates without sending every request through design.",
+  "overview": "I led the design team as we reviewed how MongoDB showed up across the website, product and print. I designed icons for the website and presentations, and worked with the team to document how the brand should be used.\n\nI trained teams on the design system and launched a brand asset platform where they could find approved artwork and templates.",
   "outcomes": [],
   "blocks": [
     {
@@ -22,30 +22,76 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
       "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-wordmark.webp",
+          "width": 2614,
+          "height": 1101,
+          "alt": "The full MongoDB wordmark: the green leaf beside “mongoDB” in dark gray, on a white ground."
+        },
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-leaf-light-dark-study.webp",
           "width": 2274,
           "height": 1378,
           "alt": "The MongoDB leaf on a light background and on a dark background, each with its matching pair of color swatches.",
           "caption": ""
-        },
+        }
+      ],
+      "stackBelow": 600
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-type-pairing-desktop.webp",
           "width": 1760,
           "height": 780,
           "alt": "Desktop type specimen: the eyebrow “Database as a Service,” the headline “Automated cloud service for MongoDB on Microsoft Azure” and the supporting line “MongoDB Atlas is the easiest way to deploy, run, and scale MongoDB on Microsoft Azure.”",
-          "caption": ""
+          "caption": "Desktop",
+          "maxWidth": 635
         },
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-type-pairing-mobile.webp",
           "width": 640,
           "height": 820,
           "alt": "The same eyebrow, headline and supporting line set for a phone screen, with the headline wrapping over four lines.",
-          "caption": ""
+          "caption": "Phone",
+          "maxWidth": 220
         }
       ],
-      "separate": true
+      "stackBelow": 600,
+      "centerRows": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-color-combinations.webp",
+          "width": 2496,
+          "height": 1600,
+          "alt": "Color combination studies: rows of paired squares setting MongoDB greens against dark green, yellow, cyan, orange and blue accents.",
+          "caption": "Color combination studies"
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-color-applied-examples.webp",
+          "width": 2460,
+          "height": 1333,
+          "alt": "The same colors applied: a monitor icon with a green-to-teal screen, two icon tiles combining green, dark green, cyan and yellow, and a line drawing of a database stack.",
+          "caption": "The same greens and accents in icons and illustrations"
+        }
+      ],
+      "stackBelow": 600
     },
     {
       "type": "sectionHeading",
@@ -59,6 +105,7 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
       "images": [
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-database-icon-construction.webp",
@@ -75,7 +122,7 @@
           "caption": ""
         }
       ],
-      "separate": true
+      "stackBelow": 600
     },
     {
       "type": "gallery",
@@ -83,18 +130,54 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-web-icons-rows.webp",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-web-icons-two-rows.webp",
           "width": 2875,
-          "height": 936,
-          "alt": "Three rows from the MongoDB web icon set, drawn in a thin gray line style with labels such as Security, Highly Available, Backup, Integrations, API, Privacy, Call, Search and Download.",
-          "caption": "",
+          "height": 660,
+          "alt": "Two rows from the MongoDB web icon set, drawn in a thin gray line style and labeled Security, Highly Available, Backup, Consistency, Share, Learn, Read, Cluster and Data Subset, then Integrations, API, Pipelines, Privacy, Rocket, University, Use Cases, Features, FAQ and Pricing.",
+          "caption": "Icon families",
           "fullImage": "/media/mongodb/mongodb-the-next-generation-database/mongodb-web-icons-sheet.webp",
           "fullImageAlt": "The complete MongoDB Web Icons sheet: seven rows of labeled line icons, a scaling chart from 16px to 256px, and the icons in four color themes."
         }
-      ],
-      "separate": true
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-icon-scaling.webp",
+          "width": 2875,
+          "height": 730,
+          "alt": "Icon scaling: the Highly Available icon, a location pin with rays, at 16, 20, 24, 32, 36, 48, 64, 128 and 256 pixels, labeled with its stroke weight, which steps from 1px to 2px, 4px and 8px as the icon grows.",
+          "caption": "Icon scaling",
+          "viewerPan": true
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-icon-color-themes.webp",
+          "width": 1180,
+          "height": 370,
+          "alt": "Color themes: the same community icon in black on white, white on a black square, green, and green with a dark green speech bubble.",
+          "caption": "Color themes",
+          "maxWidth": 539
+        }
+      ]
     },
     {
       "type": "sectionHeading",
@@ -108,7 +191,14 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
       "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-illustration-store-network-light.webp",
+          "width": 2880,
+          "height": 1988,
+          "alt": "The storefront illustration on white: the shop at the center, linked by dotted lines to four phones with location pins, checkmarks and data, the devices outlined in green with orange accents."
+        },
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-illustration-store-network.webp",
           "width": 2880,
@@ -117,7 +207,8 @@
           "caption": ""
         }
       ],
-      "separate": true
+      "caption": "The storefront stays in the center. On green, light edges and shadows separate the devices from the background.",
+      "stackBelow": 600
     },
     {
       "type": "gallery",
@@ -125,6 +216,7 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
       "images": [
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-illustration-data-journey.webp",
@@ -133,8 +225,7 @@
           "alt": "A wide isometric illustration: people watching a chart on a screen, developers at desks, a cloud holding the MongoDB leaf, and commuters beside a train, all linked by data paths.",
           "caption": ""
         }
-      ],
-      "separate": true
+      ]
     },
     {
       "type": "gallery",
@@ -142,6 +233,7 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
       "images": [
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-illustration-driving.webp",
@@ -158,7 +250,34 @@
           "caption": ""
         }
       ],
-      "separate": true
+      "stackBelow": 600
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-transaction-sketch-security.webp",
+          "width": 1402,
+          "height": 850,
+          "alt": "Pencil sketch: data sources, charts and code windows wired into a cube marked with the MongoDB leaf, which projects a secure connection to a person at a laptop showing a shield and a checkmark.",
+          "maxWidth": 521
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-transaction-sketch-leaf.webp",
+          "width": 898,
+          "height": 850,
+          "alt": "Pencil sketch: a developer at a desk working on a web page, connected by a cable to a large green leaf that links to databases, charts and code, with “MongoDB” lettered along the line.",
+          "maxWidth": 334
+        }
+      ],
+      "caption": "Two ways to illustrate transactions.",
+      "stackBelow": 600,
+      "centerRows": true
     },
     {
       "type": "sectionHeading",
@@ -172,6 +291,7 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
       "images": [
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-syntax-palette-atom-base16.webp",
@@ -179,17 +299,7 @@
           "height": 877,
           "alt": "Eight syntax colors from the Atom Base16 theme on a dark background, labeled Red, Orange, Yellow, Green, Cyan, Blue, Purple and Brown.",
           "caption": "Atom Base16"
-        }
-      ],
-      "separate": true
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "images": [
+        },
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-syntax-palette-deuteranomaly.webp",
           "width": 2560,
@@ -198,7 +308,7 @@
           "caption": "Deuteranomaly simulation"
         }
       ],
-      "separate": true
+      "stackBelow": 600
     },
     {
       "type": "gallery",
@@ -206,16 +316,24 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
       "images": [
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-product-overview-code.webp",
           "width": 1380,
           "height": 476,
           "alt": "A “What is MongoDB?” section of the website: a short introduction and a MongoDB University link beside a dark code window, with lines tracing document fields such as name, age, status and groups to “field: value” labels.",
-          "caption": ""
+          "caption": "Annotated code example on the website"
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-hiring-code-graphic.webp",
+          "width": 800,
+          "height": 600,
+          "alt": "Recruiting graphic: a dark code editor window on green, with the MongoDB leaf and three numbered lines reading { \"message\" : \"We’re Hiring!\" } followed by a cursor.",
+          "caption": "Recruiting graphic, using code as a visual idea"
         }
       ],
-      "separate": true
+      "stackBelow": 600
     },
     {
       "type": "text",
@@ -234,7 +352,7 @@
     {
       "type": "sectionHeading",
       "title": "MongoDB Atlas",
-      "overview": "The tall Atlas ad has room for an illustration and a fuller pitch. At 320 pixels wide and 50 pixels high, the message has to land in a few words.",
+      "overview": "The tall ad makes room for a longer pitch. The portrait pairs the message with a laptop illustration. The wide banner places the message between the Atlas logo and the button.",
       "spacing": "generous"
     },
     {
@@ -281,7 +399,7 @@
     {
       "type": "sectionHeading",
       "title": "Company values",
-      "overview": "For the office posters, the words became the artwork. Each value had its own composition, with the leaf tying the series together.",
+      "overview": "We explored how the same values could sound serious or friendly. The braces gave the posters and smaller pieces a common feature, even as the colors changed.",
       "spacing": "generous"
     },
     {
@@ -290,6 +408,42 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-tone-exploration.webp",
+          "width": 3200,
+          "height": 2135,
+          "alt": "Tone exploration: value posters placed on two axes, serious to friendly and logical to aspirational. They include a boxed Think Big, Go Far poster, a bold Build Together, a fine-line Think Big, Go Far, a head-shaped Think Big, Go Far, a No Camping parody poster and an engraved-style DB DSGN badge.",
+          "caption": "Placed between serious and friendly, logical and aspirational.",
+          "viewerPan": true
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-color-panels.webp",
+          "width": 1852,
+          "height": 800,
+          "alt": "Five tall color panels, one per value: Think Big, Go Far on charcoal; Make It Matter on orange; Build Together on red; Be Intellectually Honest on teal; and Own What You Do on green. Each has a short description, and large outlined letters across the five spell GIANT.",
+          "viewerPan": true
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
       "images": [
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-build-together.webp",
@@ -306,7 +460,7 @@
           "caption": ""
         }
       ],
-      "separate": true
+      "stackBelow": 600
     },
     {
       "type": "gallery",
@@ -314,7 +468,7 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
-      "width": "five-sixths",
+      "separate": true,
       "images": [
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-poster-series.webp",
@@ -322,9 +476,15 @@
           "height": 1526,
           "alt": "Five dark office posters hung from clips, one per value: Think Big, Go Far; Make It Matter; Build Together; Be Intellectually Honest; and Own What You Do, each set in green and white between gray curly braces.",
           "caption": ""
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-brace-pieces.webp",
+          "width": 1920,
+          "height": 1440,
+          "alt": "Small square cards scattered on a dark surface, each setting a value between curly braces, such as Build Together, Make It Matter and Own What You Do, in pink, orange, green, white and black."
         }
       ],
-      "separate": true
+      "stackBelow": 600
     },
     {
       "type": "gallery",
@@ -332,30 +492,33 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
-      "width": "two-thirds",
+      "separate": true,
       "images": [
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-tshirt-front.webp",
           "width": 900,
           "height": 1202,
           "alt": "Front of a black MongoDB T-shirt, with the green leaf on the chest.",
-          "caption": "The values T-shirt, with the leaf on the front and the five values on the back."
+          "caption": "The values T-shirt, with the leaf on the front and the five values on the back.",
+          "maxWidth": 300
         },
         {
           "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-values-tshirt-back.webp",
           "width": 900,
           "height": 1231,
           "alt": "Back of the T-shirt: “MongoDB unleashes the power of software and data for innovators everywhere,” above the five values: Think big, go far; Make it matter; Build together; Be intellectually honest; Own what you do.",
-          "caption": ""
+          "caption": "",
+          "maxWidth": 300
         }
       ],
-      "separate": true
+      "centerRows": true,
+      "stackBelow": 600
     }
   ],
-  "cover": "/media/mongodb/mongodb-the-next-generation-database/mongodb-next-generation-homepage.webp",
-  "coverAlt": "MongoDB homepage hero headlined “The Next Generation of MongoDB,” with the line “MongoDB Server 4.0 with multi-document ACID transactions, to mobile, serverless and cloud updates” and a Start free button, beside an isometric scene of a split leaf rising from glass data blocks, linked to people at desks and on their phones.",
-  "coverWidth": 2880,
-  "coverHeight": 1620,
+  "cover": "/media/mongodb/mongodb-the-next-generation-database/mongodb-next-generation-street-wall-mockup.webp",
+  "coverAlt": "Mockup of the Next Generation of MongoDB campaign on a green street wall: the headline, a line about MongoDB Server 4.0 with multi-document ACID transactions, and an isometric leaf rising from glass data blocks among people at desks and on their phones, above a sidewalk with pedestrians and cyclists.",
+  "coverWidth": 1920,
+  "coverHeight": 1312,
   "coverPosition": "center",
   "cardImage": "/media/mongodb/mongodb-the-next-generation-database/mongodb-next-generation-leaf-detail.webp",
   "cardImageAlt": "Detail of the Next Generation homepage illustration: a split leaf rising from glass data blocks, linked to people at desks and on their phones.",
@@ -366,5 +529,6 @@
     "mongodb-events"
   ],
   "companyFolder": "mongodb",
-  "collection": "mongodb"
+  "collection": "mongodb",
+  "coverCaption": "Mockup of the Next Generation campaign on a street wall."
 }
