@@ -9,58 +9,155 @@
   "collection": "mongodb",
   "role": "Creative Director",
   "summary": "Conference branding and environmental design for MongoDB World and AWS re:Invent.",
-  "overview": "I directed event identity and creative systems for MongoDB World and the company's AWS re:Invent presence. The work connected booth environments, interactive displays, technical presentations, motion, and supporting materials for developer audiences.",
-  "projectBrief": {
-    "context": "MongoDB's conference program needed to explain a developer platform within high-traffic event environments and technical presentations.",
-    "challenge": "The creative had to attract attention on the show floor while giving engineers and presenters a clear structure for more detailed product stories.",
-    "contribution": "I directed event identity and creative across booth environments, interactive displays, presentations, motion, and supporting materials.",
-    "approach": "I worked with technical presenters, internal partners, vendors, and motion studios to connect the environment with the content presented inside it.",
-    "outcome": "The broader MongoDB event program supported more than 2,000 attendees plus virtual audiences across MongoDB World, .local, and AWS re:Invent."
-  },
+  "overview": "I directed the creative for MongoDB World and MongoDB’s presence at AWS re:Invent. At World, the identity had to work on a badge someone could hold in their hand and on a screen that filled the stage.",
   "outcomes": [],
   "blocks": [
     {
+      "type": "sectionHeading",
+      "title": "MongoDB World 2017",
+      "overview": "The conference guide set out how to use the World mark, color and pattern. You can see those decisions most clearly in the small things people carried around the event.",
+      "spacing": "generous"
+    },
+    {
       "type": "gallery",
       "title": "",
-      "columns": "2",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/event-brand-experiential/mongodb-world-2017-guide-09-logo.webp",
+          "width": 2000,
+          "height": 1422,
+          "alt": "MongoDB World ’17 guide page showing the event wordmark in black on white and in white on the teal-to-green gradient.",
+          "caption": ""
+        },
+        {
+          "image": "/media/mongodb/event-brand-experiential/mongodb-world-2017-guide-13-primary-colors.webp",
+          "width": 2000,
+          "height": 1422,
+          "alt": "MongoDB World ’17 guide page on primary colors: white, charcoal, teal and MongoDB Green swatches with their values, under the teal-to-green MongoDB World gradient.",
+          "caption": ""
+        },
+        {
+          "image": "/media/mongodb/event-brand-experiential/mongodb-world-2017-guide-14-secondary-colors.webp",
+          "width": 2000,
+          "height": 1422,
+          "alt": "MongoDB World ’17 guide page on secondary colors: red and yellow accent swatches with their values.",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/event-brand-experiential/mongodb-world-2017-guide-16-patterns.webp",
+          "width": 2000,
+          "height": 1422,
+          "alt": "MongoDB World ’17 guide page on patterns: brackets and plus signs repeating on a grid, with line illustrations of Chicago landmarks such as the Centennial Wheel.",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "caption": "Applications from the MongoDB World 2017 guide",
+      "images": [
+        {
+          "image": "/media/mongodb/event-brand-experiential/mongodb-world-2017-guide-18-lanyards.webp",
+          "width": 2000,
+          "height": 1422,
+          "alt": "Mockup of four MongoDB World ’17 badges on lanyards, color-coded Staff in green, Press in red, Attendee in the gradient and Sponsor in teal.",
+          "caption": ""
+        },
+        {
+          "image": "/media/mongodb/event-brand-experiential/mongodb-world-2017-guide-17-notebook.webp",
+          "width": 2000,
+          "height": 1422,
+          "alt": "Mockup of a white MongoDB World ’17 notebook with the bracket pattern, a green elastic band and a “{ Notes }” label, on a red background.",
+          "caption": "",
+          "maxWidth": 420
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "From the website to the stage",
+      "overview": "The event site gave attendees an early look at the identity. The opening film gave it room to move.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/event-brand-experiential/mongodb-world-2017-guide-26-website-desktop.webp",
+          "width": 2000,
+          "height": 1422,
+          "alt": "Mockup of the MongoDB World ’17 event site on a desktop monitor: the event mark between brackets above a countdown, on the teal-to-green gradient.",
+          "caption": ""
+        },
+        {
+          "image": "/media/mongodb/event-brand-experiential/mongodb-world-2017-guide-28-website-mobile.webp",
+          "width": 2000,
+          "height": 1422,
+          "alt": "Three phone mockups of the MongoDB World ’17 site’s mobile pages, with gradient headers above placeholder headlines.",
+          "caption": ""
+        }
+      ],
+      "separate": true
+    },
+    {
+      "type": "text",
+      "title": "",
+      "body": "I worked directly with MongoDB engineers on their talks. We had to decide what developers needed to see on screen and what the speaker could explain in the room.",
+      "align": "left",
+      "spacing": "regular"
+    },
+    {
+      "type": "videoPair",
+      "spacing": "regular",
+      "videos": [
+        {
+          "title": "MongoDB World '17: Cube Reveal",
+          "file": "/media/mongodb/event-brand-experiential/motion-mongodb-events-02.mp4",
+          "poster": "/media/mongodb/event-brand-experiential/mongodb-world-17-cube-reveal-poster.webp",
+          "playback": "controls"
+        },
+        {
+          "title": "MongoDB World '17: For Giant Ideas",
+          "file": "/media/mongodb/event-brand-experiential/motion-mongodb-events-03.mp4",
+          "poster": "/media/mongodb/event-brand-experiential/mongodb-world-17-for-giant-ideas-poster.webp",
+          "playback": "controls"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "MongoDB World 2018",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
       "spacing": "regular",
       "layout": "justified",
       "images": [
-        {
-          "image": "/media/mongodb/event-brand-experiential/526ddbba3ae29231.webp",
-          "width": 1920,
-          "height": 1280,
-          "alt": "A hand-drawn notebook sketch exploring a MongoDB exhibit booth structure, including brand portal, storage, and swag concepts",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/event-brand-experiential/167cee55aced2513.webp",
-          "width": 1920,
-          "height": 1074,
-          "alt": "A 3D rendering of a 20-foot MongoDB trade show booth with an illuminated logo ring, screens, and a reception counter",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/event-brand-experiential/b80946aad8572b33.webp",
-          "width": 983,
-          "height": 948,
-          "alt": "A CRN.com article screenshot titled \"King Of The Cloud: 15 Sights And Scenes From AWS re:Invent 2017\" featuring the MongoDB exhibit",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/event-brand-experiential/f249a5eb9533f401.webp",
-          "width": 1020,
-          "height": 1533,
-          "alt": "The built MongoDB exhibit booth on a trade show floor with attendees gathered underneath its illuminated logo ring",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/event-brand-experiential/c72243c1122f1668.webp",
-          "width": 854,
-          "height": 480,
-          "alt": "Attendees viewing an interactive branded touchscreen wall display at a MongoDB event",
-          "caption": ""
-        },
         {
           "image": "/media/mongodb/event-brand-experiential/1e8c375f67e5efaf.webp",
           "width": 1920,
@@ -103,32 +200,46 @@
           "alt": "Two MongoDB World '18 \"Build your applications on MongoDB\" posters shown in light and dark colorways",
           "caption": ""
         }
-      ]
+      ],
+      "separate": true
     },
     {
-      "type": "video",
-      "title": "MongoDB World '17: Chicago Opener",
-      "spacing": "regular",
-      "file": "/media/mongodb/event-brand-experiential/motion-mongodb-events-01.mp4",
-      "playback": "loop"
+      "type": "sectionHeading",
+      "title": "AWS re:Invent",
+      "overview": "I developed the theme for MongoDB’s presence at AWS re:Invent and directed how it came together in the space.",
+      "spacing": "generous"
     },
     {
-      "type": "video",
-      "title": "MongoDB World '17: Cube Reveal",
+      "type": "gallery",
+      "title": "",
       "spacing": "regular",
-      "file": "/media/mongodb/event-brand-experiential/motion-mongodb-events-02.mp4",
-      "playback": "loop"
-    },
-    {
-      "type": "video",
-      "title": "MongoDB World '17: For Giant Ideas",
-      "spacing": "regular",
-      "file": "/media/mongodb/event-brand-experiential/motion-mongodb-events-03.mp4",
-      "playback": "loop"
+      "layout": "justified",
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/mongodb/event-brand-experiential/167cee55aced2513.webp",
+          "width": 1920,
+          "height": 1074,
+          "alt": "3D render of the 20-by-20-foot MongoDB booth: a white ring with the MongoDB logo above a green tower, with screens and a reception counter.",
+          "caption": "Booth design render, © 2017 T3 Expo."
+        },
+        {
+          "image": "/media/mongodb/event-brand-experiential/f249a5eb9533f401.webp",
+          "width": 1020,
+          "height": 1533,
+          "alt": "The built MongoDB exhibit booth on a trade show floor with attendees gathered underneath its illuminated logo ring",
+          "caption": "The built booth at AWS re:Invent 2017."
+        }
+      ],
+      "separate": true
     }
   ],
-  "cover": "/media/mongodb/event-brand-experiential/526ddbba3ae29231.webp",
-  "coverAlt": "A hand-drawn notebook sketch exploring a MongoDB exhibit booth structure, including brand portal, storage, and swag concepts",
-  "coverPosition": "center",
+  "cover": "/media/mongodb/event-brand-experiential/mongodb-world-17-chicago-opener-poster.webp",
+  "coverAlt": "MongoDB World ’17 opener: Chicago’s Cloud Gate sculpture under a teal-to-green gradient with code overlays, the MongoDB World ’17 mark and #MDBW17.",
+  "coverWidth": 960,
+  "coverHeight": 540,
+  "coverVideo": "/media/mongodb/event-brand-experiential/motion-mongodb-events-01.mp4",
+  "coverCaption": "MongoDB World '17: Chicago Opener",
+  "coverPosition": "left",
   "featured": false
 }
