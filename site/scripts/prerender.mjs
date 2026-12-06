@@ -12,7 +12,12 @@ const experiments=fs.readdirSync('content/experiments').filter(f=>f.endsWith('.j
 const experimentRoutes=experiments.filter(e=>e.detailUrl).map(e=>e.detailUrl.replace(/^\//,''));
 const routes=['','about','resume','contact','experiments','brand-storytelling','partnership-campaigns','technical-storytelling','communications','events-and-environments',...projects.map(p=>p.slug),...collections.map(c=>c.slug),...experimentRoutes];
 const unlistedRoutes=['reel'];
-const template=fs.readFileSync('dist/client/index.html','utf8');
+// Each page gets exactly one description below, so the template's site-wide one is removed
+// here (otherwise every page carried two, and search engines tend to read the first). Pages
+// without their own summary keep the template's text, which is what they showed before.
+const rawTemplate=fs.readFileSync('dist/client/index.html','utf8');
+const defaultDescription=(rawTemplate.match(/<meta\s+name="description"\s+content="([^"]*)"/i)||[])[1];
+const template=rawTemplate.replace(/\s*<meta\s+name="description"[^>]*>/gi,'');
 const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const server=await createServer({configFile:false,server:{middlewareMode:true},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]}});
 try{
@@ -23,8 +28,10 @@ try{
   const col=!p&&collections.find(c=>c.slug===route);
   const exp=!p&&!col&&experiments.find(e=>e.detailUrl==='/'+route);
   const title=(p?.title||col?.company||exp?.title||({about:'About',resume:'Experience',contact:'Contact',experiments:'Experiments',reel:reel.title,'404':'Page not found'}[route])||'Brand systems. Clearer stories.')+' | Ayodeji Akintilo';
-  const desc=p?.summary||col?.scope||exp?.summary||(route==='reel'?reel.intro:settings.intro);
-  let meta=`<meta name="description" content="${escape(desc)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(desc)}"><meta property="og:type" content="website">`;
+  const pageDesc=p?.summary||col?.scope||exp?.summary||(route==='reel'?reel.intro:null);
+  const desc=pageDesc||settings.intro;
+  const metaDesc=pageDesc?escape(pageDesc):(defaultDescription??escape(settings.intro));
+  let meta=`<meta name="description" content="${metaDesc}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(desc)}"><meta property="og:type" content="website">`;
   if(settings.siteUrl&&!unlistedRoutes.includes(route)){
     const canonical=new URL('/'+route,settings.siteUrl).href;
     meta+=`<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">`;
@@ -36,7 +43,10 @@ try{
   }
   else meta+='<meta name="robots" content="noindex,nofollow">';
   const html=template.replace(/<title>.*?<\/title>/,`<title>${escape(title)}</title>`).replace('</head>',meta+'</head>').replace('<div id="root"></div>',`<div id="root">${renderToString(React.createElement(App))}</div>`);
-  const file=route==='404'?'dist/client/404.html':path.join('dist/client',route,'index.html');fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);
+  const file=route==='404'?'dist/client/404.html':path.join('dist/client',route,'index.html');
+  const descriptions=(html.match(/<meta\s+name="description"/gi)||[]).length;
+  if(descriptions!==1)throw new Error(`${file} has ${descriptions} meta descriptions; expected exactly one.`);
+  fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);
  }
  if(settings.siteUrl)fs.writeFileSync('dist/client/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(r=>`<url><loc>${escape(new URL('/'+r,settings.siteUrl).href)}</loc></url>`).join('')}</urlset>`);
  fs.writeFileSync('dist/client/robots.txt',settings.siteUrl?'User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: '+new URL('/sitemap.xml',settings.siteUrl).href:'User-agent: *\nDisallow: /');
