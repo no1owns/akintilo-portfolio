@@ -217,6 +217,13 @@
       "singleRow": true,
       "images": [
         {
+          "image": "/media/mongodb/event-brand-experiential/526ddbba3ae29231.webp",
+          "width": 1920,
+          "height": 1280,
+          "alt": "An open notebook of hand-drawn sketches for the MongoDB booth: a cylindrical tower with the MongoDB logo, labeled brand portal, lights, code and dev stations, swag storage and front desk, with a facing page sketching a logo ring labeled Stitch and Atlas.",
+          "caption": "Notebook sketches of the booth."
+        },
+        {
           "image": "/media/mongodb/event-brand-experiential/167cee55aced2513.webp",
           "width": 1920,
           "height": 1074,
