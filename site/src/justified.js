@@ -101,7 +101,21 @@ export function computeJustifiedRows(images, containerWidth, gap, options = {}) 
     let height;
     for (;;) {
       const free = items.filter((im) => !capped.includes(im));
-      if (!free.length) { height = Math.max(...capped.map((im) => im.maxWidth / im.ratio)); break; }
+      if (!free.length) {
+        const avail = containerWidth - (items.length - 1) * gap;
+        if (capped.reduce((sum, im) => sum + im.maxWidth, 0) <= avail) { height = Math.max(...capped.map((im) => im.maxWidth / im.ratio)); break; }
+        // Every image is capped but the caps don't fit side by side (e.g. a tablet): find the
+        // one height at which the row fills the column, with any image still past its cap
+        // held at the cap, instead of letting the row overflow.
+        let lo = 0, hi = Math.max(...items.map((im) => im.maxWidth / im.ratio));
+        for (let k = 0; k < 60; k++) {
+          const mid = (lo + hi) / 2;
+          if (items.reduce((sum, im) => sum + Math.min(im.ratio * mid, im.maxWidth), 0) > avail) hi = mid; else lo = mid;
+        }
+        height = lo;
+        capped = capped.filter((im) => im.ratio * height > im.maxWidth);
+        break;
+      }
       const reserved = capped.reduce((sum, im) => sum + im.maxWidth, 0);
       height = (containerWidth - (items.length - 1) * gap - reserved) / free.reduce((sum, im) => sum + im.ratio, 0);
       const tooTall = capped.filter((im) => im.maxWidth / im.ratio > height);
