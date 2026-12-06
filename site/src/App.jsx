@@ -179,7 +179,7 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
       if (event.key === 'ArrowLeft') { onNavigate(-1); return; }
       if (event.key === 'ArrowRight') { onNavigate(1); return; }
       if (event.key === 'Tab') {
-        const focusable = Array.from(dialogRef.current?.querySelectorAll('button, .lightbox-figure[tabindex]') || []);
+        const focusable = Array.from(dialogRef.current?.querySelectorAll('button') || []);
         if (!focusable.length) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
@@ -214,13 +214,7 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
     >
       <button ref={closeRef} className="lightbox-close" aria-label="Close image viewer" onClick={onClose}>&times;</button>
       {images.length > 1 && <button className="lightbox-prev" aria-label="Previous image" onClick={() => onNavigate(-1)}>&lsaquo;</button>}
-      {/* viewerScroll (2026-12): a long page opens at readable width and scrolls inside the
-          viewer instead of shrinking to fit the screen height. Keyed so each opens at the top. */}
-      <figure
-        key={index}
-        className={`lightbox-figure${image.viewerPan ? ' pan-x' : ''}${image.viewerScroll ? ' scroll-y' : ''}`}
-        {...(image.viewerScroll ? {tabIndex: 0, role: 'group', 'aria-label': `${label} (scrollable)`} : {})}
-      >
+      <figure className={`lightbox-figure${image.viewerPan ? ' pan-x' : ''}`}>
         <Img className="lightbox-img" src={mediaURL(view.src)} alt={view.alt} loading="eager" />
         {image.caption && <figcaption className="lightbox-caption">{image.caption}</figcaption>}
       </figure>
@@ -248,9 +242,13 @@ function JustifiedGallery({block}) {
     return () => observer.disconnect();
   }, []);
   const gap = containerWidth >= 640 ? 12 : 8;
-  const rows = computeJustifiedRows(images, containerWidth, gap, {singleRow: !!block.singleRow, sameScale: !!block.sameScale, stackOnPhone: !!block.stackOnPhone,
-    // Optional stackBelow (viewport px, 2026-12): one image per row below that width.
-    stack: !!block.stackBelow && viewportWidth !== null && viewportWidth < Number(block.stackBelow)});
+  // Optional stackBelow (viewport px, 2026-12): one image per row below that width.
+  const stack = !!block.stackBelow && viewportWidth !== null && viewportWidth < Number(block.stackBelow);
+  // Optional mobileImage (2026-12): a one-column gallery shows this instead, e.g. a tighter
+  // crop that stays readable on a phone. The viewer still opens fullImage or image.
+  const oneColumn = stack || (!!block.stackOnPhone && containerWidth <= 560);
+  const shown = oneColumn ? images.map((im) => im.mobileImage ? {...im, image: im.mobileImage, width: im.mobileWidth || im.width, height: im.mobileHeight || im.height, alt: im.mobileAlt || im.alt} : im) : images;
+  const rows = computeJustifiedRows(shown, containerWidth, gap, {singleRow: !!block.singleRow, stackOnPhone: !!block.stackOnPhone, stack});
   const openLightbox = (event, index) => {
     triggerRef.current = event.currentTarget;
     setLightboxIndex(index);
@@ -260,7 +258,7 @@ function JustifiedGallery({block}) {
       {rows.map((row, i) => (
         <div key={i} className={`justified-row${row.incomplete ? ' incomplete' : ''}`} style={{gap}}>
           {row.images.map((image) => (
-            <figure key={image.index} style={{width: image.ratio * (image.displayHeight || row.height), alignSelf: image.displayHeight && !image.alignTop ? 'flex-end' : undefined}}>
+            <figure key={image.index} style={{width: image.ratio * (image.displayHeight || row.height), alignSelf: image.displayHeight ? 'flex-end' : undefined}}>
               <button
                 type="button"
                 className="justified-trigger"

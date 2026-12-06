@@ -2,22 +2,28 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
-## 2026-12-06 — MongoDB Web led by the Atlas cluster builder
+## 2026-12-06 — MongoDB Web Design: cluster builder lead and a six-piece grid
 
-**Decision:** `mongodb-web` keeps its route, title, Technical Storytelling category, order, MongoDB collection, company, role, featured flag and related work. The project brief is replaced with the brief's narrative. The summary, card and share preview now use the same intro line and the same cluster builder frame.
+**Decision:** `mongodb-web` keeps its route, Technical Storytelling category, order, MongoDB collection, company, role, credits, featured flag and related work. It is retitled "MongoDB Web Design", because the page now covers more than the two launches. The summary and "The work" keep the first-person account of the Stitch launch and the Atlas builder. The provider and Download Center comparisons, with their copy, are gone, along with the "Building a cluster" heading, whose Azure detail repeated the builder. "Explaining Stitch" stays as the context for its film.
 
-- **Hero.** The cluster builder recording is the hero film, labelled "Atlas cluster builder walkthrough". Its poster is a frame at 5.0s that shows the Cloud Provider & Region step in progress. That frame is also the card and share image, cropped from the left so the panel reads on a card. The recording appears once, so the old video block at the end of the page is gone.
-- **Building a cluster.** A detail of the Atlas on Azure page shows region selection and the cost estimate. It is captioned "Atlas on Azure · page design" and kept separate from the recording.
-- **One service across cloud providers.** The AWS and Google Cloud upper-page crops are cut at the same height, so the navigation and first heading align. Each opens its full page in the viewer. Azure is left out of this pair because its configuration detail already appears above.
-- **Explaining Stitch.** The page shows the Stitch opening and the services module, cut from one page frame. "Designing for a Developer Platform" (frame-checked as Stitch launch content) sits below them with its reel credit as a caption. The mobile frame checked for pairing is Atlas content, not Stitch, so nothing is paired with it.
-- **Finding the right download.** The page shows the Community and Atlas Download Center designs at one shared scale, so their navigation lines up. The Community crop ends above overlapping text that exists in the design frame itself. The Compass frame was left out because its Download action repeats Community's.
-- **Not on the page.** The homepage mockups, collage, Atlas feature modules, earlier Stitch hero, Stitch page mockup and T-shirt are no longer on the page. Per the brief, the homepage and other broader web work stay with Brand System. All files are kept.
+- **Lead.** The cluster builder recording is the hero, once, labelled "Atlas cluster builder walkthrough". Its configuration frame is the poster, card and share image.
+- **Grid.** Three rows of selected sections from the MongoDB Figma file, each a one-row justified gallery at the shared content width with standard captions and the shared viewer:
+  - **6 + 6.** The Products and Services wireframe and high-fidelity layout. They are cut from the same x-range at the same scale, with titles 98px below each crop top. The high-fidelity crop stops above the next heading and is padded by mirroring its own background.
+  - **7 + 5.** The Stitch product page covers the green hero through the first feature row, stopping above the example cards. The Atlas feature navigation shows the visible "Queryable backups" selection with the laptop. It is padded to the 7:5 ratio by mirror-tiling its own quiet margins.
+  - **5 + 7.** The short code sample with its Copy snippet button sits on its white page, padded to the 5:7 ratio. The Download Center crop runs from the server choice to the Download action, without the global header or the body copy.
+- **Row heights.** At 1440×900 the rows are 55%, 56% and 44% of the viewport height. Below 900px every row stacks in reading order. Stitch then shows a tighter crop of its hero, and Atlas and the code sample show their sections without padding. The viewer opens the selected section only, never a full page.
+- **Duplicates.** A contact sheet grouped every candidate, existing image and video poster by purpose:
+  - **Alternate versions and states:** the earlier Stitch hero and mockup, the provider page variants and the Azure detail, the second Download Center version, the "Copy" state of the code sample, and the earlier builder poster.
+  - **Not on the page:** the homepage mockups, collage, Atlas feature modules and T-shirt.
+  - **Brand System overlap:** Brand System's "What is MongoDB?" section shares copy with the high-fidelity module but uses a code illustration, not the server. The high-fidelity crop stays because it is half of the one intentional comparison.
+  - All original files are kept. The previous pass's provider, Azure, Stitch and Download Center derivatives were removed.
 
-New opt-in options. None changes pages that don't use them:
+New opt-in options. Neither changes pages that don't use them:
 
-- **`sameScale` on a one-row justified gallery** sizes each image by its file width, with tops aligned, instead of matching heights.
-- **`viewerScroll` on a gallery image** opens a long page at readable width (up to 1100px) and scrolls it inside the viewer, which takes keyboard focus. Each image opens at the top.
-- **`caption` on a video block** adds a visible caption under the video.
+- **`mobileImage` on a justified gallery image** (with `mobileWidth`, `mobileHeight` and `mobileAlt`) is shown instead when the gallery is one column, e.g. a tighter crop that stays readable on a phone. The viewer still opens `fullImage` or the image.
+- **`caption` on a video block** adds a visible caption, used for the film's existing credit.
+
+The `sameScale` and `viewerScroll` options from the earlier pass were removed before merging, since nothing uses them and the brief rules out scrolling full pages in the viewer.
 
 **Decided by:** Ayodeji (brief); implemented by Claude Code. The CMS editor exposes each option.
 

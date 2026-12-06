@@ -122,10 +122,6 @@
 /* Opt-in viewerPan (2026-12): on phones the viewer shows a very wide image at up to its
    native height, panned sideways, instead of shrinking it to the screen width. */
 @media(max-width:560px){.lightbox-figure.pan-x{width:100%;overflow-x:auto;align-items:flex-start;overscroll-behavior-x:contain}.lightbox-figure.pan-x .lightbox-img{max-width:none;width:auto;height:auto;max-height:60vh}}
-/* Opt-in viewerScroll (2026-12): a long page opens at readable width and scrolls inside the viewer. */
-.lightbox-figure.scroll-y{width:min(100%,1100px);height:100%;overflow-y:auto;align-items:stretch;overscroll-behavior:contain}
-.lightbox-figure.scroll-y .lightbox-img{max-height:none;width:100%;height:auto}
-.lightbox-figure.scroll-y:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 .js-enhanced [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .js-enhanced [data-reveal].is-visible{opacity:1;transform:none}

@@ -272,25 +272,3 @@ test("four 12:5 images pack two per row from a 820px to a 1459px column", () => 
     assert.ok(rows.every((r) => !r.incomplete));
   }
 });
-
-// --- sameScale (2026-12) --------------------------------------------------------------
-test("singleRow sameScale: same-width files share one scale with tops aligned", () => {
-  const images = [img(2880, 2060, "community"), img(2880, 2510, "atlas")];
-  const [row, ...rest] = computeJustifiedRows(images, 1313, 12, { singleRow: true, sameScale: true });
-  assert.equal(rest.length, 0);
-  const widths = row.images.map((im) => im.ratio * im.displayHeight);
-  assert.ok(Math.abs(widths[0] - widths[1]) < 1e-6, "equal widths");
-  assert.ok(Math.abs(widths[0] + widths[1] + 12 - 1313) < 1e-6, "fills the row");
-  assert.ok(row.images.every((im) => im.alignTop));
-  assert.ok(Math.abs(row.height - Math.max(...row.images.map((im) => im.displayHeight))) < 1e-6);
-  assert.ok(row.images[1].displayHeight > row.images[0].displayHeight, "taller crop renders taller");
-});
-
-test("sameScale yields to stack and to phone widths", () => {
-  const images = [img(2880, 2060, "community"), img(2880, 2510, "atlas")];
-  const stacked = computeJustifiedRows(images, 820, 12, { singleRow: true, sameScale: true, stack: true });
-  assert.deepEqual(stacked.map((r) => r.images.length), [1, 1]);
-  assert.ok(stacked.every((r) => !r.images[0].alignTop));
-  const phone = computeJustifiedRows(images, 358, 8, { singleRow: true, sameScale: true, stackOnPhone: true });
-  assert.deepEqual(phone.map((r) => r.images.length), [1, 1]);
-});

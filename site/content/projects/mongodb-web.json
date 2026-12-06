@@ -1,6 +1,6 @@
 {
   "slug": "mongodb-web",
-  "title": "MongoDB Stitch and Atlas Product Launches",
+  "title": "MongoDB Web Design",
   "category": "Technical Storytelling",
   "order": 3,
   "published": true,
@@ -13,62 +13,89 @@
   "outcomes": [],
   "blocks": [
     {
-      "type": "sectionHeading",
-      "title": "Building a cluster",
-      "overview": "Choosing where to run a database is easier to understand when you can see the options together. The cluster builder gave developers a way to try those choices for themselves.",
-      "spacing": "generous"
-    },
-    {
       "type": "gallery",
       "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/mongodb-atlas-azure-region-cost-estimate.webp",
-          "width": 2380,
-          "height": 1060,
-          "alt": "Atlas on Azure page module headed “Custom clusters can be configured according to your app’s requirements”: a Microsoft Azure badge, a region menu set to us-west-1 (N. California), M2, M5, M20 and M30 cluster tiers with their RAM and storage, and a cost estimate of $0.013/hr per 3-node replica set.",
-          "caption": "Atlas on Azure · page design"
-        }
-      ]
-    },
-    {
-      "type": "sectionHeading",
-      "title": "One service across cloud providers",
-      "overview": "Atlas was available through several cloud providers. The pages shared a structure, with room for the details developers needed for each provider.",
-      "spacing": "generous"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
+      "spacing": "tight",
       "layout": "justified",
       "singleRow": true,
       "separate": true,
       "stackBelow": 900,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-web/mongodb-atlas-aws-page-top.webp",
-          "width": 2880,
-          "height": 1950,
-          "alt": "Top of the Atlas on AWS page: MongoDB site navigation, the headline “MongoDB Atlas, powered by AWS” with “The best way to run MongoDB on AWS”, a Get started button and a cluster-and-globe illustration, above an introduction to Atlas on Amazon Web Services.",
-          "caption": "Atlas on AWS · page design",
-          "fullImage": "/media/mongodb/mongodb-web/mongodb-atlas-aws-page-full.webp",
-          "fullImageAlt": "Full Atlas on AWS page design: hero, introduction, six feature summaries, AWS integration guides, a map of AWS regions, pricing with the cluster configuration module, customer logos and a sign-up form.",
-          "viewerScroll": true
+          "image": "/media/mongodb/mongodb-web/mongodb-products-services-wireframe.webp",
+          "width": 2080,
+          "height": 1586,
+          "caption": "Wireframe",
+          "alt": "Wireframe of the MongoDB Products and Services page: the page title on a gray band, then “What Is MongoDB?” and “MongoDB University” entries beside blank circle placeholders."
         },
         {
-          "image": "/media/mongodb/mongodb-web/mongodb-atlas-google-cloud-page-top.webp",
+          "image": "/media/mongodb/mongodb-web/mongodb-products-services-high-fidelity.webp",
+          "width": 2080,
+          "height": 1586,
+          "caption": "High-fidelity layout",
+          "alt": "High-fidelity layout of the MongoDB Products and Services page: the same title, then a “What is MongoDB?” module with a MongoDB University link beside an illustration of a green database server ringed by app and cloud icons."
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-stitch-product-page.webp",
           "width": 2880,
-          "height": 1950,
-          "alt": "Top of the Atlas on Google Cloud page: the same site navigation, the headline “Managed MongoDB service on Google Cloud Platform”, a Get started button and the cluster-and-globe illustration with a Google Cloud Platform badge, above an introduction to Atlas on Google Cloud Platform.",
-          "caption": "Atlas on Google Cloud · page design",
-          "fullImage": "/media/mongodb/mongodb-web/mongodb-atlas-google-cloud-page-full.webp",
-          "fullImageAlt": "Full Atlas on Google Cloud page design: hero, introduction, six feature summaries, pricing with the cluster configuration module, a map of Google Cloud Platform regions and a sign-up form.",
-          "viewerScroll": true
+          "height": 1906,
+          "caption": "Stitch product page",
+          "alt": "Opening of the MongoDB Stitch product page: a green hero reading “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons, Services, Features, Pricing and FAQ links, and four Stitch services: QueryAnywhere, Functions, Triggers and Mobile Sync, marked Coming Soon.",
+          "mobileImage": "/media/mongodb/mongodb-web/mongodb-stitch-product-page-hero.webp",
+          "mobileWidth": 1160,
+          "mobileHeight": 760,
+          "mobileAlt": "Hero of the MongoDB Stitch product page: “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons on green."
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-feature-navigation.webp",
+          "width": 2280,
+          "height": 2112,
+          "caption": "Atlas feature navigation",
+          "alt": "Atlas feature navigation: “Much more than MongoDB hosting” above a list of Data explorer, Queryable backups (selected), Real-time performance panel and Live import, beside a laptop illustration with a magnified view of query results.",
+          "fullImage": "/media/mongodb/mongodb-web/mongodb-atlas-feature-navigation-section.webp",
+          "mobileImage": "/media/mongodb/mongodb-web/mongodb-atlas-feature-navigation-section.webp",
+          "mobileWidth": 2280,
+          "mobileHeight": 1140
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-code-snippet-component.webp",
+          "width": 1266,
+          "height": 918,
+          "caption": "Code snippet component",
+          "alt": "Code snippet component: a five-line sample that creates a MongoDB client from a connection string, on a dark panel with line numbers, syntax colors and a green Copy snippet button.",
+          "fullImage": "/media/mongodb/mongodb-web/mongodb-code-snippet-component-section.webp",
+          "mobileImage": "/media/mongodb/mongodb-web/mongodb-code-snippet-component-section.webp",
+          "mobileWidth": 1266,
+          "mobileHeight": 652
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-download-center-form.webp",
+          "width": 2332,
+          "height": 1208,
+          "caption": "Download Center",
+          "alt": "Download Center form: MongoDB Community Server selected beside Enterprise Server, with Server, Platform, Version and Package menus, a green Download button and the download link."
         }
       ]
     },
@@ -79,39 +106,6 @@
       "spacing": "generous"
     },
     {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/mongodb-stitch-page-opening.webp",
-          "width": 2880,
-          "height": 1240,
-          "alt": "Opening of the MongoDB Stitch page: site navigation over a green hero reading “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons, above Services, Features, Pricing and FAQ links."
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "caption": "MongoDB Stitch · page design",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/mongodb-stitch-services-module.webp",
-          "width": 2880,
-          "height": 1540,
-          "alt": "Stitch services module headed “Build better apps, faster with MongoDB Stitch services”: QueryAnywhere, Functions, Triggers and Mobile Sync (marked Coming Soon), each with an icon, a description and an example use, above a White paper button."
-        }
-      ]
-    },
-    {
       "type": "video",
       "title": "Designing for a Developer Platform",
       "spacing": "regular",
@@ -119,37 +113,6 @@
       "poster": "/media/mongodb/mongodb-web/video-mongodb-stitch-poster.webp",
       "playback": "controls",
       "caption": "Worked with MongoDB product marketing and product management on the web, campaign, and video assets for the Stitch launch."
-    },
-    {
-      "type": "sectionHeading",
-      "title": "Finding the right download",
-      "overview": "The next step depended on what someone wanted to do. A developer looking for a local download needed a different path from someone ready to start a cluster in the cloud.",
-      "spacing": "generous"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "sameScale": true,
-      "stackBelow": 900,
-      "caption": "Download Center designs",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/mongodb-download-center-community.webp",
-          "width": 2880,
-          "height": 2090,
-          "alt": "Download Center design, Servers tab: MongoDB Community Server selected beside Enterprise Server, with Server, Platform, Version and Package menus and a green Download button."
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/mongodb-download-center-atlas.webp",
-          "width": 2880,
-          "height": 2536,
-          "alt": "Download Center design, Cloud tab: “MongoDB Atlas - Database as a Service” with a list of Atlas features beside a “Get started free! No credit card required” sign-up form ending in a Submit button."
-        }
-      ]
     }
   ],
   "cover": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-walkthrough-poster.webp",
