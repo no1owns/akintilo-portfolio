@@ -256,7 +256,9 @@ function JustifiedGallery({block}) {
   return (
     <div ref={ref} className="gallery layout-justified">
       {rows.map((row, i) => (
-        <div key={i} className={`justified-row${row.incomplete ? ' incomplete' : ''}`} style={{gap}}>
+        // Optional centerRows (2026-12): a row narrower than the column, e.g. one image held
+        // back by its maxWidth, sits centered instead of at the left edge.
+        <div key={i} className={`justified-row${row.incomplete ? ' incomplete' : ''}`} style={{gap, justifyContent: block.centerRows ? 'center' : undefined}}>
           {row.images.map((image) => (
             <figure key={image.index} style={{width: image.ratio * (image.displayHeight || row.height), alignSelf: image.displayHeight ? 'flex-end' : undefined}}>
               <button

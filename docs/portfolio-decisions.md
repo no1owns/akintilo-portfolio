@@ -2,6 +2,38 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-06 (second pass) — MongoDB Web Design expanded to five groups
+
+**Decision:** `mongodb-web` keeps its route, title, category, order, collection, credits, related work, the cluster builder hero film and the Stitch film. The six-selection limit is lifted. The page now has 19 stills in five groups, which shows navigation, editorial content, recruiting, responsive layouts, pricing and form behavior right after the opening film. The intro and "The work" use the brief's new copy, and the Stitch partnership sentence moves to the Stitch section.
+
+- **Across the site:**
+  - **Pairs:** homepage editorial stories (80701) with MongoDB World 2018 product announcements (115950), then MongoDB Charts (21107) with careers photos (120069). Each pair is wide and narrow, with the second reversed.
+  - **Careers:** the page's text does not render in Figma, so per the brief it uses a clean photo sequence from the same frame. The job-page fallback (120926) was not needed.
+  - **Announcements:** the cards are staggered, so the crop ends at the first complete pair, leaving the empty top edge of the next card in view.
+- **Finding a product:**
+  - **Products and Services:** the existing wireframe and high-fidelity pair is unchanged.
+  - **Navigation:** site navigation (0:1314, primary plus the first secondary bar) and the Atlas feature selector (114289, padding trimmed) each take a full-width row. Side by side, their labels would be too small.
+- **Choosing and configuring Atlas:**
+  - **Region map:** the dark Azure map with its region lists (16788), shown centered at about two-thirds width on desktop and full width when stacked.
+  - **Pricing and sign-up:** one pricing calculator example (0:2185) beside sign-up and FAQs (106630), which gets the wider slot.
+- **Explaining Stitch:**
+  - **Pairing:** the Stitch desktop page sits beside two stacked mobile modules from the frame named "stitch-product-page-mobile" (5765). Its wording is Atlas, so the caption says "Mobile layout exploration · Atlas copy".
+  - **Film:** "Designing for a Developer Platform" stays here with its credit.
+- **Web components in context:**
+  - **Download pair:** the Download Center with the download confirmation dialog (0:1500).
+  - **Compact rows:** the comparison table (0:1590, highlighted Atlas column) and the RBS customer story (80395) take the wider column. Form feedback (0:1355) and the code example (0:1464, trimmed) share the narrow column.
+- **Sizing:**
+  - Desktop rows stay within 66% of a 1440×900 viewport. Everything stacks in reading order below 900px.
+  - The Stitch page shows its hero crop when stacked. Wide, text-heavy crops pan sideways in the viewer on phones.
+  - On tablets the homepage, pricing calculator and mobile modules are capped so they don't balloon.
+- **Files:** all original files are kept. The previous pass's padded Atlas and code derivatives were replaced by trimmed crops.
+
+New opt-in option. It changes no page that doesn't use it:
+
+- **`centerRows` on a justified gallery** centers a row narrower than the column, e.g. one image held back by its `maxWidth`.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code. The CMS editor exposes the option.
+
 ## 2026-12-06 — MongoDB Web Design: cluster builder lead and a six-piece grid
 
 **Decision:** `mongodb-web` keeps its route, Technical Storytelling category, order, MongoDB collection, company, role, credits, featured flag and related work. It is retitled "MongoDB Web Design", because the page now covers more than the two launches. The summary and "The work" keep the first-person account of the Stitch launch and the Atlas builder. The provider and Download Center comparisons, with their copy, are gone, along with the "Building a cluster" heading, whose Azure detail repeated the builder. "Explaining Stitch" stays as the context for its film.
