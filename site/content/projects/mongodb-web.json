@@ -1,6 +1,6 @@
 {
   "slug": "mongodb-web",
-  "title": "MongoDB Stitch and Atlas Product Launches",
+  "title": "MongoDB Web Design",
   "category": "Technical Storytelling",
   "order": 3,
   "published": true,
@@ -8,113 +8,102 @@
   "companyFolder": "mongodb",
   "collection": "mongodb",
   "role": "Creative Director",
-  "summary": "Launch campaigns, web experiences, and an interactive cluster builder for MongoDB Stitch and Atlas.",
-  "overview": "For the MongoDB Stitch launch, I worked with product marketing and product management on web pages, campaigns, videos, and visual assets. For the Atlas announcement, I pitched and built an interactive cluster builder that let prospects explore product features.",
-  "projectBrief": {
-    "context": "MongoDB was introducing Stitch and Atlas as distinct additions to its developer platform.",
-    "challenge": "Each launch needed to explain a technical product clearly while giving developers a more engaging way to understand what it could do.",
-    "contribution": "I partnered with product marketing and product management on the Stitch campaign, then pitched and built the interactive cluster builder for the Atlas announcement.",
-    "approach": "I connected web pages, campaigns, videos, and visual assets around each launch, using interaction to make the Atlas feature story more tangible.",
-    "outcome": "The work delivered coordinated launch creative for Stitch and an interactive product-exploration experience for Atlas."
-  },
+  "summary": "For the Stitch launch, I showed developers how an app comes together. For Atlas, I gave them a way to try building a cluster.",
+  "overview": "I worked with product marketing and product management on the Stitch launch, from the product pages and videos to the illustrations. For Atlas, I pitched and built an interactive cluster builder so developers could explore the service before launch.",
   "outcomes": [],
   "blocks": [
     {
       "type": "gallery",
       "title": "",
-      "columns": "1",
-      "spacing": "regular",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-web/ed0933c1bfb92429.webp",
-          "width": 1920,
-          "height": 1536,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
+          "image": "/media/mongodb/mongodb-web/mongodb-products-services-wireframe.webp",
+          "width": 2080,
+          "height": 1586,
+          "caption": "Wireframe",
+          "alt": "Wireframe of the MongoDB Products and Services page: the page title on a gray band, then “What Is MongoDB?” and “MongoDB University” entries beside blank circle placeholders."
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-products-services-high-fidelity.webp",
+          "width": 2080,
+          "height": 1586,
+          "caption": "High-fidelity layout",
+          "alt": "High-fidelity layout of the MongoDB Products and Services page: the same title, then a “What is MongoDB?” module with a MongoDB University link beside an illustration of a green database server ringed by app and cloud icons."
         }
-      ],
-      "layout": "justified"
+      ]
     },
     {
       "type": "gallery",
       "title": "",
-      "columns": "2",
-      "spacing": "regular",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-web/8a1748fd114498f6.webp",
-          "width": 1920,
-          "height": 1651,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
+          "image": "/media/mongodb/mongodb-web/mongodb-stitch-product-page.webp",
+          "width": 2880,
+          "height": 1906,
+          "caption": "Stitch product page",
+          "alt": "Opening of the MongoDB Stitch product page: a green hero reading “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons, Services, Features, Pricing and FAQ links, and four Stitch services: QueryAnywhere, Functions, Triggers and Mobile Sync, marked Coming Soon.",
+          "mobileImage": "/media/mongodb/mongodb-web/mongodb-stitch-product-page-hero.webp",
+          "mobileWidth": 1160,
+          "mobileHeight": 760,
+          "mobileAlt": "Hero of the MongoDB Stitch product page: “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons on green."
         },
         {
-          "image": "/media/mongodb/mongodb-web/b21ba1bb8890a733.webp",
-          "width": 1440,
-          "height": 971,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/24a8bc97c5759ba9.webp",
-          "width": 1440,
-          "height": 1425,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/27228e2e17c1a51b.webp",
-          "width": 1440,
-          "height": 1505,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/f18d80655dcf16aa.webp",
-          "width": 1920,
-          "height": 1440,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-feature-navigation.webp",
+          "width": 2280,
+          "height": 2112,
+          "caption": "Atlas feature navigation",
+          "alt": "Atlas feature navigation: “Much more than MongoDB hosting” above a list of Data explorer, Queryable backups (selected), Real-time performance panel and Live import, beside a laptop illustration with a magnified view of query results.",
+          "fullImage": "/media/mongodb/mongodb-web/mongodb-atlas-feature-navigation-section.webp",
+          "mobileImage": "/media/mongodb/mongodb-web/mongodb-atlas-feature-navigation-section.webp",
+          "mobileWidth": 2280,
+          "mobileHeight": 1140
         }
-      ],
-      "layout": "justified"
+      ]
     },
     {
       "type": "gallery",
       "title": "",
-      "columns": "2",
-      "spacing": "regular",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-web/624a22815369f949.webp",
-          "width": 1440,
-          "height": 571,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
+          "image": "/media/mongodb/mongodb-web/mongodb-code-snippet-component.webp",
+          "width": 1266,
+          "height": 918,
+          "caption": "Code snippet component",
+          "alt": "Code snippet component: a five-line sample that creates a MongoDB client from a connection string, on a dark panel with line numbers, syntax colors and a green Copy snippet button.",
+          "fullImage": "/media/mongodb/mongodb-web/mongodb-code-snippet-component-section.webp",
+          "mobileImage": "/media/mongodb/mongodb-web/mongodb-code-snippet-component-section.webp",
+          "mobileWidth": 1266,
+          "mobileHeight": 652
         },
         {
-          "image": "/media/mongodb/mongodb-web/8d01ec222e636917.webp",
-          "width": 1440,
-          "height": 833,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/79c6e6ffacf52d3e.webp",
-          "width": 1440,
-          "height": 509,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/f9605d41e98ae451.webp",
-          "width": 1440,
-          "height": 568,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
+          "image": "/media/mongodb/mongodb-web/mongodb-download-center-form.webp",
+          "width": 2332,
+          "height": 1208,
+          "caption": "Download Center",
+          "alt": "Download Center form: MongoDB Community Server selected beside Enterprise Server, with Server, Platform, Version and Package menus, a green Download button and the download link."
         }
-      ],
-      "layout": "justified"
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Explaining Stitch",
+      "overview": "For developers looking at Stitch, the question was simple. How much of the backend would they still need to build themselves?",
+      "spacing": "generous"
     },
     {
       "type": "video",
@@ -122,68 +111,17 @@
       "spacing": "regular",
       "file": "/media/mongodb/mongodb-web/video-mongodb-stitch.mp4",
       "poster": "/media/mongodb/mongodb-web/video-mongodb-stitch-poster.webp",
-      "playback": "controls"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/1e5dceccf338eca9.webp",
-          "width": 1920,
-          "height": 1472,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        }
-      ],
-      "layout": "justified"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/c77f502821a11fc6.webp",
-          "width": 1440,
-          "height": 793,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        }
-      ],
-      "layout": "justified"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "columns": "1",
-      "spacing": "regular",
-      "images": [
-        {
-          "image": "/media/mongodb/mongodb-web/20de535d5e754219.webp",
-          "width": 1920,
-          "height": 1800,
-          "alt": "Designing for a Developer Platform project work",
-          "caption": ""
-        }
-      ],
-      "layout": "justified"
-    },
-    {
-      "type": "video",
-      "title": "Interactive Atlas cluster builder",
-      "file": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-animation.mp4",
-      "poster": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-animation-poster.webp",
       "playback": "controls",
-      "spacing": "regular"
+      "caption": "Worked with MongoDB product marketing and product management on the web, campaign, and video assets for the Stitch launch."
     }
   ],
-  "cover": "/media/mongodb/mongodb-web/5d63296aaf9fa184.webp",
-  "coverAlt": "Designing for a Developer Platform project collage",
-  "coverPosition": "center",
+  "cover": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-walkthrough-poster.webp",
+  "coverAlt": "Atlas cluster builder walkthrough: a Cloud Provider & Region panel with AWS, Google Cloud and Azure options and a region list, beside the matching API request for the cluster.",
+  "coverWidth": 600,
+  "coverHeight": 338,
+  "coverVideo": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-animation.mp4",
+  "coverCaption": "Atlas cluster builder walkthrough",
+  "coverPosition": "left",
   "featured": true,
   "relatedSlugs": [
     "mongodb-the-next-generation-database",

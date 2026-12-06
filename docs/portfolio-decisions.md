@@ -2,6 +2,31 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-06 — MongoDB Web Design: cluster builder lead and a six-piece grid
+
+**Decision:** `mongodb-web` keeps its route, Technical Storytelling category, order, MongoDB collection, company, role, credits, featured flag and related work. It is retitled "MongoDB Web Design", because the page now covers more than the two launches. The summary and "The work" keep the first-person account of the Stitch launch and the Atlas builder. The provider and Download Center comparisons, with their copy, are gone, along with the "Building a cluster" heading, whose Azure detail repeated the builder. "Explaining Stitch" stays as the context for its film.
+
+- **Lead.** The cluster builder recording is the hero, once, labelled "Atlas cluster builder walkthrough". Its configuration frame is the poster, card and share image.
+- **Grid.** Three rows of selected sections from the MongoDB Figma file, each a one-row justified gallery at the shared content width with standard captions and the shared viewer:
+  - **6 + 6.** The Products and Services wireframe and high-fidelity layout. They are cut from the same x-range at the same scale, with titles 98px below each crop top. The high-fidelity crop stops above the next heading and is padded by mirroring its own background.
+  - **7 + 5.** The Stitch product page covers the green hero through the first feature row, stopping above the example cards. The Atlas feature navigation shows the visible "Queryable backups" selection with the laptop. It is padded to the 7:5 ratio by mirror-tiling its own quiet margins.
+  - **5 + 7.** The short code sample with its Copy snippet button sits on its white page, padded to the 5:7 ratio. The Download Center crop runs from the server choice to the Download action, without the global header or the body copy.
+- **Row heights.** At 1440×900 the rows are 55%, 56% and 44% of the viewport height. Below 900px every row stacks in reading order. Stitch then shows a tighter crop of its hero, and Atlas and the code sample show their sections without padding. The viewer opens the selected section only, never a full page.
+- **Duplicates.** A contact sheet grouped every candidate, existing image and video poster by purpose:
+  - **Alternate versions and states:** the earlier Stitch hero and mockup, the provider page variants and the Azure detail, the second Download Center version, the "Copy" state of the code sample, and the earlier builder poster.
+  - **Not on the page:** the homepage mockups, collage, Atlas feature modules and T-shirt.
+  - **Brand System overlap:** Brand System's "What is MongoDB?" section shares copy with the high-fidelity module but uses a code illustration, not the server. The high-fidelity crop stays because it is half of the one intentional comparison.
+  - All original files are kept. The previous pass's provider, Azure, Stitch and Download Center derivatives were removed.
+
+New opt-in options. Neither changes pages that don't use them:
+
+- **`mobileImage` on a justified gallery image** (with `mobileWidth`, `mobileHeight` and `mobileAlt`) is shown instead when the gallery is one column, e.g. a tighter crop that stays readable on a phone. The viewer still opens `fullImage` or the image.
+- **`caption` on a video block** adds a visible caption, used for the film's existing credit.
+
+The `sameScale` and `viewerScroll` options from the earlier pass were removed before merging, since nothing uses them and the brief rules out scrolling full pages in the viewer.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code. The CMS editor exposes each option.
+
 ## 2026-12-05 (third pass) — MongoDB Events centered on World 2017
 
 **Decision:** `mongodb-events` keeps its route, title, Events and Environments category, order, MongoDB collection, company, role and summary. The project brief is replaced with the brief's narrative, and the page is centered on MongoDB World 2017.

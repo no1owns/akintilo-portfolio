@@ -59,7 +59,7 @@ function Img({src, alt, width, height, className='', loading='lazy', style}) {
     onError={() => setStatus('error')}
   />;
 }
-function Video({block,context}){const [play,setPlay]=useState(false);const playedRef=useRef(false);const source=block.file||block.url||'';const media=mediaURL(source);const isVideoFile=source.startsWith('/media/')||/\.mp4(?:$|\?)/i.test(source);let host='';try{host=new URL(media).hostname;}catch{}const trusted=['www.youtube.com','www.youtube-nocookie.com','player.vimeo.com'].includes(host);const loop=block.playback!=='controls';const onPlayStart=()=>{if(context==='reel'&&!playedRef.current){playedRef.current=true;track('reel_play',{title:block.title});}};const onLoadClick=()=>{setPlay(true);onPlayStart();};return <section className="video-block"><h3>{block.title}</h3>{isVideoFile?<video className="project-video" autoPlay={loop} muted={loop} loop={loop} controls playsInline preload="metadata" poster={block.poster?mediaURL(block.poster):undefined} onPlay={onPlayStart}><source src={media}/></video>:trusted?play?<iframe title={block.title||'Project video'} src={media} allow="fullscreen; picture-in-picture" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/>:<button className="video-load" onClick={onLoadClick}>Load video <Arrow/><small>Video loads from {host} when you choose to play.</small></button>:media?<a className="text-link" href={media} target="_blank" rel="noreferrer">View embedded project <Arrow/></a>:null}</section>;}
+function Video({block,context}){const [play,setPlay]=useState(false);const playedRef=useRef(false);const source=block.file||block.url||'';const media=mediaURL(source);const isVideoFile=source.startsWith('/media/')||/\.mp4(?:$|\?)/i.test(source);let host='';try{host=new URL(media).hostname;}catch{}const trusted=['www.youtube.com','www.youtube-nocookie.com','player.vimeo.com'].includes(host);const loop=block.playback!=='controls';const onPlayStart=()=>{if(context==='reel'&&!playedRef.current){playedRef.current=true;track('reel_play',{title:block.title});}};const onLoadClick=()=>{setPlay(true);onPlayStart();};return <section className="video-block"><h3>{block.title}</h3>{isVideoFile?<video className="project-video" autoPlay={loop} muted={loop} loop={loop} controls playsInline preload="metadata" poster={block.poster?mediaURL(block.poster):undefined} onPlay={onPlayStart}><source src={media}/></video>:trusted?play?<iframe title={block.title||'Project video'} src={media} allow="fullscreen; picture-in-picture" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/>:<button className="video-load" onClick={onLoadClick}>Load video <Arrow/><small>Video loads from {host} when you choose to play.</small></button>:media?<a className="text-link" href={media} target="_blank" rel="noreferrer">View embedded project <Arrow/></a>:null}{block.caption&&<p className="justified-caption">{block.caption}</p>}</section>;}
 // Deterministic bento grid (2026-10): tile shapes are a fixed 12-column CSS Grid with
 // constant row-spans per shape -- see .gallery.layout-bento in styles.css. There is no
 // runtime measurement here (no ResizeObserver, no getBoundingClientRect, no rAF, no
@@ -242,9 +242,13 @@ function JustifiedGallery({block}) {
     return () => observer.disconnect();
   }, []);
   const gap = containerWidth >= 640 ? 12 : 8;
-  const rows = computeJustifiedRows(images, containerWidth, gap, {singleRow: !!block.singleRow, stackOnPhone: !!block.stackOnPhone,
-    // Optional stackBelow (viewport px, 2026-12): one image per row below that width.
-    stack: !!block.stackBelow && viewportWidth !== null && viewportWidth < Number(block.stackBelow)});
+  // Optional stackBelow (viewport px, 2026-12): one image per row below that width.
+  const stack = !!block.stackBelow && viewportWidth !== null && viewportWidth < Number(block.stackBelow);
+  // Optional mobileImage (2026-12): a one-column gallery shows this instead, e.g. a tighter
+  // crop that stays readable on a phone. The viewer still opens fullImage or image.
+  const oneColumn = stack || (!!block.stackOnPhone && containerWidth <= 560);
+  const shown = oneColumn ? images.map((im) => im.mobileImage ? {...im, image: im.mobileImage, width: im.mobileWidth || im.width, height: im.mobileHeight || im.height, alt: im.mobileAlt || im.alt} : im) : images;
+  const rows = computeJustifiedRows(shown, containerWidth, gap, {singleRow: !!block.singleRow, stackOnPhone: !!block.stackOnPhone, stack});
   const openLightbox = (event, index) => {
     triggerRef.current = event.currentTarget;
     setLightboxIndex(index);
