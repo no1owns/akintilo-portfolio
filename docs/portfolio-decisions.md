@@ -2,6 +2,45 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-06 (seventh pass) — DocuSign Brand System case study
+
+**Decision:** a new project, `docusign-brand-system` (DocuSign Brand System, Brand Systems), is first in the DocuSign collection. It appears in All and the Brand Systems filter at `order: 11.5`, between MongoDB Events and DocuSign Enterprise Campaigns, so no other project is renumbered.
+
+- **Unchanged:** Selected Work stays at its 10 featured cards, and Enterprise Campaigns, Microsoft and Momentum keep their categories and order.
+- **Header:** role Director of Creative Services, period 2012–2015. A new optional `period` field shows beside Company and Role only where it is set.
+- **Status:** local branch for review, not pushed or merged.
+
+- **Story:** public copy is the brief's headings and paragraphs, with one change. "The signing tab" says "signing on a tablet", not "on a phone": the photo (36:7) shows a tablet, under the line "a business contract while riding the tube".
+- **Opening:**
+  - **Hero:** the guide cover (2:4) beside the primary brand marks page (2:13) at 58/42, using a new `pages` scene. Both pages are straight originals on light gray #e7e9ec with a soft paper shadow, and they stack full width on phones.
+  - **Card:** a separate composition at the card's 1.32 ratio, with the marks page stepped forward over the cover's empty lower right. It sits below the cover text, inside margins wide enough for the card's parallax overscan.
+  - **Share image:** 1200×630, the 58/42 pairing.
+- **The signing tab:** the train photo (36:7) beside the "DocuSigned locally" billboard concept (1:21), at equal heights. The train photo's only source is 425×285, so it is capped at 570px (about 1.3×).
+- **Inside the guide:**
+  - **Viewer:** a new `guide` block shows one 2000×1294 sheet at a time, chosen from a named tab list (arrow keys, Home/End, visible focus, current sheet marked). "View full size" opens the shared viewer.
+  - **Sheets, in order:** digital placement (2:16, shown first), print placement (2:17), logo with tagline (2:7), typography (2:21), primary palette (2:26) and secondary palette (2:27). Then one sheet from each family: customer imagery (2:30, its photos carry the yellow "DocuSign Tag"), product imagery (2:31) and content icons (2:34).
+  - **Not used:** 2:29, 2:32 and 2:33, plus dividers such as 2:25 and the contact sheet.
+  - **Text:** no contact details or download labels are transcribed.
+- **One campaign, three messages:** the three credit union squares (36:27, 36:28, 36:29) at equal widths, captioned Trust, Integration and Accuracy. They stack on phones. 36:30 is left out.
+- **From the ad to the demo:** the Nest ad (36:13, shown at its native 600×315) at left, vertically centered beside the PowerForm (36:22, about 700px). They stack below 900px with the ad first. 36:12 is left out, and the form is artwork only.
+- **Out in the world:** the transit photo (36:2, confirmed in-car placement) beside the "most trusted signature" billboard (1:20), captioned "Billboard concept". The construction banner (1:22) repeats that headline and is left out.
+- **Media:**
+  - **New files:** the guide sheets and new applications are exported from their native Figma image fills, at 2000×1294 for the sheets.
+  - **Reused:** the credit union ads and both billboards are reused from `docusign-enterprise-campaign`, where the same artwork already sits at the same resolution.
+  - **Sizing:** the site has no responsive-image pipeline, so each file ships once at native size, with explicit dimensions and lazy loading.
+
+New opt-in options. Each changes nothing on a page that doesn't use it, and all are in the CMS editor:
+
+- **`guide` block:** a guide viewer with sheets, labels and a default sheet.
+- **`scene` variant `pages`:** two printed pages, each with a `share` width.
+- **`viewerZoom` on viewer images:** adds a "Zoom to full size" control that shows the image at its pixel size and scrolls it, and arrow keys scroll rather than navigate. The guide viewer sets it.
+- **`alignCenter` on justified galleries:** a capped image sits at the row's vertical middle.
+- **`period` on projects.**
+
+**Known issue (site-wide, not changed here):** every prerendered page keeps the template's default `<meta name="description">` before its own, so search engines may read the default. The page-specific description and `og:description` are present.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code.
+
 ## 2026-12-06 (sixth pass) — Selected Work: Secureframe and MongoDB Brand Systems moved up
 
 **Decision:** on the homepage, Meta Connect stays first, followed by Secureframe Brand System and then MongoDB Brand System. Everything else keeps its relative order.

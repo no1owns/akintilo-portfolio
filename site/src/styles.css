@@ -148,6 +148,34 @@
 .scene-window-caption{margin:10px 2px 0;font-size:13px;line-height:1.4;color:#46525d}
 @media(max-width:900px){.scene-browsers .scene-canvas{grid-template-columns:1fr;gap:28px;padding:5%}.scene-window-2{margin-top:0}.scene-monitor .scene-canvas{padding:5% 6% 3%}}
 @media(max-width:560px){.scene-canvas{border-radius:4px}.scene-browsers .scene-canvas{padding:14px;gap:20px}.browser-bar{display:none}.scene-browser{border-radius:4px}.scene-monitor .scene-canvas{padding:14px}.monitor-stand{display:none}.monitor-bezel{padding:5px;border-radius:7px}}
+/* Scene variant "pages" (2026-12): printed pages, straight and at their own proportions, on a quiet light field with a soft paper shadow. */
+.scene-pages .scene-canvas{padding:5.5% 6%}
+.scene-pages-row{display:flex;align-items:center;gap:3.5%}
+.scene-page{flex:var(--share,1) 1 0;min-width:0}
+.scene-page .scene-trigger{box-shadow:0 1px 2px rgba(20,28,40,.2),0 16px 30px -14px rgba(20,28,40,.38)}
+@media(max-width:560px){.scene-pages .scene-canvas{padding:14px}.scene-pages-row{flex-direction:column;gap:14px}.scene-page{flex:none;width:100%}}
+/* Opt-in guide viewer (2026-12): one sheet at a time with a named tab list beside it. */
+.guide-viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,230px);gap:14px 28px;align-items:start;margin:0}
+.guide-panel{grid-column:1;grid-row:1;min-width:0}
+.guide-tabs{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:6px}
+.guide-tab{background:none;border:1px solid var(--border);border-radius:3px;color:var(--text-secondary);text-align:left;padding:10px 14px;font-size:15px;line-height:1.3}
+.guide-tab:hover{color:var(--text)}
+.guide-tab[aria-selected="true"]{color:var(--text);border-color:var(--text);background:var(--surface)}
+.guide-tab:focus-visible,.guide-zoom:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.guide-sheet{cursor:zoom-in;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3),0 18px 36px -20px rgba(0,0,0,.7)}
+.guide-sheet img{display:block;width:100%;height:auto}
+.guide-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;font-size:14px;color:var(--text-secondary)}
+.guide-zoom{flex:none;background:none;border:0;border-bottom:1px solid;padding:4px 0;color:var(--text);font-size:14px}
+.guide-viewer>figcaption{grid-column:1/-1}
+@media(max-width:900px){.guide-viewer{grid-template-columns:minmax(0,1fr)}.guide-tabs{grid-column:1;flex-direction:row;flex-wrap:wrap}.guide-panel{grid-row:2}.guide-tab{padding:8px 12px;font-size:14px}}
+/* Opt-in viewerZoom (2026-12): the viewer can show an image at its full pixel size and scroll it. */
+.lightbox-zoom{position:absolute;top:20px;left:20px;z-index:2;background:rgba(11,11,10,.6);border:1px solid rgba(255,255,255,.35);border-radius:3px;color:var(--text);font-size:14px;padding:8px 12px}
+.lightbox-zoom:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.lightbox-figure.zoomable{cursor:zoom-in}
+.lightbox-figure.zoomed{display:block;width:100%;height:100%;overflow:auto;overscroll-behavior:contain;cursor:zoom-out}
+.lightbox-figure.zoomed .lightbox-img{max-width:none;max-height:none;width:auto;height:auto}
+.lightbox-figure.zoomed .lightbox-caption{display:none}
+.lightbox-figure.zoomed:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
 
 .js-enhanced [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .js-enhanced [data-reveal].is-visible{opacity:1;transform:none}
