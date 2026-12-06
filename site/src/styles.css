@@ -122,6 +122,32 @@
 /* Opt-in viewerPan (2026-12): on phones the viewer shows a very wide image at up to its
    native height, panned sideways, instead of shrinking it to the screen width. */
 @media(max-width:560px){.lightbox-figure.pan-x{width:100%;overflow-x:auto;align-items:flex-start;overscroll-behavior-x:contain}.lightbox-figure.pan-x .lightbox-img{max-width:none;width:auto;height:auto;max-height:60vh}}
+/* Opt-in featureStack (2026-12): a larger first image beside a stacked column; widths come from JS. */
+.feature-stack{display:flex;align-items:flex-start}
+.feature-stack>figure,.feature-stack-column>figure{flex:none;margin:0}
+.feature-stack-column{display:flex;flex-direction:column;flex:none}
+/* Opt-in scene block / project heroScene (2026-12): real screen exports in CSS-drawn device chrome. */
+.project-hero-scene{margin:0 auto}
+.scene{margin:0}
+.scene-canvas{position:relative;overflow:hidden;background:var(--scene-bg,#e8edf2);border-radius:6px}
+.scene-trigger{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;font:inherit}
+.scene-trigger img{display:block;width:100%;height:auto}
+.scene-trigger:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.scene-monitor .scene-canvas{padding:5% 10% 3.2%}
+.monitor{display:flex;flex-direction:column;align-items:center}
+.monitor-bezel{width:100%;padding:1.1%;background:linear-gradient(#3b3e43,#25272b);border-radius:clamp(8px,1vw,14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 2px 4px rgba(24,48,36,.16),0 30px 50px -28px rgba(24,48,36,.5)}
+.monitor-bezel .scene-trigger{border-radius:2px;overflow:hidden;background:#111}
+.monitor-stand{display:flex;flex-direction:column;align-items:center;width:100%}
+.monitor-neck{display:block;width:12%;height:clamp(22px,3.4vw,48px);background:linear-gradient(90deg,#a7abb0,#e1e3e6 42%,#cbced2 58%,#9da1a6)}
+.monitor-foot{display:block;width:32%;height:clamp(8px,1.1vw,15px);background:linear-gradient(#e6e8ea,#b5b9bd);border-radius:6px 6px 2px 2px;box-shadow:0 10px 16px -8px rgba(24,48,36,.45)}
+.scene-browsers .scene-canvas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4%;padding:5% 5% 5.5%;align-items:start}
+.scene-window-2{margin-top:clamp(32px,7vw,110px)}
+.scene-browser{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(22,34,48,.08),0 22px 44px -22px rgba(22,34,48,.4)}
+.browser-bar{display:flex;align-items:center;gap:6px;height:clamp(18px,1.8vw,26px);padding:0 10px;background:#eef1f4;border-bottom:1px solid #dde2e7}
+.browser-bar i{display:block;width:8px;height:8px;border-radius:50%;background:#c6cdd4}
+.scene-window-caption{margin:10px 2px 0;font-size:13px;line-height:1.4;color:#46525d}
+@media(max-width:900px){.scene-browsers .scene-canvas{grid-template-columns:1fr;gap:28px;padding:5%}.scene-window-2{margin-top:0}.scene-monitor .scene-canvas{padding:5% 6% 3%}}
+@media(max-width:560px){.scene-canvas{border-radius:4px}.scene-browsers .scene-canvas{padding:14px;gap:20px}.browser-bar{display:none}.scene-browser{border-radius:4px}.scene-monitor .scene-canvas{padding:14px}.monitor-stand{display:none}.monitor-bezel{padding:5px;border-radius:7px}}
 
 .js-enhanced [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .js-enhanced [data-reveal].is-visible{opacity:1;transform:none}

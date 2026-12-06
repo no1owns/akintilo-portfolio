@@ -272,3 +272,21 @@ test("four 12:5 images pack two per row from a 820px to a 1459px column", () => 
     assert.ok(rows.every((r) => !r.incomplete));
   }
 });
+
+// --- featureStack (2026-12) -------------------------------------------------------------
+import { computeFeatureStack } from "../src/justified.js";
+
+test("computeFeatureStack: both columns end at the same height and fill the container", () => {
+  const images = [img(2480, 2620, "home"), img(2560, 1736, "news"), img(2520, 1080, "charts")];
+  const fs = computeFeatureStack(images, 1313, 12, 26);
+  assert.ok(Math.abs(fs.featureWidth + 12 + fs.stackWidth - 1313) < 1e-6, "fills the row");
+  const stackHeight = fs.stack.reduce((sum, h) => sum + h, 0) + (fs.stack.length - 1) * (12 + 26);
+  assert.ok(Math.abs(stackHeight - fs.height) < 1e-6, "columns end level");
+  assert.ok(Math.abs(fs.featureWidth / fs.height - 2480 / 2620) < 1e-9, "feature keeps its ratio");
+  assert.ok(fs.featureWidth > fs.stackWidth, "feature column is the wider one here");
+});
+
+test("computeFeatureStack: needs a feature and at least one stacked image", () => {
+  assert.equal(computeFeatureStack([img(100, 100)], 1000, 12), null);
+  assert.equal(computeFeatureStack([], 1000, 12), null);
+});

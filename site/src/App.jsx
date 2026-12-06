@@ -4,7 +4,7 @@ import {HiArrowLongRight} from 'react-icons/hi2';
 import settings from '../content/settings.json';
 import reel from '../content/reel.json';
 import {bentoShapeFor} from './bento.js';
-import {justifiedTargetHeight, computeJustifiedRows} from './justified.js';
+import {justifiedTargetHeight, computeJustifiedRows, computeFeatureStack} from './justified.js';
 import {isLongFormPresentation, longFormAriaLabel} from './longform.js';
 // GA4-ready measurement (2026-11): pushes to the existing GTM dataLayer (container
 // GTM-M57JKC34, loaded site-wide in index.html). Inert on its own -- no network call,
@@ -249,13 +249,33 @@ function JustifiedGallery({block}) {
   const oneColumn = stack || (!!block.stackOnPhone && containerWidth <= 560);
   const shown = oneColumn ? images.map((im) => im.mobileImage ? {...im, image: im.mobileImage, width: im.mobileWidth || im.width, height: im.mobileHeight || im.height, alt: im.mobileAlt || im.alt} : im) : images;
   const rows = computeJustifiedRows(shown, containerWidth, gap, {singleRow: !!block.singleRow, stackOnPhone: !!block.stackOnPhone, stack});
+  // Optional featureStack (2026-12): the first image beside the rest stacked in a narrower
+  // column, both columns ending level. Falls back to the rows above when the gallery is one
+  // column. 26px is the room a one-line caption takes between stacked images.
+  const featureStack = block.featureStack && !oneColumn && containerWidth > 560 ? computeFeatureStack(shown, containerWidth, gap, 26) : null;
   const openLightbox = (event, index) => {
     triggerRef.current = event.currentTarget;
     setLightboxIndex(index);
   };
+  const tile = (image, index, width, height) => (
+    <figure key={index} style={{width}}>
+      <button type="button" className="justified-trigger" style={{height}} aria-label={`View full size: ${viewerImage(image, index + 1, images.length).label}`} onClick={(event) => openLightbox(event, index)}>
+        <Img src={mediaURL(image.image)} alt={image.alt || ''} width={image.width} height={image.height} loading="lazy" />
+      </button>
+      {image.caption && <figcaption className="justified-caption">{image.caption}</figcaption>}
+    </figure>
+  );
   return (
     <div ref={ref} className="gallery layout-justified">
-      {rows.map((row, i) => (
+      {featureStack && (
+        <div className="feature-stack" style={{gap}}>
+          {tile(shown[0], 0, featureStack.featureWidth, featureStack.height)}
+          <div className="feature-stack-column" style={{width: featureStack.stackWidth, gap}}>
+            {shown.slice(1).map((image, i) => tile(image, i + 1, featureStack.stackWidth, featureStack.stack[i]))}
+          </div>
+        </div>
+      )}
+      {!featureStack && rows.map((row, i) => (
         // Optional centerRows (2026-12): a row narrower than the column, e.g. one image held
         // back by its maxWidth, sits centered instead of at the left edge.
         <div key={i} className={`justified-row${row.incomplete ? ' incomplete' : ''}`} style={{gap, justifyContent: block.centerRows ? 'center' : undefined}}>
@@ -295,6 +315,51 @@ function JustifiedGallery({block}) {
   );
 }
 
+// Composed device scenes (2026-12, opt-in "scene" block and project heroScene). Real screen
+// exports sit inside CSS-drawn device chrome (no baked-in mockups); each screen opens its own
+// flat export in the shared viewer. variant "monitor": one screen in a front-facing desktop
+// monitor. variant "browsers": two staggered browser windows, side by side so neither covers
+// the other's content. Below 900px the stagger goes; on phones the chrome simplifies (CSS).
+function SceneBlock({block, eager = false}) {
+  const screens = block.screens || [];
+  const [index, setIndex] = useState(null);
+  const triggerRef = useRef(null);
+  if (!screens.length) return null;
+  const variant = block.variant === 'monitor' ? 'monitor' : 'browsers';
+  const open = (event, i) => { triggerRef.current = event.currentTarget; setIndex(i); };
+  const shot = (s, i) => (
+    <button type="button" className="scene-trigger" aria-label={`View full size: ${s.caption || s.alt || `Screen ${i + 1}`}`} onClick={(event) => open(event, i)}>
+      <Img src={mediaURL(s.image)} alt={s.alt || ''} width={s.width} height={s.height} loading={eager ? 'eager' : 'lazy'} />
+    </button>
+  );
+  return (
+    <figure className={`scene scene-${variant}`} style={block.background ? {'--scene-bg': block.background} : undefined}>
+      <div className="scene-canvas">
+        {variant === 'monitor' ? (
+          <div className="monitor">
+            <div className="monitor-bezel">{shot(screens[0], 0)}</div>
+            <div className="monitor-stand" aria-hidden="true"><span className="monitor-neck" /><span className="monitor-foot" /></div>
+          </div>
+        ) : screens.map((s, i) => (
+          <div key={i} className={`scene-window scene-window-${i + 1}`}>
+            <div className="scene-browser">
+              <div className="browser-bar" aria-hidden="true"><i /><i /><i /></div>
+              {shot(s, i)}
+            </div>
+            {s.caption && <p className="scene-window-caption">{s.caption}</p>}
+          </div>
+        ))}
+      </div>
+      {variant === 'monitor' && screens[0].caption && <figcaption>{screens[0].caption}</figcaption>}
+      {block.caption && <figcaption>{block.caption}</figcaption>}
+      {index !== null && (
+        <Lightbox images={screens} index={index} onClose={() => setIndex(null)}
+          onNavigate={(dir) => setIndex((current) => (current + dir + screens.length) % screens.length)} restoreFocusRef={triggerRef} />
+      )}
+    </figure>
+  );
+}
+
 function groupGalleries(blocks){return blocks.reduce((result,block)=>{const previous=result[result.length-1];const layout=block.layout||'bento';const previousLayout=previous?.layout||'bento';if(block.type==='gallery'&&previous?.type==='gallery'&&layout===previousLayout&&!block.title&&!previous.title&&!block.separate&&!block.singleRow&&!previous.singleRow){previous.images=[...(previous.images||[]),...(block.images||[])];return result;}result.push({...block,images:block.images?[...block.images]:block.images});return result;},[]);}
 export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><div key={i} className={`block space-${b.spacing||'regular'} type-${b.type}`}>
  {b.type==='sectionHeading'&&<>{b.eyebrow&&<p className="eyebrow section-eyebrow">{b.eyebrow}</p>}<h2 className="project-section-heading">{b.title}</h2>{b.overview&&<div className="text-block section-overview"><Text>{b.overview}</Text></div>}</>}
@@ -305,7 +370,8 @@ export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><di
  )}
  {b.type==='gallery'&&<div className={b.width==='two-thirds'?'width-two-thirds':b.width==='five-sixths'?'width-five-sixths':undefined}>{b.title&&<h2>{b.title}</h2>}{(b.layout||'bento')==='justified'?<JustifiedGallery block={b}/>:b.layout==='uniform'?<UniformGallery block={b}/>:b.layout==='formats'?<FormatsGallery block={b}/>:<BentoGallery block={b}/>}</div>}
  {b.type==='split'&&<div className={`split image-${b.side||'left'}`}><Img src={mediaURL(b.image)} alt={b.alt||''} loading="lazy"/><div><h2>{b.title}</h2><Text>{b.body}</Text></div></div>}
- {b.type==='video'&&<Video block={b}/>}
+ {b.type==='video'&&(b.width==='two-thirds'?<div className="width-two-thirds"><Video block={b}/></div>:<Video block={b}/>)}
+ {b.type==='scene'&&<SceneBlock block={b}/>}
  {b.type==='videoPair'&&<div className="video-pair">{(b.videos||[]).map((v,j)=><Video key={j} block={v}/>)}</div>}
  {b.type==='caseSection'&&<div className="case-section">{b.eyebrow&&<p className="eyebrow">{b.eyebrow}</p>}<h2 className="project-section-heading">{b.title}</h2><div className="text-block"><Text>{b.body}</Text></div>{b.visual&&<figure className="case-visual"><Img src={mediaURL(b.visual)} alt={b.visualAlt||''} loading="lazy"/></figure>}{b.linkHref&&b.linkLabel&&<a className="text-link" href={b.linkHref}>{b.linkLabel} <Arrow/></a>}</div>}
  {b.type==='responsibility'&&<div className="responsibility-block">
@@ -492,7 +558,7 @@ function Project({p}){
     window.addEventListener('scroll',onScroll,{passive:true});
     return ()=>window.removeEventListener('scroll',onScroll);
   },[p.slug]);
-  return <><header className="project-intro"><a className="eyebrow" href={'/?category='+encodeURIComponent(p.category)+'#work'}>All {p.category.toLowerCase()} <Arrow/></a>{collection&&<a className="eyebrow collection-link" href={'/'+collection.slug}>Part of the {collection.company} collection <Arrow/></a>}<h1>{p.title}</h1><p className="summary">{p.summary}</p><dl><div><dt>Company</dt><dd>{p.company}</dd></div><div><dt>Role</dt><dd>{p.role}</dd></div></dl></header><figure className="project-hero">{p.coverVideo?<HeroVideo p={p}/>:<Img src={mediaURL(p.cover)} alt={p.coverAlt} width={p.coverWidth} height={p.coverHeight} loading="eager"/>}{p.coverCaption&&<figcaption>{p.coverCaption}</figcaption>}</figure><section className="overview"><h2>The work</h2><div><Text>{p.overview}</Text></div></section><ProjectBrief brief={p.projectBrief}/>{p.outcomes?.length>0&&<section className="outcomes" aria-label="Project outcomes">{p.outcomes.map((o,i)=><div key={i}><strong>{o.value}</strong><p>{o.label}</p></div>)}</section>}<Blocks blocks={p.blocks}/>{related.length>0&&<section className="related-projects" aria-label="Related projects"><p className="eyebrow">Related work</p><div className="related-grid">{related.map(r=><Card key={r.slug} p={r} context="related"/>)}</div></section>}<nav className="project-next" aria-label="Next project"><span>Next project</span><a href={'/'+next.slug} onClick={()=>track('next_project_click',{slug:next.slug,title:next.title})}>{next.title}<Arrow/></a></nav></>;}
+  return <><header className="project-intro"><a className="eyebrow" href={'/?category='+encodeURIComponent(p.category)+'#work'}>All {p.category.toLowerCase()} <Arrow/></a>{collection&&<a className="eyebrow collection-link" href={'/'+collection.slug}>Part of the {collection.company} collection <Arrow/></a>}<h1>{p.title}</h1><p className="summary">{p.summary}</p><dl><div><dt>Company</dt><dd>{p.company}</dd></div><div><dt>Role</dt><dd>{p.role}</dd></div></dl></header>{p.heroScene?<div className="project-hero-scene"><SceneBlock block={p.heroScene} eager/></div>:<figure className="project-hero">{p.coverVideo?<HeroVideo p={p}/>:<Img src={mediaURL(p.cover)} alt={p.coverAlt} width={p.coverWidth} height={p.coverHeight} loading="eager"/>}{p.coverCaption&&<figcaption>{p.coverCaption}</figcaption>}</figure>}<section className="overview"><h2>The work</h2><div><Text>{p.overview}</Text></div></section><ProjectBrief brief={p.projectBrief}/>{p.outcomes?.length>0&&<section className="outcomes" aria-label="Project outcomes">{p.outcomes.map((o,i)=><div key={i}><strong>{o.value}</strong><p>{o.label}</p></div>)}</section>}<Blocks blocks={p.blocks}/>{related.length>0&&<section className="related-projects" aria-label="Related projects"><p className="eyebrow">Related work</p><div className="related-grid">{related.map(r=><Card key={r.slug} p={r} context="related"/>)}</div></section>}<nav className="project-next" aria-label="Next project"><span>Next project</span><a href={'/'+next.slug} onClick={()=>track('next_project_click',{slug:next.slug,title:next.title})}>{next.title}<Arrow/></a></nav></>;}
 function Collection({c}){const linked=(c.linkedProjects||[]).map(s=>projects.find(p=>p.slug===s)).filter(Boolean);return <><header className="project-intro collection-intro"><p className="eyebrow">Company collection</p><h1>{c.company}</h1><p className="summary">{c.scope}</p><dl>{c.role&&<div><dt>Role</dt><dd>{c.role}</dd></div>}{c.tenure&&<div><dt>Tenure</dt><dd>{c.tenure}</dd></div>}</dl></header>{c.cover&&<figure className="project-hero"><Img src={mediaURL(c.cover)} alt={c.coverAlt||c.company} loading="eager"/></figure>}<Blocks blocks={c.blocks}/>{linked.length>0&&<section className="collection-projects" aria-label="Projects in this collection"><h2>Projects</h2><div className="project-grid columns-2 gap-comfortable">{linked.map(p=><Card key={p.slug} p={p}/>)}</div></section>}{c.additionalWork?.length>0&&<section className="additional-work" aria-label="Additional work"><h2>Additional work</h2><p className="additional-work-intro">Work that doesn't yet have a standalone case study but is part of the record.</p><div className="additional-work-grid">{c.additionalWork.map((item,i)=><figure key={i} className="additional-work-item"><Img src={mediaURL(item.image)} alt={item.imageAlt||item.title||''}/><figcaption><strong>{item.title}</strong>{item.note&&<span>{item.note}</span>}</figcaption></figure>)}</div></section>}</>;}
 function About(){return <section className="simple-page"><div className="about-intro"><div><p className="eyebrow">About Ayo</p><h1>The story.<br/>The system.<br/>The people using it.</h1></div>{settings.aboutPhoto&&<figure className="about-photo"><Img src={mediaURL(settings.aboutPhoto)} alt={settings.aboutPhotoAlt||''} loading="eager"/></figure>}</div><Text>{settings.about}</Text><a href="/resume" className="text-link" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a>{settings.awards?.length>0&&<section className="awards" aria-label="Awards and recognitions"><p className="eyebrow">Awards and recognitions</p>{settings.awards.map((a,i)=><div key={i}><h2>{a.title}</h2><p>{a.detail}</p></div>)}</section>}</section>;}
 function Resume(){return <section className="simple-page"><p className="eyebrow">Experience</p><h1>Brand, web,<br/>and creative direction.</h1>{settings.resume&&<a className="text-link" href={mediaURL(settings.resume)} download onClick={()=>track('resume_download',{})}>Download résumé <Arrow/></a>}<div className="experience">{[['AppOmni','Senior Visual Designer','Dec 2024–Oct 2026'],['Forge HQ','Founder, Creative Director','2020–Present'],['Meta, via TEKSystems','Creative Consultant, Keynote Storytelling (Contract)','2025'],['Secureframe','Principal Designer','2022–2024'],['Navan (TripActions)','Director of Design','2019–2022'],['MongoDB','Creative Director','2015–2019'],['DocuSign','Director of Creative Services','2012–2015']].map(([a,b,c])=><div key={a}><h2>{a}</h2><p>{b}</p><span>{c}</span></div>)}</div></section>;}

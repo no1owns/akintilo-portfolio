@@ -211,3 +211,21 @@ export function computeJustifiedRows(images, containerWidth, gap, options = {}) 
   }
   return rows;
 }
+
+// Feature beside a stacked column (2026-12, opt-in featureStack on a justified gallery): the
+// first image fills the wider column and the rest stack in a narrower column beside it, sized
+// so both columns end at the same height. Real aspect ratios, nothing cropped. captionSpace is
+// the vertical room each stacked image's caption takes before the next image starts.
+export function computeFeatureStack(images, containerWidth, gap, captionSpace = 0) {
+  if (!containerWidth || images.length < 2) return null;
+  const ratio = (im) => (im.width && im.height ? im.width / im.height : 1.5);
+  const [feature, ...rest] = images;
+  const featureRatio = ratio(feature);
+  const inverseSum = rest.reduce((sum, im) => sum + 1 / ratio(im), 0);
+  const between = (rest.length - 1) * (gap + captionSpace);
+  const stackWidth = (containerWidth - gap - featureRatio * between) / (1 + featureRatio * inverseSum);
+  const featureWidth = containerWidth - gap - stackWidth;
+  if (!(stackWidth > 0) || !(featureWidth > 0)) return null;
+  const height = featureWidth / featureRatio;
+  return { height, featureWidth, stackWidth, stack: rest.map((im) => stackWidth / ratio(im)) };
+}

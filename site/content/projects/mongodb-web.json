@@ -14,6 +14,64 @@
   "blocks": [
     {
       "type": "sectionHeading",
+      "title": "Homepage concepts",
+      "spacing": "generous",
+      "overview": "One direction put MongoDB 3.6 and a code sample up front. Another brought Atlas into the opening screen so developers could see how the database and cloud service fit together."
+    },
+    {
+      "type": "scene",
+      "variant": "browsers",
+      "background": "#e8edf2",
+      "spacing": "tight",
+      "screens": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-homepage-concept-a.webp",
+          "width": 2880,
+          "height": 1544,
+          "alt": "Homepage concept with a blue MongoDB 3.6 hero, a Learn more button and a Python code editor showing how to connect and insert documents, above a row of customer logos.",
+          "caption": "Concept · MongoDB 3.6 and a code sample up front"
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-homepage-concept-b.webp",
+          "width": 2880,
+          "height": 1932,
+          "alt": "Homepage concept with a purple illustrated city behind the headline “Petabytes of data”, an introduction to MongoDB Atlas, a code panel overlapping the hero, and Atlas availability on AWS, Google Cloud and Azure.",
+          "caption": "Concept · Atlas in the opening screen"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-homepage-hero-blue-purple-globe.webp",
+          "width": 2880,
+          "height": 1668,
+          "alt": "Homepage hero treatment on a blue-to-purple background with a glowing globe illustration of data, beside the “Petabytes of data” headline, Atlas copy and the code panel."
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-homepage-hero-green-globe.webp",
+          "width": 2880,
+          "height": 1668,
+          "alt": "The same homepage hero on a green background with a green globe illustration, beside the same headline, Atlas copy and code panel."
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-homepage-hero-multicolor.webp",
+          "width": 2880,
+          "height": 1668,
+          "alt": "The same homepage hero on white with a multicolor illustration of data in a glass sphere and floating shapes, beside the same headline, Atlas copy and code panel."
+        }
+      ],
+      "caption": "Three treatments for the same homepage hero."
+    },
+    {
+      "type": "sectionHeading",
       "title": "Across the site",
       "spacing": "generous"
     },
@@ -22,7 +80,7 @@
       "title": "",
       "spacing": "tight",
       "layout": "justified",
-      "singleRow": true,
+      "singleRow": false,
       "separate": true,
       "stackBelow": 900,
       "images": [
@@ -31,8 +89,7 @@
           "width": 2480,
           "height": 2620,
           "caption": "Homepage · editorial stories",
-          "alt": "Homepage design, editorial section: Events, Webinars, User Groups and University tabs over a large photo story inviting visitors to MongoDB events, above three smaller story cards for an analyst report, a white paper and an online course.",
-          "maxWidth": 600
+          "alt": "Homepage design, editorial section: Events, Webinars, User Groups and University tabs over a large photo story inviting visitors to MongoDB events, above three smaller story cards for an analyst report, a white paper and an online course."
         },
         {
           "image": "/media/mongodb/mongodb-web/mongodb-world-2018-announcements.webp",
@@ -40,9 +97,17 @@
           "height": 1736,
           "caption": "Product announcements · MongoDB World 2018",
           "alt": "Product announcements page design for MongoDB World 2018: the page title beside geometric pink, yellow and blue cube artwork, Day 1 and Day 2 tabs, and the first two announcement cards with placeholder text and Read the blog links."
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-charts-data-sources.webp",
+          "width": 2520,
+          "height": 1080,
+          "caption": "MongoDB Charts page",
+          "alt": "MongoDB Charts page design: a New Data Source dialog setting permissions for users, beside the heading “Connect data sources securely” and a short explanation of data source access.",
+          "viewerPan": true
         }
       ],
-      "centerRows": true
+      "featureStack": true
     },
     {
       "type": "gallery",
@@ -54,21 +119,15 @@
       "stackBelow": 900,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-web/mongodb-charts-data-sources.webp",
-          "width": 2520,
-          "height": 1080,
-          "caption": "MongoDB Charts page",
-          "alt": "MongoDB Charts page design: a New Data Source dialog setting permissions for users, beside the heading “Connect data sources securely” and a short explanation of data source access.",
-          "viewerPan": true
-        },
-        {
           "image": "/media/mongodb/mongodb-web/mongodb-careers-photos.webp",
           "width": 2480,
           "height": 1460,
           "caption": "Careers page · photo sequence",
-          "alt": "Careers page photo sequence: a MongoDB office lounge with green chairs and plants above two photos of open-plan desks and a seating area."
+          "alt": "Careers page photo sequence: a MongoDB office lounge with green chairs and plants above two photos of open-plan desks and a seating area.",
+          "maxWidth": 760
         }
-      ]
+      ],
+      "centerRows": true
     },
     {
       "type": "sectionHeading",
@@ -124,7 +183,7 @@
       "title": "",
       "spacing": "tight",
       "layout": "justified",
-      "singleRow": true,
+      "singleRow": false,
       "separate": true,
       "stackBelow": 900,
       "images": [
@@ -135,13 +194,67 @@
           "caption": "Atlas feature navigation",
           "alt": "Atlas feature navigation design: “Much more than MongoDB hosting” above a list of Data explorer, Queryable backups (selected), Real-time performance panel and Live import, beside a laptop illustration with a magnified view of query results.",
           "viewerPan": true
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-performance-panel-laptop.webp",
+          "width": 1132,
+          "height": 726,
+          "alt": "Laptop illustration of the real-time performance panel: a stacked area chart above rows of metrics.",
+          "caption": "Real-time performance panel",
+          "maxWidth": 360
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-live-import-laptop.webp",
+          "width": 898,
+          "height": 584,
+          "alt": "Laptop illustration of live import: a green Syncing button with a pointer.",
+          "caption": "Live import",
+          "maxWidth": 360
         }
-      ]
+      ],
+      "featureStack": true,
+      "centerRows": true
     },
     {
       "type": "sectionHeading",
       "title": "Choosing and configuring Atlas",
       "spacing": "generous"
+    },
+    {
+      "type": "video",
+      "title": "Atlas cluster builder walkthrough",
+      "spacing": "regular",
+      "file": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-animation.mp4",
+      "poster": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-walkthrough-poster.webp",
+      "playback": "controls",
+      "width": "two-thirds"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-product-hero.webp",
+          "width": 2520,
+          "height": 860,
+          "alt": "Atlas product page hero: “MongoDB Atlas, Database as a Service” with Get started free and Watch the intro buttons, beside a line illustration of connected server racks.",
+          "caption": "Atlas product page hero"
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-mobile-product-modules.webp",
+          "width": 662,
+          "height": 734,
+          "caption": "Mobile layout exploration · Atlas copy",
+          "alt": "Mobile product page exploration with Atlas copy: two stacked feature modules, Automated operations with a rocket icon and Secure from the start with a lock icon, each with a short description.",
+          "maxWidth": 520
+        }
+      ],
+      "centerRows": true
     },
     {
       "type": "gallery",
@@ -201,7 +314,7 @@
       "title": "",
       "spacing": "tight",
       "layout": "justified",
-      "singleRow": true,
+      "singleRow": false,
       "separate": true,
       "stackBelow": 900,
       "images": [
@@ -217,15 +330,21 @@
           "mobileAlt": "Hero of the MongoDB Stitch product page: “MongoDB Stitch, the serverless platform from MongoDB” with Get started free and Watch the intro buttons on green."
         },
         {
-          "image": "/media/mongodb/mongodb-web/mongodb-mobile-product-modules.webp",
-          "width": 662,
-          "height": 734,
-          "caption": "Mobile layout exploration · Atlas copy",
-          "alt": "Mobile product page exploration with Atlas copy: two stacked feature modules, Automated operations with a rocket icon and Secure from the start with a lock icon, each with a short description.",
-          "maxWidth": 520
+          "image": "/media/mongodb/mongodb-web/mongodb-stitch-hero-backend-service.webp",
+          "width": 2880,
+          "height": 1228,
+          "alt": "Stitch hero exploration on white: “MongoDB Stitch, Backend as a Service” with Get started free and Watch the intro buttons beside a pattern of code-like bars, above customer logos.",
+          "caption": "Hero exploration · Backend as a Service"
+        },
+        {
+          "image": "/media/mongodb/mongodb-web/mongodb-stitch-code-builder.webp",
+          "width": 2180,
+          "height": 1444,
+          "alt": "Stitch code builder module: language tabs for C++, C#, Java, Node.js and Python, a step selector, a C++ sample for inserting documents, and a Code Snippet panel with a Copy snippet button.",
+          "caption": "Code builder module"
         }
       ],
-      "centerRows": true
+      "featureStack": true
     },
     {
       "type": "video",
@@ -323,13 +442,24 @@
   "coverAlt": "Atlas cluster builder walkthrough: a Cloud Provider & Region panel with AWS, Google Cloud and Azure options and a region list, beside the matching API request for the cluster.",
   "coverWidth": 600,
   "coverHeight": 338,
-  "coverVideo": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-animation.mp4",
-  "coverCaption": "Atlas cluster builder walkthrough",
   "coverPosition": "left",
   "featured": true,
   "relatedSlugs": [
     "mongodb-the-next-generation-database",
     "mongodb-ipo-nasdaq-debut",
     "apollo-graphql"
-  ]
+  ],
+  "heroScene": {
+    "variant": "monitor",
+    "background": "#e4f2eb",
+    "screens": [
+      {
+        "image": "/media/mongodb/mongodb-web/mongodb-homepage-next-generation-screen.webp",
+        "width": 2880,
+        "height": 1620,
+        "alt": "The Next Generation of MongoDB homepage design: site navigation over a green hero with the headline, a short description of MongoDB 4.0 and a Start free button, beside an isometric illustration of people working around green database cubes and clouds.",
+        "caption": "Homepage design · The Next Generation of MongoDB"
+      }
+    ]
+  }
 }

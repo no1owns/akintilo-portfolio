@@ -2,6 +2,35 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-06 (third pass) — MongoDB Web Design: homepage concepts and device scenes
+
+**Decision:** `mongodb-web` now leads with a desktop monitor holding the homepage design. A new "Homepage concepts" section follows "The work". The 19 existing stills and both films are kept, and 11 new crops are added. The route, title, role, company, category, order, collection, card image, related work and project navigation are unchanged. Status: ready for review, not merged or published.
+
+- **Lead:**
+  - **Monitor:** a CSS-drawn 16:9 monitor (graphite bezel, small stand, soft contact shadow) on pale mint #e4f2eb, sampled from the artwork. It holds the top 1440×810 of the homepage design (80701), at about 78% of the canvas width on desktop.
+  - **Viewer:** opens the flat screen, not the mockup. The editorial homepage crop stays in "Across the site".
+  - **Card and share image:** still the walkthrough poster, so the card doesn't repeat the Brand System card's homepage illustration.
+- **Atlas walkthrough:** moved out of the hero into "Choosing and configuring Atlas", shown once with controls at two-thirds width. Its 600×338 source shouldn't be upscaled.
+- **Homepage concepts:**
+  - **Copy:** the brief's two-sentence introduction.
+  - **Windows:** concept A (37257) and concept B (40611) as two minimal browser windows on cool neutral #e8edf2, at the same scale. A sits higher-left and B lower-right. They sit side by side rather than overlapping, so neither covers the other's headline, buttons or code. Each opens separately in the viewer.
+  - **Captions:** describe each direction and don't rank them or imply a test or order.
+  - **Triptych:** the three hero treatments (42808, 45041, 47273) sit directly beneath, with the same crop, scale and baseline, and stack on phones.
+- **Across the site:** a larger homepage tile beside announcements and Charts stacked, using the new `featureStack` option. Careers is centered below.
+- **Finding a product:** the Atlas feature navigation with the performance panel (109892) and live import (114225) laptops as small stacked illustrations beside it. On tablets they are capped at 360px.
+- **Choosing and configuring Atlas:** the walkthrough, then the Atlas product hero (Atlas hero A, 107772) with the mobile modules ("Atlas copy"), then the map, pricing and sign-up. Atlas hero B/C (107579/107386) only change the headline and were not added.
+- **Explaining Stitch:** the green product page (hero crop on phones) beside the Stitch B hero exploration (6605) and the code builder (11476), then the film with its credit. Stitch C (6858) repeats B and was not added.
+- **Web components:** unchanged.
+- **Mobile homepage gap:** the mobile homepage exports in v1/v2/v3 (76117, 77781, 78752) have no rendered text, including the community and news sections. No complete mobile section matches a desktop module, so the homepage editorial tile was not upgraded to a browser-and-phone composition. No phone mockup was built, and no desktop screen was shrunk into one.
+
+New opt-in options. They change no page that doesn't use them:
+
+- **`featureStack` on a justified gallery:** the first image beside the rest stacked in a narrower column, both columns ending level. It falls back to normal rows when the gallery is one column.
+- **`scene` block and project `heroScene`:** real screen exports inside CSS device chrome. Variants: `monitor` (one screen) and `browsers` (two staggered windows). Below 900px the stagger is removed; on phones the stand and browser bars are hidden.
+- **Video `width: "two-thirds"`:** a centered, narrower video.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code. The CMS editor exposes all three options.
+
 ## 2026-12-06 (second pass) — MongoDB Web Design expanded to five groups
 
 **Decision:** `mongodb-web` keeps its route, title, category, order, collection, credits, related work, the cluster builder hero film and the Stitch film. The six-selection limit is lifted. The page now has 19 stills in five groups, which shows navigation, editorial content, recruiting, responsive layouts, pricing and form behavior right after the opening film. The intro and "The work" use the brief's new copy, and the Stitch partnership sentence moves to the Stitch section.
