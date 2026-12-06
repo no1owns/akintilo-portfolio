@@ -2,6 +2,17 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-06 (sixth pass) — Selected Work: Secureframe and MongoDB Brand Systems moved up
+
+**Decision:** on the homepage, Meta Connect stays first, followed by Secureframe Brand System and then MongoDB Brand System. Everything else keeps its relative order.
+
+- **Order values:** `secureframe-brand-system` is set to `order: 0.1` and `mongodb-the-next-generation-database` to `order: 0.2`. As with the earlier `order: 0.5` precedent, fractional values place them without renumbering every project.
+- **Featured:** MongoDB Brand System is now `featured`, so Selected Work shows 10 cards, five even rows in the two-column grid. Secureframe was already featured but sorted last.
+- **Side effects:** "All work", the Brand Systems filter and the "Next project" links follow the same order. Meta now leads to Secureframe, Secureframe to MongoDB Brand System, MongoDB Brand System to Security Brand and Web Systems, and Lyft to Gong. The first two Selected Work cards load eagerly, Meta's and now Secureframe's.
+- **Copy confirmation:** Ayodeji confirmed that the MongoDB Brand System training line ("I trained teams on the design system…") is accurate. It stays.
+
+**Decided by:** Ayodeji; implemented by Claude Code.
+
 ## 2026-12-06 (fifth pass) — MongoDB Brand System follow-up: decisions on color, scale, tone and format
 
 **Decision:** `mongodb-the-next-generation-database` keeps its route, ID, title, category, credits, related work, navigation and card image (the leaf detail). The page now shows how decisions were made, not just the range of work. All 21 existing examples that were on the page stay, except the three-row icon crop, which a tighter two-row crop replaces. 13 new files come from the Figma originals. Status: local branch for review, not pushed or merged.
