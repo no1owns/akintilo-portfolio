@@ -2,6 +2,16 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-07 — One meta description per page
+
+**Decision:** prerendered pages no longer carry two `<meta name="description">` tags. The template's site-wide tag stayed in every page's head and the page-specific one was added after it, so search engines tended to read the generic text. `scripts/prerender.mjs` now removes the template tag and writes exactly one per page, and the build fails if any page ends up with a different count.
+
+- **36 pages with their own text:** projects, collections, experiments and the reel now use their own summary, scope or intro.
+- **11 pages without their own text:** the homepage, About, Experience, Contact, Experiments, 404 and the category landings keep the template's description. That is what search engines saw before.
+- **Unchanged:** Open Graph and Twitter tags on every page.
+
+**Decided by:** Ayodeji; implemented by Claude Code.
+
 ## 2026-12-06 (seventh pass) — DocuSign Brand System case study
 
 **Decision:** a new project, `docusign-brand-system` (DocuSign Brand System, Brand Systems), is first in the DocuSign collection. It appears in All and the Brand Systems filter at `order: 11.5`, between MongoDB Events and DocuSign Enterprise Campaigns, so no other project is renumbered.
