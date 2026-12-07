@@ -183,6 +183,8 @@
 
 ::view-transition-group(*){animation-duration:320ms}
 .work-toggle{margin-top:8px;background:none;border:0;padding:0;font-size:18px}
+/* Phone refinements (2026-12). The menu button sets its own color so iOS Safari doesn't draw it in system blue. The About page gets tighter heading spacing, a full-width portrait with room before the copy, slightly smaller body text and less empty space above the footer. */
+@media(max-width:560px){.menu-toggle{color:var(--text);-webkit-appearance:none;appearance:none;font-size:16px}.about-page{padding-bottom:16px}.about-page .about-intro{gap:28px}.about-page h1{margin-bottom:0}.about-page .about-photo{width:100%;margin-bottom:32px}.about-page .about-photo img{aspect-ratio:4/3;object-position:50% 6%;border-radius:6px}.about-page>p{font-size:18px;line-height:1.6}.about-page .awards{margin-top:44px}}
 .work-empty-hint{color:var(--text-secondary);font-size:16px;margin:0 0 28px}
 .experiment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .experiment-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--surface)}
