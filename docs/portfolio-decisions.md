@@ -2,6 +2,17 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-07 (fourth pass) — Secureframe Web Design added as its own project
+
+**Decision:** Secureframe's website work now has its own page at `/secureframe-web/`, listed under Brand Systems (there is no Web Design category) and in the Secureframe collection. It is not featured, so the Selected work lineup is unchanged. It links to the Secureframe Brand System page through Related work.
+
+- **Cover:** the existing desk mockup (brand-hero), captioned as a mockup of the frameworks page, which is what it shows.
+- **Sections:** homepage (phone hero), comparing plans (matched desktop and phone table excerpt), finding integrations (directory, filter states, phone filter, featured card), risk management (page opening plus the register and score illustrations from the shared project) and requesting a demo (desktop and phone form).
+- **Outcome:** one result, the 30% landing-page conversion increase in three months, kept in the project brief and outcomes. It is not attached to any single page or design.
+- **Left out:** the desktop homepage frame uses the "Automate compliance" headline, which is an alternate direction rather than the desktop version of the phone hero, so no desktop pair is shown. The pricing opening, the compliance-journey cards and the help center sheet use placeholder copy and were not placed.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code. Sample names and placeholder field values in the demo form are flagged for review before release.
+
 ## 2026-12-07 (third pass) — Secureframe Brand System rebuilt around the brief
 
 **Decision:** the Secureframe Brand System page now follows the brief's order: cover, the earlier identity, how the mark works, beyond the logo, a template in use, and publications and print. The URL, featured status, card image, credits, collection and the 40% outcome are unchanged.

@@ -1,0 +1,227 @@
+{
+  "slug": "secureframe-web",
+  "title": "Secureframe Web Design",
+  "category": "Brand Systems",
+  "order": 7.5,
+  "published": true,
+  "company": "Secureframe",
+  "role": "Principal Designer (Brand Systems and Growth)",
+  "summary": "Responsive pages for comparing plans, finding integrations and requesting a demo.",
+  "overview": "I led the website update as Secureframe rolled out its new identity. I worked with content and demand generation on landing pages that helped visitors understand the product and decide what to do next.",
+  "projectBrief": {
+    "context": "Secureframe was rolling out a new identity, and the website had to carry it while still explaining a complex compliance product.",
+    "challenge": "Visitors arrived with different questions: what it costs, whether it works with their tools, how it handles risk and how to talk to someone. Each page had to answer one of those clearly on desktop and on a phone.",
+    "contribution": "I led the website update and worked with content and demand generation on the landing pages.",
+    "approach": "We built each page around the decision a visitor was trying to make, then worked out how tables, filters and forms should change on smaller screens.",
+    "outcome": "Landing-page conversion increased 30% in three months through the collaboration with content and demand generation."
+  },
+  "outcomes": [
+    {
+      "value": "30%",
+      "label": "Increase in landing-page conversion in three months"
+    }
+  ],
+  "cover": "/media/secureframe/secureframe-brand-system/secureframe-brand-hero.webp",
+  "coverAlt": "Device mockup on a dark gray desk: a desktop monitor and a tablet both show the Secureframe frameworks page, headlined “Streamline and follow the most rigorous security and privacy standards,” on a dark green background with a green call to action.",
+  "coverCaption": "Device mockup of the frameworks page on desktop and tablet.",
+  "coverWidth": 2656,
+  "coverHeight": 1494,
+  "coverPosition": "center",
+  "socialImage": "/media/secureframe/secureframe-brand-system/secureframe-brand-hero.webp",
+  "featured": false,
+  "relatedSlugs": ["secureframe-brand-system"],
+  "companyFolder": "secureframe",
+  "collection": "secureframe",
+  "blocks": [
+    {
+      "type": "sectionHeading",
+      "title": "The homepage",
+      "overview": "On a phone, the homepage hero kept to one short promise and a single demo button, and left the product views for further down the page.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-home-phone-hero.webp",
+          "width": 750,
+          "height": 1000,
+          "alt": "Secureframe homepage hero at phone width: “Build trust. Unlock growth.” in dark and green type, a line about getting compliant and mitigating risk with automation backed by experts, and a full-width “Schedule Demo” button.",
+          "caption": "Phone homepage hero",
+          "maxWidth": 375
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Comparing plans",
+      "overview": "The plan table kept the same rows on desktop and on a phone. On a phone, visitors saw one plan at a time and could switch between them, so the table never had to shrink to fit.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-pricing-plans-desktop.webp",
+          "width": 2440,
+          "height": 1730,
+          "alt": "Secureframe Comply plan table at desktop width, headed “Find the right plan.” Four columns, Essentials, Growth (recommended), Premium and Enterprise, each with an illustration and a “Schedule a demo” button, above rows for total frameworks included (1, 3, 5, Unlimited), unlimited integrations, automated testing and evidence collection, and continuous monitoring of controls.",
+          "caption": "Desktop"
+        },
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-pricing-plans-phone.webp",
+          "width": 750,
+          "height": 1925,
+          "alt": "The same plan table at phone width, showing only the Growth plan with “Schedule a demo” and “Switch Plan” buttons, above the same rows: 3 frameworks included, unlimited integrations, automated testing and evidence collection, and continuous monitoring of controls.",
+          "caption": "Phone"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Finding integrations",
+      "overview": "The directory let visitors search more than 150 integrations or filter them by category. On a phone, the category list folded into a single filter control above the search.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-integrations-directory.webp",
+          "width": 2880,
+          "height": 1600,
+          "alt": "Secureframe integrations page at desktop width: “Explore our 150+ integrations” with an email sign-up, then a “Filter Integrations” category list on the left beside a “Search for apps” field.",
+          "caption": "Directory"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-integrations-filter-states.webp",
+          "width": 600,
+          "height": 480,
+          "alt": "Category filter in three states, with and without an icon: default, hover on a light gray background, and selected in green.",
+          "caption": "Filter states"
+        },
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-integrations-phone-filter.webp",
+          "width": 750,
+          "height": 430,
+          "alt": "Integrations page at phone width: the category list collapsed into a single “Filter Integrations” control with a chevron, above a full-width “Search for apps” field.",
+          "caption": "Phone filter"
+        },
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-integrations-featured-cards.webp",
+          "width": 1960,
+          "height": 1102,
+          "alt": "Featured integration card in a wide and a narrow layout: the Square logo, a “Speed” tag, “Square Payroll” and a line inviting visitors to request a new integration.",
+          "caption": "Featured integration card"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Risk management",
+      "overview": "The page opened by explaining how Secureframe helps teams assess and track risk. The product views below show that in the interface: a register of risks with owners and status, and an inherent risk score built from impact and likelihood.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-risk-management-hero.webp",
+          "width": 2880,
+          "height": 1330,
+          "alt": "Risk Management page opening at desktop width: the headline “Risk Management” and a paragraph on automating risk assessment, with a “Schedule a demo” button, beside a product view of a risk register and a five-by-five heat map shaded from green to red.",
+          "caption": "Page opening"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/secureframe/brand-systems-and-web-performance/c03ba1ee832d46a7.webp",
+          "width": 1826,
+          "height": 700,
+          "alt": "Product illustration of the Risk Management register: Dashboard, Register and Archived tabs, two draft risks with IDs, owners and scores, and side panels for recent device activity and asset counts.",
+          "caption": "Risk register"
+        },
+        {
+          "image": "/media/secureframe/brand-systems-and-web-performance/158fe2c992d6edde.webp",
+          "width": 1200,
+          "height": 752,
+          "alt": "Product illustration of an inherent risk panel: an overall score of 3, Moderate, shown as 4, High impact times 3, Moderate likelihood.",
+          "caption": "Inherent risk score"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Requesting a demo",
+      "overview": "The demo form asked only for what the team needed to follow up, and flagged a problem right under the field. On a phone, the same fields stacked into a single column.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-demo-form-desktop.webp",
+          "width": 2880,
+          "height": 1416,
+          "alt": "Demo request page at desktop width: “Schedule a personalized demo of Secureframe” on the left, and a two-column form on the right with name, work email, company name, company size and phone fields. The email field has an orange border and the message “Please correct field.”",
+          "caption": "Desktop"
+        },
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-demo-form-phone.webp",
+          "width": 750,
+          "height": 910,
+          "alt": "The same form at phone width, with first name, last name, email and company name stacked in one column. The email field shows the same orange error state.",
+          "caption": "Phone"
+        }
+      ]
+    }
+  ]
+}
