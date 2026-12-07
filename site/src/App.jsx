@@ -23,7 +23,10 @@ const collectionFiles=import.meta.glob('../content/collections/*.json',{eager:tr
 const collections=Object.values(collectionFiles).filter(c=>c.published).sort((a,b)=>(a.order||0)-(b.order||0));
 const cats=['All','Brand Systems','Partnerships','Technical Storytelling','Communications','Events and Environments'];
 const aliases={'brand-storytelling':'Brand Systems','partnership-campaigns':'Partnerships','technical-storytelling':'Technical Storytelling','communications':'Communications','events-and-environments':'Events and Environments'};
-function categoryFromLocation(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');if(aliases[path])return aliases[path];const qp=new URLSearchParams(location.search).get('category');return cats.includes(qp)?qp:'All';}
+// The homepage lands on 'Selected' (the curated featured grid, no chip pressed). 'All' is a
+// real filter showing every published project, reachable at /?category=All (2026-12).
+function categoryFromLocation(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');if(aliases[path])return aliases[path];const qp=new URLSearchParams(location.search).get('category');return cats.includes(qp)?qp:'Selected';}
+const workURL=(c)=>c==='Selected'?'/':'/?category='+encodeURIComponent(c)+'#work';
 export function safeURL(value){try {const u=new URL(value,location.origin);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}}
 export function mediaURL(value){if(!value)return '';return value.startsWith('/media/')?value:safeURL(value);}
 function Arrow(){return <HiArrowLongRight aria-hidden="true" className="arrow"/>;}
@@ -567,37 +570,38 @@ function ExperimentsPage(){
   </>;
 }
 function ExperimentDetail({e}){return <><header className="project-intro"><a className="eyebrow" href="/experiments">Experiments <Arrow/></a><h1>{e.title}</h1><p className="summary">{e.summary}</p>{e.format&&<dl><div><dt>Format</dt><dd>{e.format}</dd></div></dl>}</header>{e.cover&&<figure className="project-hero"><Img src={mediaURL(e.cover)} alt={e.coverAlt||e.title} loading="eager" style={{objectPosition:e.coverPosition||'center'}}/></figure>}<section className="overview"><h2>About this experiment</h2><div><Text>{e.overview}</Text></div></section>{e.gallery?.length>0&&<Blocks blocks={[{type:'gallery',title:'',columns:'2',spacing:'regular',layout:'justified',images:e.gallery.map(im=>({...im}))}]}/>}{(e.liveUrl||e.sourceUrl)&&<a className="text-link" href={safeURL(e.liveUrl||e.sourceUrl)} target="_blank" rel="noreferrer">{e.liveUrl?'Visit live project':'View source'} <Arrow/></a>}</>;}
-function Home({initial='All'}){
-  const [filter,setFilter]=useState(cats.includes(initial)?initial:'All');
-  const [expanded,setExpanded]=useState(false);
+function Home({initial='Selected'}){
+  const [filter,setFilter]=useState(cats.includes(initial)?initial:'Selected');
   const gridRef=useRef(null);
   const toggleRef=useRef(null);
   const captureRects=useExpandTransition(gridRef);
   const ref=useReveal();useCoverParallax(ref);
   useEffect(()=>{
-    const onPopState=()=>{setFilter(categoryFromLocation());setExpanded(false);};
+    const onPopState=()=>setFilter(categoryFromLocation());
     window.addEventListener('popstate',onPopState);
     return ()=>window.removeEventListener('popstate',onPopState);
   },[]);
+  const isSelected=filter==='Selected';
   const isAll=filter==='All';
-  const list=projects.filter(p=>isAll||p.category===filter);
-  const visible=isAll?(expanded?list:list.filter(p=>p.featured)):list;
-  const heading=isAll?(expanded?'All work':'Selected work'):filter;
+  const list=projects.filter(p=>isSelected||isAll||p.category===filter);
+  const visible=isSelected?list.filter(p=>p.featured):list;
+  const heading=isSelected?'Selected work':isAll?'All work':filter;
   const onFilterClick=(c)=>{
     if(c===filter)return;
     track('category_filter_select',{category:c});
-    history.pushState(null,'',c==='All'?'/':'/?category='+encodeURIComponent(c)+'#work');
+    history.pushState(null,'',workURL(c));
     setFilter(c);
-    setExpanded(false);
   };
+  // "View all work" / "Show selected work" switch between the curated grid and All in place.
   const onToggle=()=>{
-    const next=!expanded;
-    if(prefersReducedMotion()){setExpanded(next);}
-    else if(typeof document.startViewTransition==='function'){document.startViewTransition(()=>{flushSync(()=>setExpanded(next));});}
-    else {captureRects();setExpanded(next);}
+    const next=isSelected?'All':'Selected';
+    history.pushState(null,'',workURL(next));
+    if(prefersReducedMotion()){setFilter(next);}
+    else if(typeof document.startViewTransition==='function'){document.startViewTransition(()=>{flushSync(()=>setFilter(next));});}
+    else {captureRects();setFilter(next);}
     toggleRef.current?.focus();
   };
-  return <div ref={ref}><section className="hero" data-reveal><h1>{settings.headline}</h1><p>{settings.intro}</p><a className="hero-link" href="#work">View selected work <Arrow/></a><div className="hero-actions-secondary"><a className="hero-link-secondary" href="/resume" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><a className="hero-link-secondary" href="/about">About my approach <Arrow/></a></div></section><section id="work" className="work" data-reveal><h2>{heading}</h2><p id="work-filters-label" className="eyebrow filters-label">Explore by capability</p><div className="filters" role="group" aria-labelledby="work-filters-label">{cats.map(c=><button key={c} aria-pressed={c===filter} className={c===filter?'active':''} onClick={()=>onFilterClick(c)}>{c}</button>)}</div><div id="work-grid" ref={gridRef} className={`project-grid columns-${settings.gridColumns||'2'} gap-${settings.gridGap||'comfortable'}`}>{visible.map(p=><Card key={p.slug} p={p}/>)}</div>{isAll&&!expanded&&visible.length===0&&<p className="work-empty-hint">No featured picks in this category yet — view all work to see everything.</p>}{isAll&&<button type="button" ref={toggleRef} className="work-toggle text-link" aria-expanded={expanded} aria-controls="work-grid" onClick={onToggle}>{expanded?'Show selected work':'View all work'}<Arrow/></button>}</section></div>;
+  return <div ref={ref}><section className="hero" data-reveal><h1>{settings.headline}</h1><p>{settings.intro}</p><a className="hero-link" href="#work">View selected work <Arrow/></a><div className="hero-actions-secondary"><a className="hero-link-secondary" href="/resume" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><a className="hero-link-secondary" href="/about">About my approach <Arrow/></a></div></section><section id="work" className="work" data-reveal><h2>{heading}</h2><p id="work-filters-label" className="eyebrow filters-label">Explore by capability</p><div className="filters" role="group" aria-labelledby="work-filters-label">{cats.map(c=><button key={c} aria-pressed={c===filter} className={c===filter?'active':''} onClick={()=>onFilterClick(c)}>{c}</button>)}</div><div id="work-grid" ref={gridRef} className={`project-grid columns-${settings.gridColumns||'2'} gap-${settings.gridGap||'comfortable'}`}>{visible.map(p=><Card key={p.slug} p={p}/>)}</div>{isSelected&&visible.length===0&&<p className="work-empty-hint">No featured picks yet — view all work to see everything.</p>}{(isSelected||isAll)&&<button type="button" ref={toggleRef} className="work-toggle text-link" aria-expanded={isAll} aria-controls="work-grid" onClick={onToggle}>{isAll?'Show selected work':'View all work'}<Arrow/></button>}</section></div>;
 }
 // Optional, CMS-editable case-study brief (2026-10) -- every field is independently
 // optional and renders no label/heading when empty, so existing project JSON without
