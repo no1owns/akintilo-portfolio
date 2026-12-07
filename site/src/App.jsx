@@ -62,7 +62,7 @@ function Img({src, alt, width, height, className='', loading='lazy', style}) {
     onError={() => setStatus('error')}
   />;
 }
-function Video({block,context}){const [play,setPlay]=useState(false);const playedRef=useRef(false);const source=block.file||block.url||'';const media=mediaURL(source);const isVideoFile=source.startsWith('/media/')||/\.mp4(?:$|\?)/i.test(source);let host='';try{host=new URL(media).hostname;}catch{}const trusted=['www.youtube.com','www.youtube-nocookie.com','player.vimeo.com'].includes(host);const loop=block.playback!=='controls';const onPlayStart=()=>{if(context==='reel'&&!playedRef.current){playedRef.current=true;track('reel_play',{title:block.title});}};const onLoadClick=()=>{setPlay(true);onPlayStart();};return <section className="video-block"><h3>{block.title}</h3>{isVideoFile?<video className="project-video" autoPlay={loop} muted={loop} loop={loop} controls playsInline preload="metadata" poster={block.poster?mediaURL(block.poster):undefined} onPlay={onPlayStart}><source src={media}/></video>:trusted?play?<iframe title={block.title||'Project video'} src={media} allow="fullscreen; picture-in-picture" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/>:<button className="video-load" onClick={onLoadClick}>Load video <Arrow/><small>Video loads from {host} when you choose to play.</small></button>:media?<a className="text-link" href={media} target="_blank" rel="noreferrer">View embedded project <Arrow/></a>:null}{block.caption&&<p className="justified-caption">{block.caption}</p>}</section>;}
+function Video({block,context}){const [play,setPlay]=useState(false);const playedRef=useRef(false);const source=block.file||block.url||'';const media=mediaURL(source);const isVideoFile=source.startsWith('/media/')||/\.mp4(?:$|\?)/i.test(source);let host='';try{host=new URL(media).hostname;}catch{}const trusted=['www.youtube.com','www.youtube-nocookie.com','player.vimeo.com'].includes(host);const loop=block.playback!=='controls';const onPlayStart=()=>{if(context==='reel'&&!playedRef.current){playedRef.current=true;track('reel_play',{title:block.title});}};const onLoadClick=()=>{setPlay(true);onPlayStart();};return <section className="video-block"><h3>{block.title}</h3>{isVideoFile?<video className="project-video" style={block.width&&block.height?{aspectRatio:`${block.width}/${block.height}`}:undefined} autoPlay={loop} muted={loop} loop={loop} controls playsInline preload="metadata" poster={block.poster?mediaURL(block.poster):undefined} onPlay={onPlayStart}><source src={media}/></video>:trusted?play?<iframe title={block.title||'Project video'} src={media} allow="fullscreen; picture-in-picture" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/>:<button className="video-load" onClick={onLoadClick}>Load video <Arrow/><small>Video loads from {host} when you choose to play.</small></button>:media?<a className="text-link" href={media} target="_blank" rel="noreferrer">View embedded project <Arrow/></a>:null}{block.caption&&<p className="justified-caption">{block.caption}</p>}</section>;}
 // Deterministic bento grid (2026-10): tile shapes are a fixed 12-column CSS Grid with
 // constant row-spans per shape -- see .gallery.layout-bento in styles.css. There is no
 // runtime measurement here (no ResizeObserver, no getBoundingClientRect, no rAF, no
@@ -433,6 +433,23 @@ function GuideViewer({block}) {
   );
 }
 
+// Optional still in a video pair (2026-12): an item with `image` instead of `file` shows the
+// still beside the film, with the same title row so both start level, and opens in the viewer.
+function PairImage({item}) {
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef(null);
+  return (
+    <section className="video-block pair-image">
+      <h3>{item.title}</h3>
+      <button ref={triggerRef} type="button" className="justified-trigger" aria-label={`View full size: ${item.caption || item.alt || item.title || 'Image'}`} onClick={() => setOpen(true)}>
+        <Img src={mediaURL(item.image)} alt={item.alt || ''} width={item.width} height={item.height} loading="lazy" />
+      </button>
+      {item.caption && <p className="justified-caption">{item.caption}</p>}
+      {open && <Lightbox images={[item]} index={0} onClose={() => setOpen(false)} onNavigate={() => {}} restoreFocusRef={triggerRef} />}
+    </section>
+  );
+}
+
 function groupGalleries(blocks){return blocks.reduce((result,block)=>{const previous=result[result.length-1];const layout=block.layout||'bento';const previousLayout=previous?.layout||'bento';if(block.type==='gallery'&&previous?.type==='gallery'&&layout===previousLayout&&!block.title&&!previous.title&&!block.separate&&!block.singleRow&&!previous.singleRow){previous.images=[...(previous.images||[]),...(block.images||[])];return result;}result.push({...block,images:block.images?[...block.images]:block.images});return result;},[]);}
 export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><div key={i} className={`block space-${b.spacing||'regular'} type-${b.type}`}>
  {b.type==='sectionHeading'&&<>{b.eyebrow&&<p className="eyebrow section-eyebrow">{b.eyebrow}</p>}<h2 className="project-section-heading">{b.title}</h2>{b.overview&&<div className="text-block section-overview"><Text>{b.overview}</Text></div>}</>}
@@ -446,7 +463,7 @@ export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><di
  {b.type==='video'&&(b.width==='two-thirds'?<div className="width-two-thirds"><Video block={b}/></div>:<Video block={b}/>)}
  {b.type==='scene'&&<SceneBlock block={b}/>}
  {b.type==='guide'&&<GuideViewer block={b}/>}
- {b.type==='videoPair'&&<div className="video-pair">{(b.videos||[]).map((v,j)=><Video key={j} block={v}/>)}</div>}
+ {b.type==='videoPair'&&<div className="video-pair">{(b.videos||[]).map((v,j)=>v.image?<PairImage key={j} item={v}/>:<Video key={j} block={v}/>)}</div>}
  {b.type==='caseSection'&&<div className="case-section">{b.eyebrow&&<p className="eyebrow">{b.eyebrow}</p>}<h2 className="project-section-heading">{b.title}</h2><div className="text-block"><Text>{b.body}</Text></div>{b.visual&&<figure className="case-visual"><Img src={mediaURL(b.visual)} alt={b.visualAlt||''} loading="lazy"/></figure>}{b.linkHref&&b.linkLabel&&<a className="text-link" href={b.linkHref}>{b.linkLabel} <Arrow/></a>}</div>}
  {b.type==='responsibility'&&<div className="responsibility-block">
    <div className="responsibility-col"><p className="eyebrow">{b.title1}</p><ul>{(b.items1||[]).map((it,j)=><li key={j}>{typeof it==='string'?it:it.item}</li>)}</ul></div>

@@ -6,8 +6,8 @@
   "published": true,
   "company": "Secureframe",
   "role": "Principal Designer (Brand Systems and Growth)",
-  "summary": "Brand and website updates for Secureframe, built with an outside rebrand agency and extended into a Canva-based system the marketing team could run on their own.",
-  "overview": "Secureframe helps companies manage security and compliance. I led the brand and website updates, working with an outside agency on the rebrand. My part was figuring out how the identity would work day to day, from a social post to a page explaining the product.",
+  "summary": "How I extended Secureframe’s refreshed identity into templates, campaigns and product illustrations.",
+  "overview": "I worked with an outside agency on Secureframe’s rebrand and led the brand and website updates. I set up the new identity in Canva so the marketing team could adapt layouts and test new ideas without starting from scratch.",
   "projectBrief": {
     "context": "Secureframe needed its rebrand to hold up in daily marketing use, not just on the website and in the brand guidelines.",
     "challenge": "The identity had to flex across marketing, social, sales enablement, and print, working as well on a single social post as on a full product page.",
@@ -23,78 +23,100 @@
   ],
   "blocks": [
     {
-      "type": "image",
-      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-02.webp",
-      "alt": "The Secureframe wordmark centered on a dark navy gradient background",
-      "caption": "",
-      "width": "full",
-      "spacing": "regular"
-    },
-    {
       "type": "sectionHeading",
-      "title": "The identity",
-      "overview": "The curves of the Secureframe mark gave us a graphic element we could use at almost any size. You can see it behind the wordmark and across the campaign banners.",
+      "title": "The earlier identity",
+      "overview": "The earlier mark folded purple, blue and green into an S. With the refresh, the outline of the new S became a shape I could use throughout the work.",
       "spacing": "generous"
-    },
-    {
-      "type": "image",
-      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-03.webp",
-      "alt": "Three variations of the Secureframe S-mark from the brand guidelines, labeled Handshake, Integration, and Speed",
-      "caption": "",
-      "width": "full",
-      "spacing": "regular"
     },
     {
       "type": "gallery",
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/brand-systems-and-web-performance/e4c95b55d6412af9.webp",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Ad from before the refresh: the earlier Secureframe mark, an S folded from purple, blue and green, above “100+ Integrations” and a grid of partner logos including AWS, Google, Azure, Slack and GitHub.",
+          "caption": "Before the refresh",
+          "maxWidth": 420
+        },
+        {
+          "image": "/media/secureframe/brand-systems-and-web-performance/e3f453016a8eaaf8.webp",
+          "width": 1200,
+          "height": 1200,
+          "alt": "Ad from before the refresh, with the earlier folded S mark: “With Secureframe’s compliance automation, Sony Pictures saved 80% of time” above a photo of a smiling woman at a laptop and a Schedule Demo button.",
+          "caption": "Before the refresh",
+          "maxWidth": 420
+        }
+      ],
+      "stackBelow": 600,
+      "centerRows": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "How the mark works",
+      "overview": "After the refresh, the curves of the new mark gave us a graphic element we could use at almost any size. These rules show how it is built, the space it needs and how much of each color to use.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
       "images": [
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-04.webp",
           "width": 1920,
           "height": 1080,
           "alt": "A construction diagram of the Secureframe mark showing balanced positive and negative space, circular repetition, and its square form",
-          "caption": ""
+          "caption": "Construction"
         },
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-05.webp",
           "width": 1920,
           "height": 1080,
           "alt": "A clear space diagram showing the minimum breathing room required around the Secureframe mark",
-          "caption": ""
+          "caption": "Clear space"
         }
-      ]
+      ],
+      "stackBelow": 600
     },
     {
       "type": "gallery",
       "title": "",
       "spacing": "regular",
       "layout": "justified",
+      "singleRow": true,
+      "separate": true,
       "images": [
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-06.webp",
           "width": 1920,
           "height": 1080,
           "alt": "A pie chart showing the relative usage of the Secureframe color palette: ink, greige, white, green, and secondary colors",
-          "caption": ""
+          "caption": "Color proportions"
         },
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-07.webp",
           "width": 1920,
           "height": 1080,
           "alt": "A grid of color combinations for the Secureframe mark across the brand's primary and secondary palette",
-          "caption": ""
+          "caption": "Color combinations"
         }
-      ]
+      ],
+      "stackBelow": 600
     },
     {
-      "type": "image",
-      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-08.webp",
-      "alt": "The Secureframe mark and palette in use on a \"Total compliance. World class expertise.\" campaign layout",
-      "caption": "",
-      "width": "full",
-      "spacing": "regular"
+      "type": "sectionHeading",
+      "title": "Beyond the logo",
+      "overview": "The guide also covered type, icons and product illustration. Tighter tracking kept long headlines readable, a single open-source icon library kept new icons consistent, and layered product screens could be simplified for smaller spaces.",
+      "spacing": "generous"
     },
     {
       "type": "gallery",
@@ -102,108 +124,163 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-guide-typography-tracking.webp",
+          "width": 2400,
+          "height": 1352,
+          "alt": "Brand guide page on type: the same headline, “Get compliant, mitigate risk, and build trust with our automated platform backed by world-class experts,” set with loose tracking and line height and marked wrong, beside a tightened version marked right, with definitions of tracking and line height.",
+          "caption": "Type spacing"
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-guide-icon-library.webp",
+          "width": 2400,
+          "height": 987,
+          "alt": "Brand guide page on icons: an overview explaining that Secureframe uses the open-source Material Design icon library, beside a grid of 28 dark line icons including a trophy, key, cloud, globe, search and document.",
+          "caption": "Icons"
+        }
+      ],
+      "stackBelow": 600
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-guide-product-illustration.webp",
+          "width": 2800,
+          "height": 999,
+          "alt": "Brand guide page on product illustration: a note on using context to decide how much product to show, beside a complex example with layered Secureframe screens showing tests, standards and SOC 2 progress rings, and a simpler example with a single SOC 2 card, both on dark navy with the curved S outline.",
+          "caption": "Product illustration, complex and simple"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "A template in use",
+      "overview": "I set up the brand in Canva and built templates the marketing team could adapt on their own. The same ad could change color, photography and motion without a new design request. Ad hoc design requests dropped by 40%.",
+      "spacing": "generous"
+    },
+    {
+      "type": "videoPair",
+      "spacing": "regular",
+      "videos": [
+        {
+          "title": "Static ad",
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-17.webp",
+          "width": 1350,
+          "height": 1350,
+          "alt": "Secureframe ad on purple: “Save 100s of hours on security compliance” above a photo of a woman on the phone, with a Book your personalized demo button and the S mark."
+        },
+        {
+          "title": "Motion version",
+          "file": "/media/secureframe/brand-systems-and-web-performance/motion-secureframe-08.mp4",
+          "poster": "/media/secureframe/secureframe-brand-system/secureframe-motion-ad-poster.webp",
+          "width": 1440,
+          "height": 1440,
+          "playback": "controls"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-18.webp",
+          "width": 1350,
+          "height": 1350,
+          "alt": "Secureframe social post on greige: “Benefits of RFP software” with faster response times, improved accuracy and greater team efficiency checked above a photo of a smiling man, and a Learn more button.",
+          "caption": "Editorial treatment"
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-16.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": "Secureframe social post on greige: “Processing Integrity, verifying that company systems operate as intended,” under the label SOC 2 Trust Service Criteria.",
+          "caption": "Editorial social post"
+        }
+      ],
+      "stackBelow": 600
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
       "images": [
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-09.webp",
           "width": 1920,
           "height": 1080,
           "alt": "Secureframe social profile mockups: the LinkedIn company page and an X profile, both using the green S-mark",
-          "caption": ""
+          "caption": "Profile and banner",
+          "maxWidth": 980
+        }
+      ],
+      "centerRows": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Publications and print",
+      "overview": "The same curved outline carried onto guide covers and into print, where it could run large.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-guide-cover-iso-27001.webp",
+          "width": 1327,
+          "height": 1710,
+          "alt": "Guide cover on dark navy: “The Ultimate Guide to ISO 27001” with the curved S outline below."
         },
         {
-          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-10.webp",
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-guide-cover-hipaa.webp",
+          "width": 1327,
+          "height": 1710,
+          "alt": "Guide cover on dark navy: “The Ultimate Guide to HIPAA” with the curved S outline below."
+        },
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-guide-cover-pci-dss.webp",
+          "width": 1327,
+          "height": 1710,
+          "alt": "Guide cover on dark navy: “The Ultimate Guide to PCI DSS” with the curved S outline below."
+        }
+      ],
+      "stackBelow": 600,
+      "caption": "Guide covers from the brand guide."
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-13.webp",
           "width": 1920,
           "height": 1080,
-          "alt": "A mockup of the Secureframe LinkedIn company page with a custom banner reading \"Unlock growth with continuous security and privacy compliance\"",
-          "caption": ""
-        }
-      ]
-    },
-    {
-      "type": "sectionHeading",
-      "title": "Marketing applications",
-      "overview": "I set up the brand in Canva and built templates the marketing team could adapt on their own. That gave them room to try different headlines, photography and layouts. Ad hoc design requests dropped by 40%.",
-      "spacing": "generous"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "images": [
-        {
-          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-16.webp",
-          "width": 1080,
-          "height": 1350,
-          "alt": "A Canva template square titled \"Processing Integrity,\" explaining a SOC 2 Trust Service Criteria",
-          "caption": ""
-        },
-        {
-          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-17.webp",
-          "width": 1350,
-          "height": 1350,
-          "alt": "A Canva ad template reading \"Save 100s of hours on security compliance\" with a \"Book your personalized demo\" call to action",
-          "caption": ""
-        },
-        {
-          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-18.webp",
-          "width": 1350,
-          "height": 1350,
-          "alt": "A Canva template titled \"Benefits of RFP software,\" listing faster response times, improved accuracy, and greater team efficiency",
-          "caption": ""
-        }
-      ]
-    },
-    {
-      "type": "sectionHeading",
-      "title": "One message, different formats",
-      "overview": "Some placements had room for little more than a headline. In others, I could show what tracking compliance looked like inside Secureframe.",
-      "spacing": "generous"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "uniform",
-      "columns": "2",
-      "images": [
-        {
-          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-19.webp",
-          "width": 900,
-          "height": 470,
-          "alt": "A dark campaign graphic reading \"Automate compliance with Secureframe AI,\" alongside a G2 Leader Winter 2023 badge",
-          "caption": ""
-        },
-        {
-          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-21.webp",
-          "width": 830,
-          "height": 312,
-          "alt": "A \"Build trust. Unlock growth.\" headline on a dark Secureframe campaign background",
-          "caption": ""
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "uniform",
-      "columns": "2",
-      "images": [
-        {
-          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-22.webp",
-          "width": 1200,
-          "height": 630,
-          "alt": "A \"Build trust. Unlock growth.\" campaign layout showing compliance-standard progress indicators for SOC 2 and HIPAA",
-          "caption": ""
-        },
-        {
-          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-23.webp",
-          "width": 1200,
-          "height": 630,
-          "alt": "A \"Build trust. Unlock growth.\" campaign layout showing an expert chat prompt alongside compliance-standard details",
-          "caption": ""
+          "alt": "A mockup of two framed Secureframe posters displayed side by side on a textured wall",
+          "caption": "Poster mockup"
         }
       ]
     },
@@ -213,29 +290,16 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
       "images": [
         {
-          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-20.webp",
-          "width": 1872,
-          "height": 320,
-          "alt": "A panoramic \"Automate compliance. Improve security. Reduce risk.\" banner listing SOC 2, ISO 27001, HIPAA, PCI DSS, CCPA, and GDPR",
-          "caption": "",
-          "reviewedRatio": true
+          "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-15.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "A mockup of Secureframe ads displayed across a transit shelter's poster panels and digital screen",
+          "caption": "Bus shelter mockup"
         }
       ]
-    },
-    {
-      "type": "sectionHeading",
-      "title": "Physical applications",
-      "spacing": "generous"
-    },
-    {
-      "type": "image",
-      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-11.webp",
-      "alt": "The Secureframe wordmark on a dark, curved gradient background, used as a section transition",
-      "caption": "",
-      "width": "full",
-      "spacing": "regular"
     },
     {
       "type": "gallery",
@@ -243,48 +307,35 @@
       "spacing": "regular",
       "layout": "justified",
       "singleRow": true,
+      "separate": true,
       "images": [
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-12.webp",
           "width": 1920,
           "height": 1080,
-          "alt": "Mockups of a black cap and a t-shirt, both printed with the green Secureframe mark",
-          "caption": ""
+          "alt": "Mockups of a black cap and a t-shirt, both printed with the green Secureframe mark"
         },
         {
           "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-14.webp",
           "width": 1920,
           "height": 1080,
-          "alt": "A mockup of a white insulated water bottle etched with the Secureframe mark",
-          "caption": ""
+          "alt": "A mockup of a white insulated water bottle etched with the Secureframe mark"
         }
-      ]
-    },
-    {
-      "type": "image",
-      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-13.webp",
-      "alt": "A mockup of two framed Secureframe posters displayed side by side on a textured wall",
-      "caption": "",
-      "width": "full",
-      "spacing": "regular"
-    },
-    {
-      "type": "image",
-      "image": "/media/secureframe/secureframe-brand-system/secureframe-brand-15.webp",
-      "alt": "A mockup of Secureframe ads displayed across a transit shelter's poster panels and digital screen",
-      "caption": "",
-      "width": "full",
-      "spacing": "regular"
+      ],
+      "stackBelow": 600,
+      "caption": "Merchandise mockups."
     }
   ],
-  "cover": "/media/secureframe/secureframe-brand-system/secureframe-brand-hero.webp",
-  "coverAlt": "A desk mockup of the Secureframe website homepage shown on a desktop monitor and a tablet",
+  "cover": "/media/secureframe/secureframe-brand-system/secureframe-brand-08.webp",
+  "coverAlt": "The refreshed Secureframe identity on dark navy: “Total compliance. World class expertise.” in white and green, with the S mark and the Secureframe wordmark over a large curved outline of the new S.",
   "coverPosition": "center",
   "cardImage": "/media/secureframe/secureframe-brand-system/secureframe-brand-02.webp",
   "cardImageAlt": "The Secureframe wordmark centered on a dark navy gradient background",
-  "socialImage": "/media/secureframe/secureframe-brand-system/secureframe-brand-02.webp",
+  "socialImage": "/media/secureframe/secureframe-brand-system/secureframe-brand-08.webp",
   "featured": true,
   "relatedSlugs": ["brand-systems-and-web-performance", "linx-security", "ai-assisted-design-systems"],
   "companyFolder": "secureframe",
-  "collection": "secureframe"
+  "collection": "secureframe",
+  "coverWidth": 1920,
+  "coverHeight": 1080
 }

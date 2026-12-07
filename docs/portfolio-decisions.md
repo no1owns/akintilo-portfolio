@@ -2,6 +2,19 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-07 (third pass) — Secureframe Brand System rebuilt around the brief
+
+**Decision:** the Secureframe Brand System page now follows the brief's order: cover, the earlier identity, how the mark works, beyond the logo, a template in use, and publications and print. The URL, featured status, card image, credits, collection and the 40% outcome are unchanged.
+
+- **Cover and card:** the cover is the dark "Total compliance" artwork (brand-08), the card stays brand-02, and neither repeats lower on the page. The hero artwork stays reserved for a future Secureframe Web project; no `/secureframe-web/` link was added because that project does not exist yet.
+- **Earlier identity:** two pre-refresh assets reused from the shared Secureframe and AppOmni project, shown small and labeled "Before the refresh".
+- **Guide sheets:** type spacing, icons and product illustration were exported from the brand guide at full resolution with the margins trimmed and the guide's own labels kept. Three guide covers (ISO 27001, HIPAA, PCI DSS) are captioned as covers from the brand guide, without claiming they were published.
+- **Template in use:** the static ad sits beside its motion version. The video plays only on request and keeps its square proportions. To support this, a video pair can now hold a still image, and a video can set its own width and height (optional fields, also in the editor).
+- **Mockups:** poster, bus shelter and merchandise images are captioned as mockups.
+- **Removed from the page, files kept:** brand-03, 10, 11 and 19 to 23.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code. Guide pages and covers are flagged for clearance before release.
+
 ## 2026-12-07 (second pass) — The "All" filter shows all work
 
 **Decision:** the "All" chip on the homepage now shows every published project (30), headed "All work". Before, "All" was the default state but only showed the featured Selected work grid. Clicking it again did nothing, and returning to it from a category snapped back to the 10 featured cards, so it read as filtering other projects out.
