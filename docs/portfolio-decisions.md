@@ -2,6 +2,17 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-07 (second pass) — The "All" filter shows all work
+
+**Decision:** the "All" chip on the homepage now shows every published project (30), headed "All work". Before, "All" was the default state but only showed the featured Selected work grid. Clicking it again did nothing, and returning to it from a category snapped back to the 10 featured cards, so it read as filtering other projects out.
+
+- **Landing:** the homepage still opens on the curated Selected work grid (featured projects, same order), now as its own state with no chip pressed.
+- **Toggle:** "View all work" and "Show selected work" switch between the two in place, with the same transition as before.
+- **URLs:** "All" is linkable at `/?category=All`, and the toggle and chips update the address so back and forward restore each view.
+- **Unchanged:** the category filters and their URLs, including `/brand-storytelling`-style aliases.
+
+**Decided by:** Ayodeji; implemented by Claude Code.
+
 ## 2026-12-07 — One meta description per page
 
 **Decision:** prerendered pages no longer carry two `<meta name="description">` tags. The template's site-wide tag stayed in every page's head and the page-specific one was added after it, so search engines tended to read the generic text. `scripts/prerender.mjs` now removes the template tag and writes exactly one per page, and the build fails if any page ends up with a different count.
