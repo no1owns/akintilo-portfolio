@@ -1,166 +1,298 @@
 {
   "slug": "tripactions",
-  "title": "TripActions Performance Marketing Campaigns",
+  "title": "TripActions Brand System",
   "category": "Brand Systems",
   "order": 2,
   "published": true,
   "company": "TripActions",
   "role": "Director of Design",
-  "summary": "Performance marketing and launch creative connecting TripActions travel with its Liquid corporate card and expense product.",
-  "overview": "I built campaign creative connecting TripActions travel with its Liquid corporate card and expense product across web, landing pages, paid media, and out-of-home placements. I also directed custom photography that moved the brand away from stock imagery and created an owned asset library.",
-  "projectBrief": {
-    "context": "TripActions was expanding from corporate travel into cards and expense management through the Liquid product line.",
-    "challenge": "The work needed to connect the travel and fintech stories while giving performance marketing teams enough flexibility to support different formats, audiences, and placements.",
-    "contribution": "I built the visual brand for Liquid and directed campaign creative across web experiences, landing pages, paid media, out-of-home placements, and custom photography.",
-    "approach": "I worked with growth teams, photographers, and production partners to create adaptable campaign assets and replace stock imagery with owned photography.",
-    "outcome": "The custom shoots produced an owned image library reused across web, marketing, internal communications, print, and display campaigns."
-  },
+  "period": "2019–2022",
+  "summary": "How I extended the TripActions travel brand into Liquid, its corporate card and expense product.",
+  "overview": "I directed brand and campaign design for TripActions and built the visual identity for Liquid. A traveler booking a flight and a finance team managing expenses needed different things from us. My job was to make it clear how the two products fit together.",
   "outcomes": [],
+  "cover": "/media/navan/tripactions/tripactions-hello-travel-poster.webp",
+  "coverAlt": "“Hello Travel”: an airplane window looking out on Earth from space, with small clouds drifting past, on a pale sky background.",
+  "coverWidth": 1080,
+  "coverHeight": 1080,
+  "coverMaxWidth": 760,
+  "coverVideo": "/media/navan/tripactions/motion-tripactions-ad-1.mp4",
+  "coverPosition": "center",
+  "featured": true,
+  "relatedSlugs": ["tripactions-visual-product-ux", "visa"],
+  "companyFolder": "navan",
+  "collection": "navan",
   "blocks": [
     {
-      "type": "image",
-      "image": "/media/navan/tripactions/3c4276a119ed3875.webp",
-      "alt": "Performance Marketing Systems project work",
-      "caption": "",
-      "width": "full",
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/6d41dbaa53b328bd.webp",
+          "width": 800,
+          "height": 483,
+          "alt": "“Hello Travel” on an airport billboard above a tourist information desk: the airplane window with Earth seen from space beside the TripActions logo and “Let’s go,” with travelers passing below.",
+          "caption": "Hello Travel, airport placement",
+          "maxWidth": 800
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "eyebrow": "TripActions",
+      "title": "The TripActions name",
+      "overview": "We looked at when the TripActions name should lead and when a product needed a stronger identity of its own.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-brand-architecture-map.webp",
+          "width": 2892,
+          "height": 1731,
+          "alt": "Brand architecture map: the TripActions wordmark at the top, branching to the circle and square app icon on one side and the painted Liquid icon on the other, with Business, Personal and VIP travel tiles, the Liquid logo and card below, and partner lockups along the bottom.",
+          "caption": "Brand architecture explorations: the family"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-naming-routes-detail.webp",
+          "width": 3104,
+          "height": 1658,
+          "alt": "Proposed naming routes, shown three ways for each product: Business, VIP, Vacations and Spend set under the TripActions wordmark, set beside it in a colored tag, and set large with “by TripActions” after them.",
+          "caption": "Brand architecture explorations: naming routes",
+          "maxWidth": 1100
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "The circle and the square",
+      "overview": "Working studies followed the circle and the square from the logo into motion, then into color and icons.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackOnPhone": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-shape-progression-1.webp",
+          "width": 2454,
+          "height": 812,
+          "alt": "Shape progression, first three frames: a blue dot falls, stretches into a pill and lands on an orange square.",
+          "caption": "Shape progression, working study"
+        },
+        {
+          "image": "/media/navan/tripactions/tripactions-shape-progression-2.webp",
+          "width": 1634,
+          "height": 812,
+          "alt": "Shape progression, last two frames: the orange square tips over with the blue dot inside, then the dot and a black dot rise above the rotated square.",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "title": "Bring It On",
+      "file": "/media/navan/tripactions/motion-tripactions-ad-2.mp4",
+      "poster": "/media/navan/tripactions/motion-tripactions-ad-2-poster.webp",
+      "playback": "controls",
+      "width": 1080,
+      "height": 1080,
+      "maxWidth": 560,
       "spacing": "regular"
     },
     {
       "type": "gallery",
       "title": "",
-      "columns": "2",
       "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
       "images": [
         {
-          "image": "/media/navan/tripactions/6a523183c389cdc5.webp",
-          "width": 800,
-          "height": 419,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/6b268c7f4bcbd075.webp",
-          "width": 800,
-          "height": 418,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/6d41dbaa53b328bd.webp",
-          "width": 800,
-          "height": 483,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/a896ea93234fe524.webp",
-          "width": 1692,
-          "height": 662,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
+          "image": "/media/navan/tripactions/tripactions-color-icon-study.webp",
+          "width": 4096,
+          "height": 1245,
+          "alt": "Color and icon study: navy, bright blue and mint swatches on the left, orange, peach and near-black swatches on the right, and between them a product chooser with line icons for business travel, spend, VIP travel and other options.",
+          "caption": "Color and icon study, working study"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Hello Canada, hello England",
+      "overview": "The window stayed in place. The view and the greeting changed with the market. I set up a shared library so our field teams could find approved artwork for their markets.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
         {
           "image": "/media/navan/tripactions/3700b2e99fb9820b.webp",
           "width": 1136,
           "height": 872,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/3e595809c2b519bf.webp",
-          "width": 1136,
-          "height": 856,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
+          "alt": "TripActions social post, “Hello, Canada,” about the border reopening, above a street poster on a Montreal sidewalk showing the airplane window and the word Hello.",
+          "caption": "Hello Canada"
         },
         {
           "image": "/media/navan/tripactions/55f648eea166df2d.webp",
           "width": 1136,
           "height": 798,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
+          "alt": "TripActions social post, “Hello, England! (We’ve missed you.),” above a street poster in London with the airplane window, beside a red double-decker bus and Union Jack bunting.",
+          "caption": "Hello England"
         }
-      ],
-      "layout": "justified"
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "On screen and on site",
+      "overview": "The travel spots closed on the future of work. At Traverse ’21, the same circle and square greeted people in person.",
+      "linkLabel": "See the Traverse ’21 project",
+      "linkHref": "/traverse-21/",
+      "spacing": "generous"
+    },
+    {
+      "type": "video",
+      "title": "Future of Work",
+      "file": "/media/navan/tripactions/motion-tripactions-ad-3.mp4",
+      "poster": "/media/navan/tripactions/motion-tripactions-ad-3-poster.webp",
+      "playback": "controls",
+      "width": 1080,
+      "height": 1080,
+      "maxWidth": 560,
+      "spacing": "regular"
     },
     {
       "type": "gallery",
       "title": "",
-      "columns": "2",
       "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
       "images": [
         {
-          "image": "/media/navan/tripactions/0750de535ffc6cdb.webp",
-          "width": 1620,
-          "height": 2025,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
+          "image": "/media/navan/event-brand-experiential/89bf3810f6d2d50e.webp",
+          "width": 1600,
+          "height": 1067,
+          "alt": "The Traverse ’21 stage: a wide backdrop reading “Traverse ’21, Travel & Expense Festival” behind white counters printed with the Traverse logo and potted palms.",
+          "caption": "Traverse ’21, festival stage"
         },
         {
-          "image": "/media/navan/tripactions/837ef776245886f8.webp",
-          "width": 1920,
-          "height": 1451,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/5fe4cdb179a590dd.webp",
-          "width": 1620,
-          "height": 2025,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
+          "image": "/media/navan/event-brand-experiential/6b44849166ccf586.webp",
+          "width": 1600,
+          "height": 1067,
+          "alt": "Arrival at Traverse ’21: a staff member in a blue shirt helps a guest at the check-in counter in front of a large Traverse banner.",
+          "caption": "Traverse ’21, arrival and check-in"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Where travel meets expense",
+      "title": "One place to start",
+      "overview": "After signing in, people could land in Liquid without a clear way back to travel. I worked with Product and Engineering on ways to show both options together. The team adopted parts of that work at launch.",
+      "linkLabel": "See the product onboarding work",
+      "linkHref": "/tripactions-visual-product-ux/",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
         {
           "image": "/media/navan/tripactions/aa11020c1cf6998c.webp",
           "width": 1200,
           "height": 628,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/aa52baa50f821254.webp",
-          "width": 1800,
-          "height": 1800,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/e1e23b2a83140b7c.webp",
-          "width": 1920,
-          "height": 1025,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/48bdb382ef6caf63.webp",
-          "width": 1920,
-          "height": 1024,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/04ed4222927d8031.webp",
-          "width": 875,
-          "height": 1409,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/568793ab15090a82.webp",
-          "width": 1920,
-          "height": 1920,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
-        },
-        {
-          "image": "/media/navan/tripactions/a0e12a7c5b0bff33.webp",
-          "width": 1440,
-          "height": 421,
-          "alt": "Performance Marketing Systems project work",
-          "caption": ""
+          "alt": "Ad: a plane and a dollar sign joined by a plus sign above “Travel + expenses work better together” and the TripActions logo, beside a TripActions Liquid Visa card on blue with a “Get started for free” button.",
+          "caption": "Travel + expenses",
+          "maxWidth": 900
         }
-      ],
-      "layout": "justified"
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-product-chooser.webp",
+          "width": 2880,
+          "height": 1661,
+          "alt": "Product chooser screen: “Hi Yuval, what brings you to TripActions today?” above six illustrated cards for Admin dashboard, Liquid dashboard, TripActions Liquid, Business, Personal and Team event, under a blue banner promoting Liquid.",
+          "caption": "Product chooser exploration"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "TripActions Liquid",
+      "overview": "Liquid was the corporate card and expense product. Its painted mark carries the circle and the square from the travel brand.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 700,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-liquid-lockup.webp",
+          "width": 4096,
+          "height": 1614,
+          "alt": "Liquid by TripActions lockup: a red and blue paint swirl forming the circle and the square, beside the word LIQUID and “by TripActions.”",
+          "caption": "Liquid by TripActions lockup"
+        },
+        {
+          "image": "/media/navan/tripactions/tripactions-liquid-card.webp",
+          "width": 4096,
+          "height": 2598,
+          "alt": "TripActions Liquid Visa card: black with red and blue paint splashes swirling around a blue circle and an orange square, a chip, the TripActions Liquid name and the Visa logo.",
+          "caption": "TripActions Liquid card"
+        }
+      ]
     },
     {
       "type": "video",
@@ -168,19 +300,203 @@
       "file": "/media/navan/tripactions/motion-tripactions-inside-the-card.mp4",
       "poster": "/media/navan/tripactions/motion-tripactions-inside-the-card-poster.webp",
       "playback": "controls",
+      "width": 1920,
+      "height": 1080,
       "spacing": "regular"
     },
     {
       "type": "sectionHeading",
-      "eyebrow": "Campaign",
-      "title": "TripActions Liquid launch",
-      "overview": "Money 20/20 launch video plus the two brand ads for the TripActions Liquid corporate card.",
+      "title": "Through the receipt",
+      "overview": "A torn receipt gave us a way to talk about both products. A plane breaks through in the travel ad. In the expense ad, it’s the card.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-liquid-receipt-emea.webp",
+          "width": 2822,
+          "height": 3500,
+          "alt": "Torn receipt for EMEA on a gray surface: a restaurant receipt in euros, ripped down the middle with curled white paper edges and soft shadows.",
+          "caption": "EMEA receipt"
+        },
+        {
+          "image": "/media/navan/tripactions/tripactions-liquid-receipt-us.webp",
+          "width": 3243,
+          "height": 4094,
+          "alt": "Torn receipt for the US on a gray surface: the same restaurant receipt in dollars with a San Francisco address, ripped down the middle.",
+          "caption": "US receipt"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/48bdb382ef6caf63.webp",
+          "width": 1920,
+          "height": 1024,
+          "alt": "Travel ad: a white plane bursts through a torn receipt on bright blue, with “Fly through expenses.” and the TripActions Liquid logo.",
+          "caption": "Travel: a plane breaks through"
+        },
+        {
+          "image": "/media/navan/tripactions/e1e23b2a83140b7c.webp",
+          "width": 1920,
+          "height": 1025,
+          "alt": "Expense ad: two TripActions Liquid Visa cards burst through a torn receipt on bright blue, with “Fly through expenses.” and the TripActions Liquid logo.",
+          "caption": "Expense: the card breaks through"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-liquid-billboard-mockup.webp",
+          "width": 2700,
+          "height": 1801,
+          "alt": "Billboard mockup on a roadside sign against a pale sky: “Fly through expenses. No expense reports. Automated reconciliation.” and the TripActions Liquid logo beside the Liquid card tearing through a receipt.",
+          "caption": "Billboard mockup"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-liquid-display-970x250.webp",
+          "width": 1940,
+          "height": 500,
+          "alt": "Display ad, 970 by 250: the Liquid by TripActions logo, “Fly through expenses. No expense reports. Automated reconciliation.” and the card tearing through a receipt, with a blue arrow panel.",
+          "caption": "",
+          "maxWidth": 970
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-liquid-display-300x250.webp",
+          "width": 600,
+          "height": 500,
+          "alt": "Display ad, 300 by 250: the Liquid logo, “Fly through expenses. No expense reports. Automated reconciliation.” and a Learn More button beside a torn receipt.",
+          "caption": "",
+          "maxWidth": 300
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "tight",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-liquid-display-300x50.webp",
+          "width": 600,
+          "height": 100,
+          "alt": "Display ad, 300 by 50: the Liquid logo and “Fly through expenses. No expense reports. Automated reconciliation.” with a blue arrow.",
+          "caption": "Display ads: 970 by 250, 300 by 250 and 300 by 50",
+          "maxWidth": 300,
+          "reviewedRatio": true
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Illustration in use",
+      "overview": "The same shopping character appears in the product and in the campaign.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-shopping-character.webp",
+          "width": 1203,
+          "height": 1624,
+          "alt": "Black and white illustration of a woman in round sunglasses and a headscarf on roller skates, holding up a card, with shopping bags fanned around her.",
+          "caption": "Shopping character"
+        },
+        {
+          "image": "/media/navan/tripactions/aa52baa50f821254.webp",
+          "width": 1800,
+          "height": 1800,
+          "alt": "Liquid ad with the same shopping character: “No Overspending. No Policy Violations.” and the Liquid by TripActions logo.",
+          "caption": "The character in a Liquid ad"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/navan/tripactions/tripactions-spend-billboard-concept.webp",
+          "width": 1536,
+          "height": 1024,
+          "alt": "Night billboard concept beside an airport highway: “Fly through expenses” with the TripActions Spend tag, a hand holding the card and the shopping character, as a plane takes off overhead.",
+          "caption": "TripActions Spend, billboard exploration"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Liquid in motion",
+      "overview": "Liquid launched at Money20/20. The shorter spot says goodbye to expense reports.",
       "spacing": "generous"
     },
     {
       "type": "video",
-      "title": "TripActions Liquid: Money 20/20 Launch",
-      "file": "/media/navan/tripactions/motion-tripactions-travel-expense-hero.mp4",
+      "title": "TripActions Liquid at Money20/20",
+      "file": "/media/navan/visa/motion-tripactions-hero.mp4",
+      "poster": "/media/navan/tripactions/motion-tripactions-money2020-poster.webp",
+      "playback": "controls",
+      "width": 1920,
+      "height": 1080,
+      "caption": "Sound plays only when you start the film.",
       "spacing": "regular"
     },
     {
@@ -189,51 +505,43 @@
       "file": "/media/navan/tripactions/motion-tripactions-goodbye-expenses.mp4",
       "poster": "/media/navan/tripactions/motion-tripactions-goodbye-expenses-poster.webp",
       "playback": "controls",
-      "spacing": "regular"
-    },
-    {
-      "type": "video",
-      "title": "Hello, Liquid",
-      "file": "/media/navan/tripactions/motion-tripactions-hello-liquid.mp4",
-      "poster": "/media/navan/tripactions/motion-tripactions-hello-liquid-poster.webp",
-      "playback": "controls",
+      "width": 1920,
+      "height": 1080,
+      "maxWidth": 760,
       "spacing": "regular"
     },
     {
       "type": "sectionHeading",
-      "eyebrow": "Campaign",
-      "title": "“Let's go” brand ads",
-      "overview": "A three-spot brand-ad campaign closing on TripActions' “Let's go” tagline.",
+      "title": "The card in use",
+      "overview": "For the Visa campaign, we needed photography of people using the actual card. I directed custom shoots and built a library the team could draw on for web, print and advertising.",
+      "linkLabel": "See the Visa partnership",
+      "linkHref": "/visa/",
       "spacing": "generous"
     },
     {
-      "type": "video",
-      "title": "Hello Travel",
-      "file": "/media/navan/tripactions/motion-tripactions-ad-1.mp4",
-      "spacing": "regular"
-    },
-    {
-      "type": "video",
-      "title": "Bring It On",
-      "file": "/media/navan/tripactions/motion-tripactions-ad-2.mp4",
-      "spacing": "regular"
-    },
-    {
-      "type": "video",
-      "title": "Future of Work",
-      "file": "/media/navan/tripactions/motion-tripactions-ad-3.mp4",
-      "spacing": "regular"
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/navan/visa/0556be708c037c55.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "A father carrying his baby checks his phone, with a TripActions notification on screen: “Hello Sam, it’s time to check in for your 8:35 pm flight to Las Vegas.”",
+          "caption": "Check-in notification"
+        },
+        {
+          "image": "/media/navan/visa/79fd04bbd66f8eeb.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "Hands holding a phone over a croissant and a latte, capturing a receipt photo in the camera view.",
+          "caption": "Receipt capture"
+        }
+      ]
     }
-  ],
-  "cover": "/media/navan/tripactions/b9a12ff730241ab2.webp",
-  "coverAlt": "Performance Marketing Systems project collage",
-  "coverPosition": "center",
-  "featured": true,
-  "relatedSlugs": [
-    "tripactions-visual-product-ux",
-    "visa",
-    "traverse-21"
-  ],
-  "companyFolder": "navan",
-  "collection": "navan"
+  ]
 }
