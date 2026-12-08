@@ -11,7 +11,8 @@
   "coverAlt": "A laptop showing an AppOmni product page, \"The AI-powered engine behind AppOmni\"",
   "linkedProjects": [
     "ai-assisted-design-systems",
-    "appomni-events"
+    "appomni-events",
+    "appomni-web"
   ],
   "blocks": [
     {

@@ -2,6 +2,18 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-08 — AppOmni Web Design added as its own project
+
+**Decision:** AppOmni's website work now has its own page at `/appomni-web/`, listed under Brand Systems (there is no Web Design category) and in the AppOmni collection. It is not featured, so Selected work is unchanged. There is no `/appomni-brand-system/` page yet, so it links only to other AppOmni projects.
+
+- **Sections:** homepage (desktop and phone heroes with matching headlines, plus one tablet scene from the device studies), the Product and AI menus at the same scale, platform opening and diagram (desktop and phone), the AI security solution section (desktop and phone, using the selected V3), critical apps (Salesforce opening and ServiceNow feature rows), resource hub and customer video layout, the thank-you page as a separate conversion example, and a closing strip with the announcement banner and asset promo.
+- **Outcome:** the 96% increase in average engagement time is attached only to the Salesforce Security page.
+- **Left out:** the demo request frame (it renders at reduced opacity in Figma) and the customer carousel (placeholder body copy). Presentations, event scenes and launch films stay with the shared project and the future AppOmni brand page.
+- **Reciprocal links:** Secureframe Brand System now lists Secureframe Web Design in Related work. The AppOmni pair waits on `/appomni-brand-system/`.
+- **Shared route:** `/brand-systems-and-web-performance/` is unchanged and still featured. Remaining references are listed in the report for a separate migration review.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code. Customer names, a staff photo and placeholder thumbnails are flagged for review before release.
+
 ## 2026-12-07 (fourth pass) — Secureframe Web Design added as its own project
 
 **Decision:** Secureframe's website work now has its own page at `/secureframe-web/`, listed under Brand Systems (there is no Web Design category) and in the Secureframe collection. It is not featured, so the Selected work lineup is unchanged. It links to the Secureframe Brand System page through Related work.
