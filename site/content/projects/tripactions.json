@@ -279,18 +279,19 @@
       "stackBelow": 700,
       "images": [
         {
-          "image": "/media/navan/tripactions/tripactions-liquid-lockup.webp",
-          "width": 4096,
-          "height": 1614,
+          "image": "/media/navan/tripactions/tripactions-liquid-lockup-v2.webp",
+          "width": 4350,
+          "height": 1744,
           "alt": "Liquid by TripActions lockup: a red and blue paint swirl forming the circle and the square, beside the word LIQUID and “by TripActions.”",
           "caption": "Liquid by TripActions lockup"
         },
         {
-          "image": "/media/navan/tripactions/tripactions-liquid-card.webp",
-          "width": 4096,
-          "height": 2598,
+          "image": "/media/navan/tripactions/tripactions-liquid-card-v2.webp",
+          "width": 4086,
+          "height": 2586,
           "alt": "TripActions Liquid Visa card: black with red and blue paint splashes swirling around a blue circle and an orange square, a chip, the TripActions Liquid name and the Visa logo.",
-          "caption": "TripActions Liquid card"
+          "caption": "TripActions Liquid card",
+          "cutout": true
         }
       ]
     },

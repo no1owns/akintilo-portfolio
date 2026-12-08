@@ -287,7 +287,7 @@ function JustifiedGallery({block}) {
   };
   const tile = (image, index, width, height) => (
     <figure key={index} style={{width}}>
-      <button type="button" className="justified-trigger" style={{height}} aria-label={`View full size: ${viewerImage(image, index + 1, images.length).label}`} onClick={(event) => openLightbox(event, index)}>
+      <button type="button" className={`justified-trigger${image.cutout ? ' is-cutout' : ''}`} style={{height}} aria-label={`View full size: ${viewerImage(image, index + 1, images.length).label}`} onClick={(event) => openLightbox(event, index)}>
         <Img src={mediaURL(image.image)} alt={image.alt || ''} width={image.width} height={image.height} loading="lazy" />
       </button>
       {image.caption && <figcaption className="justified-caption">{image.caption}</figcaption>}
@@ -312,7 +312,7 @@ function JustifiedGallery({block}) {
             <figure key={image.index} style={{width: image.ratio * (image.displayHeight || row.height), alignSelf: image.displayHeight ? (block.alignCenter ? 'center' : 'flex-end') : undefined}}>
               <button
                 type="button"
-                className="justified-trigger"
+                className={`justified-trigger${image.cutout ? ' is-cutout' : ''}`}
                 style={{height: image.displayHeight || row.height}}
                 aria-label={`View full size: ${viewerImage(image, image.index + 1, images.length).label}`}
                 onClick={(event) => openLightbox(event, image.index)}
