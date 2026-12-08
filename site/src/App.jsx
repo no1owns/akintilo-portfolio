@@ -35,13 +35,20 @@ function Text({children}){return String(children||'').split('\n\n').filter(Boole
 // styles.css. Checks img.complete on mount so an image the browser already finished
 // loading before React attached listeners (common for prerendered/cached pages) is
 // marked loaded immediately, instead of getting stuck showing the loading placeholder
-// forever. Never retries a failed load; swaps to a plain, accessible fallback instead.
+// forever. A failed load is retried once (2026-12) before the plain, accessible fallback
+// shows: a single dropped request, or a lazy image that reports complete with no pixels
+// before it has really loaded, would otherwise leave "Image unavailable" in place for good.
 function Img({src, alt, width, height, className='', loading='lazy', style}) {
   const ref = useRef(null);
   const [status, setStatus] = useState('loading');
+  const [attempt, setAttempt] = useState(0);
+  const fail = () => {
+    if (attempt === 0) { setAttempt(1); setStatus('loading'); }
+    else setStatus('error');
+  };
   useEffect(() => {
     const el = ref.current;
-    if (el && el.complete) setStatus(el.naturalWidth > 0 ? 'loaded' : 'error');
+    if (el && el.complete) { if (el.naturalWidth > 0) setStatus('loaded'); else if (attempt === 0) fail(); }
   }, []);
   if (!src || status === 'error') {
     return <span className={`img-fallback ${className}`.trim()} style={style} role="img" aria-label={alt || 'Image unavailable'}>
@@ -51,7 +58,7 @@ function Img({src, alt, width, height, className='', loading='lazy', style}) {
   return <img
     ref={ref}
     className={`img-media ${status} ${className}`.trim()}
-    src={src}
+    src={attempt ? `${src}${src.includes('?') ? '&' : '?'}retry=1` : src}
     alt={alt}
     width={width}
     height={height}
@@ -59,7 +66,7 @@ function Img({src, alt, width, height, className='', loading='lazy', style}) {
     decoding="async"
     style={style}
     onLoad={() => setStatus('loaded')}
-    onError={() => setStatus('error')}
+    onError={fail}
   />;
 }
 function Video({block,context}){const [play,setPlay]=useState(false);const playedRef=useRef(false);const source=block.file||block.url||'';const media=mediaURL(source);const isVideoFile=source.startsWith('/media/')||/\.mp4(?:$|\?)/i.test(source);let host='';try{host=new URL(media).hostname;}catch{}const trusted=['www.youtube.com','www.youtube-nocookie.com','player.vimeo.com'].includes(host);const loop=block.playback!=='controls';const onPlayStart=()=>{if(context==='reel'&&!playedRef.current){playedRef.current=true;track('reel_play',{title:block.title});}};const onLoadClick=()=>{setPlay(true);onPlayStart();};return <section className="video-block"><h3>{block.title}</h3>{isVideoFile?<video className="project-video" style={Number(block.width)&&Number(block.height)?{aspectRatio:`${block.width}/${block.height}`,width:`min(100%, calc(82vh * ${block.width} / ${block.height}))`,marginInline:'auto'}:undefined} autoPlay={loop} muted={loop} loop={loop} controls playsInline preload="metadata" poster={block.poster?mediaURL(block.poster):undefined} onPlay={onPlayStart}><source src={media}/></video>:trusted?play?<iframe title={block.title||'Project video'} src={media} allow="fullscreen; picture-in-picture" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/>:<button className="video-load" onClick={onLoadClick}>Load video <Arrow/><small>Video loads from {host} when you choose to play.</small></button>:media?<a className="text-link" href={media} target="_blank" rel="noreferrer">View embedded project <Arrow/></a>:null}{block.caption&&<p className="justified-caption">{block.caption}</p>}</section>;}
