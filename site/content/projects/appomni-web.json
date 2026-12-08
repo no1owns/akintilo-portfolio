@@ -1,0 +1,399 @@
+{
+  "slug": "appomni-web",
+  "title": "AppOmni Web Design",
+  "category": "Brand Systems",
+  "order": 7.6,
+  "published": true,
+  "company": "AppOmni",
+  "role": "Senior Visual Designer",
+  "summary": "How AppOmni introduced its platform and helped visitors explore the security of the apps they use.",
+  "overview": "I worked with content, development and QA on AppOmni’s website. We used GA4 and Hotjar to see where people stopped scrolling and which parts of a page needed a clearer explanation.",
+  "projectBrief": {
+    "context": "AppOmni was growing from SaaS security into AI security, and the website had to introduce a broader platform without losing visitors who came for a single app.",
+    "challenge": "Security buyers usually arrive with one app or one risk in mind. Pages had to explain a complex platform, show where each product fit and still read well on a phone.",
+    "contribution": "I designed pages and reusable sections for AppOmni’s website and worked with content, development and QA to bring them to production.",
+    "approach": "We used GA4 and Hotjar to see where people stopped scrolling and which sections needed a clearer explanation, then reworked the hierarchy of those pages.",
+    "outcome": "Average engagement time on the Salesforce Security page increased 96%."
+  },
+  "outcomes": [
+    {
+      "value": "96%",
+      "label": "Increase in average engagement time on the Salesforce Security page"
+    }
+  ],
+  "cover": "/media/appomni/brand-systems-and-web-performance/appomni-website-hero-render.webp",
+  "coverAlt": "Laptop mockup on a stone ledge showing the AppOmni homepage: “Detect and Prevent SaaS and AI Security Breaches” on a bright blue background, a “Top 5 Identities” chart, app icons and a row of customer logos.",
+  "coverCaption": "Laptop mockup of the homepage.",
+  "coverWidth": 1600,
+  "coverHeight": 1200,
+  "coverPosition": "center",
+  "socialImage": "/media/appomni/brand-systems-and-web-performance/appomni-website-hero-render.webp",
+  "featured": false,
+  "relatedSlugs": ["ai-assisted-design-systems", "appomni-events"],
+  "companyFolder": "appomni",
+  "collection": "appomni",
+  "blocks": [
+    {
+      "type": "sectionHeading",
+      "title": "The homepage",
+      "overview": "The homepage led with one statement about SaaS and AI breaches and a single way into the platform. On a phone, the same headline and button stack above the customer logos.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-home-desktop.webp",
+          "width": 2880,
+          "height": 1336,
+          "alt": "AppOmni homepage hero at desktop width on bright blue: “Detect and Prevent SaaS and AI Security Breaches,” a paragraph on shadow access, misconfigurations and unsafe AI, an “Explore the Platform” button, a “Top 5 Identities” chart surrounded by app icons, and a “Trusted by and partnered with” logo row.",
+          "caption": "Desktop"
+        },
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-home-phone.webp",
+          "width": 750,
+          "height": 1734,
+          "alt": "The same homepage hero at phone width, with the headline, paragraph and “Explore the Platform” button centered and stacked above the logo row.",
+          "caption": "Phone",
+          "maxWidth": 375
+        }
+      ],
+      "centerRows": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-home-tablet-mockup.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Tablet mockup on a kitchen counter showing the homepage further down: “The challenge” section with three cards on a dark blue background below the customer logos.",
+          "caption": "Tablet mockup of the homepage’s challenge section",
+          "maxWidth": 900
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Navigation",
+      "overview": "The Product menu grouped the platform, critical apps and managed services into three columns. The AI menu was narrower: two products, with featured resources beside them. Both are shown at the same scale.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-menu-product.webp",
+          "width": 2514,
+          "height": 1206,
+          "alt": "Product menu in three columns. Product: The AppOmni Platform, Marlin AI, AskOmni and SaaS Compliance, each with a one-line description. Critical Apps: Microsoft 365, Salesforce, ServiceNow, Google Workspace and Workday with their icons, plus Supported Applications. Managed Services: AppOmni Scout and AppOmni Guard.",
+          "caption": "Product menu"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-menu-ai.webp",
+          "width": 2514,
+          "height": 994,
+          "alt": "AI menu with an AI Security heading and two products, Agent Inventory and AgentGuard, each with a one-line description, beside a Featured Resources panel listing a Microsoft 365 Security Handbook and an article on posture scoring.",
+          "caption": "AI menu"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Platform",
+      "overview": "The platform page opened on a dark hero, then a diagram that tied four business outcomes to the steps a security team follows. On a phone, the diagram turns vertical so every label stays readable.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-platform-opening.webp",
+          "width": 2880,
+          "height": 948,
+          "alt": "Platform page opening on black: “AppOmni SaaS Security & AI Platform” in italic serif, “Achieve Secure Productivity With Your SaaS Applications” and a “Request a Demo” button, beside a blue card showing a large gear ringed by icons for identity, alerts, settings and reporting.",
+          "caption": "Page opening"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-platform-diagram-desktop.webp",
+          "width": 2880,
+          "height": 1798,
+          "alt": "“AppOmni Platform Components” diagram at desktop width: four business outcomes, Visibility, Control, Resilience and Compliance, connected by dotted lines to four technical steps, Identify, Protect, Detect and Respond, with the AppOmni logo between them.",
+          "caption": "Desktop"
+        },
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-platform-diagram-phone.webp",
+          "width": 750,
+          "height": 2706,
+          "alt": "The same diagram at phone width, arranged vertically: the four business outcomes in a column, then the four technical steps with their icons, each group labeled along the left edge.",
+          "caption": "Phone",
+          "maxWidth": 375
+        }
+      ],
+      "centerRows": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "AI security",
+      "overview": "The AI security page introduced a newer product area. Its solution section sets what AppOmni identifies, responds to and enforces beside a short summary. On a phone, the cards stack under it.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 900,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-ai-security-solution-desktop.webp",
+          "width": 2880,
+          "height": 1596,
+          "alt": "AI security solution section at desktop width on dark navy: “Confidently secure AI with AppOmni” with two paragraphs on extending SSPM to AI-SPM, beside three outlined cards labeled Inventory, Respond and Enforce.",
+          "caption": "Desktop"
+        },
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-ai-security-solution-phone.webp",
+          "width": 750,
+          "height": 2696,
+          "alt": "The same section at phone width: the heading, paragraphs and a “See How It Works” button, followed by the Identify and Respond cards stacked full width.",
+          "caption": "Phone",
+          "maxWidth": 375
+        }
+      ],
+      "centerRows": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "AI products",
+      "overview": "Each AI product got its own page built from the same parts: a dark opening, a short challenge and cards that name the problem in plain terms. Marlin AI and AskOmni explain what the AI does for a security team. Agent Inventory and AgentGuard explain how AppOmni secures the AI agents running inside SaaS.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-marlin-ai.webp",
+          "width": 2880,
+          "height": 2702,
+          "alt": "Marlin AI page opening: the Marlin AI mark and “Autonomous AI Security for SaaS and AI apps” on black, then a challenge section, “The attack surface grows. The teams fighting it don’t,” with four cards on alert overload, fragmented correlation, slow investigation and delayed remediation.",
+          "caption": "Marlin AI"
+        },
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-askomni.webp",
+          "width": 2880,
+          "height": 2080,
+          "alt": "AskOmni page opening: “AskOmni” with a description of the AI security assistant, “Solution Overview” and “AskOmni an MCP Server” buttons, and a chat window reading “Hello, I’m your AppOmni assistant,” above a challenge section with two cards on SaaS sprawl and data volume.",
+          "caption": "AskOmni"
+        }
+      ],
+      "stackBelow": 600
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-agent-inventory.webp",
+          "width": 2880,
+          "height": 2294,
+          "alt": "Agent Inventory page opening: the headline and a paragraph on autonomous AI agents beside a shield illustration with Active Agents 64 and External Agents 3 counters, above “You can’t secure what you can’t see” and two cards contrasting chatbot AI then with agentic AI now.",
+          "caption": "Agent Inventory"
+        },
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-agentguard.webp",
+          "width": 2880,
+          "height": 1178,
+          "alt": "AgentGuard page opening: “Runtime AI Security” and “Agentic AI Security for the SaaS Enterprise,” a paragraph on AI agent visibility and guardrails, and “Request a Demo” and “See AgentGuard in Action” buttons beside a blue shield with a robot face.",
+          "caption": "AgentGuard"
+        }
+      ],
+      "stackBelow": 600
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Critical apps",
+      "overview": "Each critical app had its own page built from the same sections, so a Salesforce team and a ServiceNow team could each find their platform’s risks without reading about the other. The Salesforce page opens on the partnership. The ServiceNow page shows how the feature rows alternate product views and copy.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-salesforce-opening.webp",
+          "width": 2880,
+          "height": 2250,
+          "alt": "Salesforce Security page opening on dark charcoal: “Secure Your Salesforce Environment with Confidence” with “Download the Security Handbook” and “Get the Solution Overview” buttons and a Salesforce logo, above a navy card titled “AppOmni: The Leader in Salesforce Security” showing the Salesforce and AppOmni logos side by side.",
+          "caption": "Salesforce Security. Average engagement time on this page increased 96%."
+        },
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-servicenow-features.webp",
+          "width": 2880,
+          "height": 2565,
+          "alt": "ServiceNow Security page section headed “How AppOmni Secures ServiceNow,” with two feature rows: compliance policy mapping beside a table of risks and frameworks, and an AI Agent Inventory panel beside copy on discovering SaaS and AI applications.",
+          "caption": "ServiceNow Security feature rows"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Resources and customer stories",
+      "overview": "The resource hub let people browse by type with one row of buttons, or narrow the list by industry and app. Customer stories put the video beside the details a buyer looks for first: the industry, the champion and the apps involved.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-resources-browse.webp",
+          "width": 2880,
+          "height": 2216,
+          "alt": "Resource Hub page top: “A collection of content to level up your SaaS security program,” a featured report card for “Salesforce Industry Clouds: 0-days and Exploitable Misconfigs,” buttons for Blog, How-To eBooks, Industry Reports and Security Handbooks, and a filter row for industries, SaaS apps and search.",
+          "caption": "Resource hub"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-customer-video.webp",
+          "width": 2880,
+          "height": 1696,
+          "alt": "Customer story layout: a blue header reading “How the University of Cincinnati Gained Full Visibility & Control Over SaaS Security,” above a dark card with a video player on the left and the industry, champion, SaaS apps and a “Get a demo” button on the right.",
+          "caption": "Customer video story"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-thank-you.webp",
+          "width": 2850,
+          "height": 2313,
+          "alt": "Thank-you page after a report download: “Thank you!” and a Download button on a dark background with a blue dot wave, a video thumbnail titled “Stay Ahead of SaaS Threats with Posture Findings,” and a “Looking for more SaaS security info?” article suggestion below.",
+          "caption": "Thank-you page, a separate conversion example",
+          "maxWidth": 1000
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Details in context",
+      "overview": "Smaller components used the same system: a banner for timely research and a promo block for gated reports.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-announcement-banner.webp",
+          "width": 2870,
+          "height": 182,
+          "alt": "Navy announcement banner: “UNC6040 & UNC6395 target SaaS. Learn why this is happening and how to disrupt their attacks,” with an arrow.",
+          "caption": "Announcement banner",
+          "reviewedRatio": true
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-asset-promo.webp",
+          "width": 2892,
+          "height": 1354,
+          "alt": "Report promo block on bright blue: an open copy of “The State of SaaS Security” report beside “Discover the latest SaaS security trends and challenges in our third annual State of SaaS Security Report,” an email field and a “Download Now” button.",
+          "caption": "Asset promo"
+        }
+      ]
+    }
+  ]
+}
