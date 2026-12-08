@@ -115,7 +115,8 @@ function UniformGallery({block}){const images=block.images||[];return <div class
 // beside a 300x600 tower, the way the formats relate in real life: nothing is stretched
 // or cropped. Below 1100px the set wraps at native CSS size (file pixels / pixelRatio),
 // so tall formats pair only when both fit at a readable size and each wide format takes
-// its own row. Images need width/height. Opens the shared Lightbox.
+// its own row. Optional packRows: a row's formats sit side by side from the left instead of
+// at opposite edges. Images need width/height. Opens the shared Lightbox.
 function FormatsGallery({block}){
   const images=block.images||[];
   const [lightboxIndex,setLightboxIndex]=useState(null);
@@ -144,7 +145,7 @@ function FormatsGallery({block}){
       <div className="formats-stage">
         {item(lead,total)}
         {rows.length>0&&<div className="formats-stack" style={{'--formats-share':pct(stackWidth,total)}}>
-          {rows.map((row,i)=><div key={row.key} className="formats-row" style={{'--formats-row-gap':i?pct(gap,stackWidth):'0%'}}>{row.items.map((im)=>item(im,stackWidth))}</div>)}
+          {rows.map((row,i)=><div key={row.key} className="formats-row" style={{'--formats-row-gap':i?pct(gap,stackWidth):'0%',...(block.packRows?{justifyContent:'flex-start',columnGap:pct(gap,stackWidth)}:{})}}>{row.items.map((im)=>item(im,stackWidth))}</div>)}
         </div>}
       </div>
     </div>
