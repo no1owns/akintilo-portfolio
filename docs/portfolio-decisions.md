@@ -2,6 +2,30 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-08 (third pass) — Security Brand and Web Systems sunset
+
+**Decision:** `/brand-systems-and-web-performance/` is unpublished now that its content lives on four company pages: Secureframe Brand System, Secureframe Web Design, AppOmni Brand System and AppOmni Web Design. The old URL is a static redirect to the homepage's Brand Systems filter, which lists all four, marked noindex and left out of the sitemap.
+
+- **Files kept:** the project JSON (with `published: false`) and its media stay in place, because both collection pages and several projects still use those files.
+- **Links moved:** Related work on Linx and Gong now points to AppOmni Brand System, AI-Assisted Design Workflows to AppOmni Web Design, and Secureframe Brand System drops the old link. Reel items name their company's brand page as the source.
+- **Selected work:** the shared project was featured, so Selected now shows nine projects instead of ten.
+- **Redirect:** written by `scripts/prerender.mjs` (`redirects` map). The build fails if a redirect also matches a published page.
+
+**Decided by:** Ayodeji; implemented by Claude Code.
+
+## 2026-12-08 (second pass) — AppOmni Brand System added as its own project
+
+**Decision:** `/appomni-brand-system/` is a standalone page in the AppOmni collection, not featured. Sections: product illustration and motion (the eye animation beside the Navy, Blue and Teal palette, then the website type scale), Walk. Run. Fly., Sales kickoff 2026, event graphics, the six-part social series, and the Marlin AI launch film with a Salesforce walkthrough.
+
+- **Cover and card:** the eye illustration, not repeated below.
+- **Outcome:** kept to the verified scope, that launch diagrams were reused in sales materials and internal training. No claim of authorship of AppOmni's original identity.
+- **Layout additions:** galleries can set `perRow` (fixed images per row) and `pairBelow` (two per row below a width), used for Walk. Run. Fly. (four across, two by two on tablets, stacked on phones) and the social series (three per row, pairs on phones). Videos with set width and height now keep their shape inside the viewport height.
+- **Left out:** the SKO preview HTML and ZIP were not provided, so the sequence follows the brief's written order. The older purple Secureframe AI frame is not relevant here.
+
+**Also:** on MongoDB Brand System, the Atlas ad formats left a wide empty gap between the portrait ad and the 320x50 strip that read like a missing image. The wide banner now sits above the two smaller ads, which sit side by side (`packRows`).
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code.
+
 ## 2026-12-08 — AppOmni Web Design added as its own project
 
 **Decision:** AppOmni's website work now has its own page at `/appomni-web/`, listed under Brand Systems (there is no Web Design category) and in the AppOmni collection. It is not featured, so Selected work is unchanged. There is no `/appomni-brand-system/` page yet, so it links only to other AppOmni projects.

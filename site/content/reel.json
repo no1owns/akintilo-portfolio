@@ -9,7 +9,7 @@
       "role": "Directed and produced this video as part of building AppOmni's reusable page components and bringing them into production.",
       "description": "The launch video for Marlin AI, AppOmni's AI-driven SaaS security investigation assistant that correlates, investigates, and remediates risk automatically.",
       "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-04.mp4",
-      "sourceSlug": "brand-systems-and-web-performance",
+      "sourceSlug": "appomni-brand-system",
       "playback": "controls"
     },
     {
@@ -29,7 +29,7 @@
       "role": "Directed and produced this video as part of leading Secureframe's website overhaul and brand system.",
       "description": "A product explainer demonstrating Comply AI: detecting a misconfigured AWS resource and generating a Terraform fix automatically, no manual work required.",
       "file": "/media/secureframe/brand-systems-and-web-performance/motion-secureframe-01.mp4",
-      "sourceSlug": "brand-systems-and-web-performance",
+      "sourceSlug": "secureframe-brand-system",
       "playback": "controls"
     },
     {
@@ -71,7 +71,7 @@
       "description": "A four-step AppOmni explainer on Salesforce security posture — surfacing public data exposure, correlating access paths, prioritizing risk by severity, and remediating down to the individual record, with options to export or share findings via email, Slack, or MS Teams.",
       "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-depth.mp4",
       "playback": "controls",
-      "sourceSlug": "brand-systems-and-web-performance",
+      "sourceSlug": "appomni-brand-system",
       "poster": "/media/appomni/brand-systems-and-web-performance/motion-appomni-depth-poster.webp"
     },
     {
@@ -81,7 +81,7 @@
       "role": "Directed and produced this video as part of leading Secureframe's website overhaul and brand system.",
       "description": "A paid social ad promoting time saved on security compliance work, with a demo-booking call to action.",
       "file": "/media/secureframe/brand-systems-and-web-performance/motion-secureframe-08.mp4",
-      "sourceSlug": "brand-systems-and-web-performance",
+      "sourceSlug": "secureframe-brand-system",
       "playback": "controls"
     },
     {
@@ -91,7 +91,7 @@
       "role": "Directed and produced this video as part of leading Secureframe's website overhaul and brand system.",
       "description": "An explainer walking through SOC 2's Trust Service Criteria — Security, Confidentiality, and Privacy.",
       "file": "/media/secureframe/brand-systems-and-web-performance/motion-secureframe-09.mp4",
-      "sourceSlug": "brand-systems-and-web-performance",
+      "sourceSlug": "secureframe-brand-system",
       "playback": "controls"
     },
     {
@@ -163,7 +163,7 @@
       "role": "Directed and produced this video as part of building AppOmni's reusable page components and bringing them into production.",
       "description": "A short animated brand piece built around AppOmni's AI-agent-security concept — one agent figure watching over another.",
       "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-01.mp4",
-      "sourceSlug": "brand-systems-and-web-performance",
+      "sourceSlug": "appomni-brand-system",
       "playback": "controls"
     },
     {
@@ -173,7 +173,7 @@
       "role": "Directed and produced this video as part of building AppOmni's reusable page components and bringing them into production.",
       "description": "An abstract network-node motion graphic representing connected systems and data, used as brand and background animation.",
       "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-02.mp4",
-      "sourceSlug": "brand-systems-and-web-performance",
+      "sourceSlug": "appomni-brand-system",
       "playback": "controls"
     },
     {
@@ -183,7 +183,7 @@
       "role": "Directed and produced this video as part of building AppOmni's reusable page components and bringing them into production.",
       "description": "A shield-and-eye motion graphic symbolizing AppOmni's visibility into, and protection against, SaaS security threats.",
       "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-03.mp4",
-      "sourceSlug": "brand-systems-and-web-performance",
+      "sourceSlug": "appomni-brand-system",
       "playback": "controls"
     },
     {
@@ -193,7 +193,7 @@
       "role": "Directed and produced this video as part of leading Secureframe's website overhaul and brand system.",
       "description": "The title-card animation introducing Comply AI, Secureframe's AI-powered remediation product.",
       "file": "/media/secureframe/brand-systems-and-web-performance/motion-secureframe-06.mp4",
-      "sourceSlug": "brand-systems-and-web-performance",
+      "sourceSlug": "secureframe-brand-system",
       "playback": "controls"
     },
     {
