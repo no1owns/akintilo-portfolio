@@ -128,7 +128,7 @@
     {
       "type": "sectionHeading",
       "title": "Platform",
-      "overview": "The platform page opened on a dark hero, then a diagram that tied four business outcomes to the steps a security team follows. On a phone, the diagram turns vertical so every label stays readable.",
+      "overview": "The platform page opened on one clear statement and a gear surrounded by the jobs the platform does, then a diagram that tied four business outcomes to the steps a security team follows. On a phone, the diagram turns vertical so every label stays readable.",
       "spacing": "generous"
     },
     {
@@ -140,13 +140,15 @@
       "separate": true,
       "images": [
         {
-          "image": "/media/appomni/appomni-web/appomni-web-platform-opening.webp",
-          "width": 2880,
-          "height": 948,
-          "alt": "Platform page opening on black: “AppOmni SaaS Security & AI Platform” in italic serif, “Achieve Secure Productivity With Your SaaS Applications” and a “Request a Demo” button, beside a blue card showing a large gear ringed by icons for identity, alerts, settings and reporting.",
-          "caption": "Page opening"
+          "image": "/media/appomni/appomni-web/appomni-web-platform-laptop-mockup.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Laptop mockup on a gray desk showing the platform page: “AppOmni SaaS and AI Security Platform” in italic serif with a “Get a Risk Assessment” button beside a blue card of a gear ringed by security icons, above the “AppOmni platform components” introduction and the first row of business outcomes.",
+          "caption": "Laptop mockup of the platform page",
+          "maxWidth": 900
         }
-      ]
+      ],
+      "centerRows": true
     },
     {
       "type": "gallery",
@@ -211,7 +213,7 @@
     {
       "type": "sectionHeading",
       "title": "AI products",
-      "overview": "Each AI product got its own page built from the same parts: a dark opening, a short challenge and cards that name the problem in plain terms. Marlin AI and AskOmni explain what the AI does for a security team. Agent Inventory and AgentGuard explain how AppOmni secures the AI agents running inside SaaS.",
+      "overview": "Each AI product got its own page built from the same parts: a dark opening, a short challenge and cards that name the problem in plain terms. Marlin AI explains the engine behind the platform, and AskOmni what an assistant can do for a security team. Agent Inventory and AgentGuard explain how AppOmni secures the AI agents running inside SaaS.",
       "spacing": "generous"
     },
     {
@@ -223,18 +225,18 @@
       "separate": true,
       "images": [
         {
-          "image": "/media/appomni/appomni-web/appomni-web-marlin-ai.webp",
-          "width": 2880,
-          "height": 2702,
-          "alt": "Marlin AI page opening: the Marlin AI mark and “Autonomous AI Security for SaaS and AI apps” on black, then a challenge section, “The attack surface grows. The teams fighting it don’t,” with four cards on alert overload, fragmented correlation, slow investigation and delayed remediation.",
-          "caption": "Marlin AI"
+          "image": "/media/appomni/brand-systems-and-web-performance/1922e3c3d25f2de0.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Laptop mockup, a hand on the keyboard, showing the Marlin AI section “The AI-powered engine behind AppOmni” with an exploded block of security insights, SaaS logs and deep telemetry.",
+          "caption": "Laptop mockup of the Marlin AI section"
         },
         {
-          "image": "/media/appomni/appomni-web/appomni-web-askomni.webp",
-          "width": 2880,
-          "height": 2080,
-          "alt": "AskOmni page opening: “AskOmni” with a description of the AI security assistant, “Solution Overview” and “AskOmni an MCP Server” buttons, and a chat window reading “Hello, I’m your AppOmni assistant,” above a challenge section with two cards on SaaS sprawl and data volume.",
-          "caption": "AskOmni"
+          "image": "/media/appomni/appomni-web/appomni-web-marlin-ai-engine.webp",
+          "width": 1676,
+          "height": 734,
+          "alt": "Marlin AI section on dark navy: “The AI-powered engine behind AppOmni,” two paragraphs on correlating SaaS events with AI and an “Explore the Platform” button, beside an exploded block labeled Security Insights, SaaS Logs and Deep Telemetry.",
+          "caption": "Marlin AI"
         }
       ],
       "stackBelow": 600
@@ -248,12 +250,30 @@
       "separate": true,
       "images": [
         {
+          "image": "/media/appomni/appomni-web/appomni-web-askomni.webp",
+          "width": 2880,
+          "height": 2080,
+          "alt": "AskOmni page opening: “AskOmni” with a description of the AI security assistant, “Solution Overview” and “AskOmni an MCP Server” buttons, and a chat window reading “Hello, I’m your AppOmni assistant,” above a challenge section with two cards on SaaS sprawl and data volume.",
+          "caption": "AskOmni"
+        },
+        {
           "image": "/media/appomni/appomni-web/appomni-web-agent-inventory.webp",
           "width": 2880,
           "height": 2294,
           "alt": "Agent Inventory page opening: the headline and a paragraph on autonomous AI agents beside a shield illustration with Active Agents 64 and External Agents 3 counters, above “You can’t secure what you can’t see” and two cards contrasting chatbot AI then with agentic AI now.",
           "caption": "Agent Inventory"
-        },
+        }
+      ],
+      "stackBelow": 600
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
         {
           "image": "/media/appomni/appomni-web/appomni-web-agentguard.webp",
           "width": 2880,
@@ -261,8 +281,7 @@
           "alt": "AgentGuard page opening: “Runtime AI Security” and “Agentic AI Security for the SaaS Enterprise,” a paragraph on AI agent visibility and guardrails, and “Request a Demo” and “See AgentGuard in Action” buttons beside a blue shield with a robot face.",
           "caption": "AgentGuard"
         }
-      ],
-      "stackBelow": 600
+      ]
     },
     {
       "type": "sectionHeading",
