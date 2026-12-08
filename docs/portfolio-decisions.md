@@ -2,6 +2,19 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-08 (fourth pass) — TripActions Brand System
+
+**Decision:** `/tripactions/` keeps its slug, order, featured flag and collection but is rebuilt as the TripActions Brand System, in two chapters (TripActions, then TripActions Liquid) joined by one product chooser screen. The old performance marketing gallery and stack of films are replaced; their files stay in the media folder.
+- **Hero:** the Hello Travel film plays muted in the hero (paused for reduced motion) with a square poster cut from the frame where the full headline is visible. A new opt-in `coverMaxWidth` keeps the square in view; no other project sets it.
+- **New artwork:** brand architecture map and naming routes, shape progression (split at a frame boundary so it stacks on phones), color and icon study, product chooser, Liquid lockup and card, EMEA and US receipts, billboard mockup, three display ads, the shopping character and the Spend billboard exploration, all in `media/navan/tripactions/`.
+- **Films:** six on the page (Hello Travel, Bring It On, Future of Work, Inside the Card, the Money20/20 launch film and Goodbye Expenses). The silent Money20/20 duplicate and Hello, Liquid stay in the reel only. Only the hero autoplays; the launch film's sound starts when the viewer presses play.
+- **Renderer, opt-in only:** section headings can carry a link (`linkLabel`, `linkHref`); file videos can take a `maxWidth`; the hero film uses the cover's ratio.
+- **Removed:** the project brief panel, since the new opening copy covers it. Traverse ’21 is linked in the body instead of Related work, so its stage photo doesn't appear twice.
+
+**Needs clearance before release:** the Money20/20 film soundtrack and any speech (no captions yet), the Coinbase reference in that film, the Lufthansa Group and Reed & Mackay marks in the brand map, the “Yuval” name on the product chooser, and the LinkedIn post screenshots in the Canada and England pair.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code.
+
 ## 2026-12-08 (third pass) — Security Brand and Web Systems sunset
 
 **Decision:** `/brand-systems-and-web-performance/` is unpublished now that its content lives on four company pages: Secureframe Brand System, Secureframe Web Design, AppOmni Brand System and AppOmni Web Design. The old URL is a static redirect to the homepage's Brand Systems filter, which lists all four, marked noindex and left out of the sitemap.
