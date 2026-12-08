@@ -119,6 +119,8 @@
 @media(max-width:900px){.video-pair{grid-template-columns:1fr}}
 /* Opt-in hero film (coverVideo, 2026-12): keep 16:9 at the hero width despite its width/height attributes. */
 .project-hero .hero-video{height:auto}
+/* Opt-in cutout (2026-12): an image with transparent edges, e.g. a card cut to its rounded corners, shows the page behind it instead of the tile color. */
+.justified-trigger.is-cutout,.justified-trigger.is-cutout .img-media{background:transparent}
 /* Opt-in viewerPan (2026-12): on phones the viewer shows a very wide image at up to its
    native height, panned sideways, instead of shrinking it to the screen width. */
 @media(max-width:560px){.lightbox-figure.pan-x{width:100%;overflow-x:auto;align-items:flex-start;overscroll-behavior-x:contain}.lightbox-figure.pan-x .lightbox-img{max-width:none;width:auto;height:auto;max-height:60vh}}
