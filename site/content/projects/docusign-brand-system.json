@@ -41,7 +41,7 @@
   "cardImage": "/media/docusign/docusign-brand-system/docusign-brand-system-card.webp",
   "cardImageAlt": "The blue cover of DocuSign’s 2014 brand guidelines, with the primary brand marks page and its yellow signing tabs in front.",
   "socialImage": "/media/docusign/docusign-brand-system/docusign-brand-system-social.webp",
-  "featured": false,
+  "featured": true,
   "relatedSlugs": [
     "docusign-enterprise-campaign",
     "microsoft-docusign",
