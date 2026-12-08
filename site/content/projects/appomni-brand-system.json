@@ -1,0 +1,326 @@
+{
+  "slug": "appomni-brand-system",
+  "title": "AppOmni Brand System",
+  "category": "Brand Systems",
+  "order": 7.7,
+  "published": true,
+  "company": "AppOmni",
+  "role": "Senior Visual Designer",
+  "summary": "Product launches, sales presentations and event graphics for a SaaS security company.",
+  "overview": "I used the colors, controls and diagrams from AppOmni’s product to help explain how it works. The challenge was deciding how much detail to keep. A diagram someone could study in a sales deck had to read much faster on a social feed or across a room.",
+  "projectBrief": {
+    "context": "AppOmni sells security for the SaaS and AI apps companies run on, which is hard to picture. Its product already had a clear visual language of dark screens, blue outlines and glowing status.",
+    "challenge": "The same ideas had to work as a launch film, a sales deck, a social post and a booth wall, each read at a different distance and speed.",
+    "contribution": "I designed product illustrations, launch motion, sales kickoff slides, social series and event graphics within AppOmni’s existing identity.",
+    "approach": "I started from the product’s own colors, controls and diagrams, then decided how much detail each format could hold, keeping more for slides people would study and less for posts and booths.",
+    "outcome": "Technical diagrams created for launches were reused in sales materials and internal training."
+  },
+  "cover": "/media/appomni/appomni-brand-system/appomni-brand-eye-illustration.webp",
+  "coverAlt": "A glowing blue glass dome on a dark blue background with a large eye inside and a shield with a check mark at its base, surrounded by faint red warning icons.",
+  "coverWidth": 1200,
+  "coverHeight": 628,
+  "coverPosition": "center",
+  "cardImage": "/media/appomni/appomni-brand-system/appomni-brand-eye-illustration.webp",
+  "cardImageAlt": "A glowing blue glass dome with an eye and a shield inside, on a dark blue background.",
+  "socialImage": "/media/appomni/appomni-brand-system/appomni-brand-eye-illustration.webp",
+  "featured": false,
+  "relatedSlugs": ["appomni-web", "appomni-events", "ai-assisted-design-systems"],
+  "companyFolder": "appomni",
+  "collection": "appomni",
+  "blocks": [
+    {
+      "type": "sectionHeading",
+      "title": "Product illustration and motion",
+      "overview": "The illustrations borrow from the product’s palette. A deep navy sets the background, the brighter blues draw the outlines, and teal is saved for the glow where your eye should land. Keeping those roles fixed meant a still could become a short loop without changing how it reads.",
+      "spacing": "generous"
+    },
+    {
+      "type": "videoPair",
+      "spacing": "regular",
+      "videos": [
+        {
+          "title": "Eye illustration in motion",
+          "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-03.mp4",
+          "poster": "/media/appomni/appomni-brand-system/appomni-brand-eye-motion-poster.webp",
+          "width": 720,
+          "height": 1280,
+          "playback": "controls"
+        },
+        {
+          "title": "Navy, blue and teal",
+          "image": "/media/appomni/appomni-brand-system/appomni-brand-blue-palette.webp",
+          "width": 3380,
+          "height": 2120,
+          "alt": "Three rows of color swatches from AppOmni’s website palette, Navy, Blue and Teal, each running from 100 to 900 with hex and RGB values and the 500 shade marked as the base.",
+          "caption": "From the website palette"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-brand-system/appomni-brand-type-scale.webp",
+          "width": 2880,
+          "height": 2170,
+          "alt": "AppOmni type scale showing desktop and mobile sizes for Display, Heading 1, Heading 1 Italic, Heading 2, Heading 2 Italic and Heading 3, pairing Graphik and Graphik Condensed with Tinos Italic, with rem values for each.",
+          "caption": "Type scale with desktop and mobile sizes"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Walk. Run. Fly.",
+      "overview": "This series turned a security roadmap into three steps. The illustration grows with the advice: one block of critical apps for Walk, a connected ring of roles for Run, and a full system with orbiting signals for Fly.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "pairBelow": 1100,
+      "stackOnPhone": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-brand-system/appomni-brand-walk-run-fly-cover.webp",
+          "width": 2160,
+          "height": 2700,
+          "alt": "Series cover on dark navy: “Walk. Run. Fly. A practical roadmap for operationalizing SaaS security,” with advice to secure the most business-critical apps first, beside a glowing isometric path of app tiles.",
+          "caption": "Cover"
+        },
+        {
+          "image": "/media/appomni/appomni-brand-system/appomni-brand-walk.webp",
+          "width": 2160,
+          "height": 2700,
+          "alt": "Walk: “Secure your most critical SaaS applications first,” with a note on prioritizing the 20% of apps that hold 80% of critical data, beside a single isometric block of app tiles with one orange tile.",
+          "caption": "Walk"
+        },
+        {
+          "image": "/media/appomni/appomni-brand-system/appomni-brand-run.webp",
+          "width": 2160,
+          "height": 2700,
+          "alt": "Run: “Turn SaaS security into an operational program,” with a note that security becomes repeatable when everyone knows their role, beside a ring of connected tiles for people, apps and data with one orange segment.",
+          "caption": "Run"
+        },
+        {
+          "image": "/media/appomni/appomni-brand-system/appomni-brand-fly.webp",
+          "width": 2160,
+          "height": 2700,
+          "alt": "Fly: “Continuously reduce risk as your SaaS environment evolves,” with a note on extending visibility to AI agents and non-human identities, beside a complete tile system circled by an orbit of signals.",
+          "caption": "Fly"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Sales kickoff 2026",
+      "overview": "For the sales kickoff, I used a passenger’s view and a driver’s view to pose a question about taking control. The next slides move from that idea into the data behind the product.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/brand-systems-and-web-performance/8acd0f212dfedd46.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "A presenter on a dark stage in front of a large screen showing a person in the back of an autonomous car with the headline “Just along for the ride?”"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-brand-system/appomni-brand-sko-driver-seat.webp",
+          "width": 3000,
+          "height": 1688,
+          "alt": "Slide looking out from a car’s driver’s seat into a tunnel of streaking red and white light, with the headline “Or are you in the driver’s seat?”",
+          "maxWidth": 960
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-brand-system/appomni-brand-sko-saas-dataset.webp",
+          "width": 3000,
+          "height": 1688,
+          "alt": "Slide titled “The largest SaaS dataset”: an exploded glass block labeled UI Surface, Basic API Logs and Deep Telemetry, with callouts for novel threat correlations and 78+ billion events monthly."
+        },
+        {
+          "image": "/media/appomni/appomni-brand-system/appomni-brand-sko-automation.webp",
+          "width": 3000,
+          "height": 1688,
+          "alt": "Slide moving from “Manual effort” to “Automated engineering”: three streams of data lines fan out into a dense field of glowing points that form interlocking gears."
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "caption": "The opening and closing scenes are stage mockups.",
+      "images": [
+        {
+          "image": "/media/appomni/brand-systems-and-web-performance/f056841dd5d3182a.webp",
+          "width": 1920,
+          "height": 1080,
+          "alt": "A presenter on a dark stage beside a large screen titled “The Innovation,” showing three product cards for AskOmni, Marlin Insights and detected AI agents."
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Event graphics",
+      "overview": "At events, the same blues and app icons moved onto booth walls, where a message had to land in a few seconds from across the floor. The wider set is in AppOmni Conference and Booth Design.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-events/appomni-black-hat-usa-2026-graphic.webp",
+          "width": 1744,
+          "height": 1148,
+          "alt": "Booth graphic layout in bright blue: a large center panel with an orbit of app icons around the AppOmni logo and the line “Effortless, Automated, Visible,” flanked by two TV placeholders and a matching counter panel below.",
+          "caption": "Booth graphic"
+        },
+        {
+          "image": "/media/appomni/appomni-events/appomni-booth-team-photo.webp",
+          "width": 1920,
+          "height": 1440,
+          "alt": "Four AppOmni team members standing behind a blue booth counter printed with the AppOmni logo, a row of app icons and “Effortless, automated, and visible SaaS Security,” with blue walls behind them.",
+          "caption": "Booth photo"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Social series",
+      "overview": "For Cybersecurity Awareness Month, a six-part series gave one practical tip a day for securing AI agents. Each post paired a person with a small piece of product UI, so the advice felt concrete without a long caption.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/brand-systems-and-web-performance/3ac4fa7de3162710.webp",
+          "width": 1080,
+          "height": 1080,
+          "alt": "Tip 1 on bright blue: “Find every AI agent and copilot connected to your SaaS apps,” with a woman in profile beside a cloud showing 40 active agents surrounded by AI app icons."
+        },
+        {
+          "image": "/media/appomni/brand-systems-and-web-performance/d4a9723db5818fed.webp",
+          "width": 1080,
+          "height": 1080,
+          "alt": "Tip 2: “Give each AI agent only the access its job requires,” with a man holding a tablet beside an AI app icon and a short list of agent tools."
+        },
+        {
+          "image": "/media/appomni/brand-systems-and-web-performance/0f4babae89d0e331.webp",
+          "width": 1080,
+          "height": 1080,
+          "alt": "Tip 3: “Require human approval for sensitive agent actions,” with a thoughtful man beside a flow of three actions, create backdoors, change permissions and exfiltrate data, each stopped by a warning."
+        },
+        {
+          "image": "/media/appomni/brand-systems-and-web-performance/c573cc5afb2d9006.webp",
+          "width": 1080,
+          "height": 1080,
+          "alt": "Tip 4: “Check what data your AI tools can retain, share, and reach,” with a woman at a laptop beside a list of AI tools such as a support assistant and code helper."
+        },
+        {
+          "image": "/media/appomni/brand-systems-and-web-performance/b3b5767c79502cdc.webp",
+          "width": 1080,
+          "height": 1080,
+          "alt": "Tip 5: “Watch for unusual AI agent behavior,” with a woman reading a tablet beside a flow chart where one step ends in a warning."
+        },
+        {
+          "image": "/media/appomni/brand-systems-and-web-performance/26bfb5364ebfcac5.webp",
+          "width": 1080,
+          "height": 1080,
+          "alt": "Tip 6: “Review OAuth connections and revoke access you no longer need,” with a man at a laptop beside a cloud connecting a phone and a laptop, one link flagged."
+        }
+      ],
+      "perRow": 3,
+      "pairBelow": 600
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Product launch film",
+      "overview": "The Marlin AI launch film moved from the problem to what the product does, using the same investigation views shown in the product. A separate Salesforce film walks through a single finding, from exposed data down to the affected records.",
+      "spacing": "generous"
+    },
+    {
+      "type": "videoPair",
+      "spacing": "regular",
+      "videos": [
+        {
+          "title": "Investigation detail",
+          "image": "/media/appomni/appomni-brand-system/appomni-brand-investigation-detail.webp",
+          "width": 3206,
+          "height": 1818,
+          "alt": "Dark glass panel titled “Investigation of data records exposed on Salesforce,” with four counts, a Critical risk tag, the observed date, Salesforce as the service and “Observed by Marlin AI.”",
+          "caption": "Product detail from the launch"
+        },
+        {
+          "title": "Introducing Marlin AI",
+          "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-04.mp4",
+          "poster": "/media/appomni/appomni-brand-system/appomni-brand-marlin-launch-poster.webp",
+          "width": 1920,
+          "height": 1080,
+          "playback": "controls"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "title": "Salesforce finding walkthrough",
+      "spacing": "regular",
+      "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-depth.mp4",
+      "poster": "/media/appomni/brand-systems-and-web-performance/motion-appomni-depth-poster.webp",
+      "width": 1080,
+      "height": 1350,
+      "playback": "controls",
+      "caption": "For how these were made, see AI-Assisted Design Workflows."
+    }
+  ]
+}

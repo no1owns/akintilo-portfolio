@@ -92,6 +92,20 @@ export function computeJustifiedRows(images, containerWidth, gap, options = {}) 
   if (!containerWidth) return [];
   const targetHeight = justifiedTargetHeight(containerWidth);
   const phone = containerWidth <= PHONE_MAX_WIDTH;
+  // Optional perRow (2026-12): a fixed number of images per row, each group laid out as its
+  // own single row. JustifiedGallery sets it from a block's perRow and pairBelow, e.g. four
+  // portraits that go two by two on a tablet, or six tiles in rows of three that pair up on
+  // a phone. stack and stackOnPhone (on a phone) still win.
+  const perRow = options.pairs ? 2 : Number(options.perRow) || 0;
+  if (perRow > 0 && !options.stack && !(phone && options.stackOnPhone) && images.length) {
+    const rows = [];
+    for (let start = 0; start < images.length; start += perRow) {
+      const group = images.slice(start, start + perRow).map((image, i) => ({ ...image, index: start + i, ratio: image.width && image.height ? image.width / image.height : 1.5 }));
+      const height = (containerWidth - (group.length - 1) * gap) / group.reduce((sum, im) => sum + im.ratio, 0);
+      rows.push({ height, images: group, incomplete: false });
+    }
+    return rows;
+  }
   if (options.singleRow && !phone && !options.stack && images.length) {
     const items = images.map((image, index) => ({ ...image, index, ratio: image.width && image.height ? image.width / image.height : 1.5 }));
     // Optional per-image maxWidth (CSS px, 2026-12): a capped image keeps its cap and sits

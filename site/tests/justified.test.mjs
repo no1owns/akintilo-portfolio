@@ -300,3 +300,33 @@ test("computeFeatureStack: needs a feature and at least one stacked image", () =
   assert.equal(computeFeatureStack([img(100, 100)], 1000, 12), null);
   assert.equal(computeFeatureStack([], 1000, 12), null);
 });
+
+// --- pairs (2026-12) ---------------------------------------------------------------------
+test("computeJustifiedRows pairs: four portraits become two rows of two that fill the width", () => {
+  const portraits = Array.from({ length: 4 }, (_, i) => ({ image: `p${i}.webp`, width: 2160, height: 2700 }));
+  const rows = computeJustifiedRows(portraits, 720, 12, { singleRow: true, pairs: true });
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows.map((row) => row.images.map((im) => im.index)), [[0, 1], [2, 3]]);
+  rows.forEach((row) => {
+    const width = row.images.reduce((sum, im) => sum + im.ratio * row.height, 0) + 12;
+    assert.ok(Math.abs(width - 720) < 1e-6, "each pair fills the column");
+  });
+});
+
+test("computeJustifiedRows pairs: ignored on phones and when stacking", () => {
+  const portraits = Array.from({ length: 4 }, (_, i) => ({ image: `p${i}.webp`, width: 2160, height: 2700 }));
+  assert.equal(computeJustifiedRows(portraits, 900, 12, { pairs: true, stack: true }).length, 4);
+  assert.equal(computeJustifiedRows(portraits, 360, 8, { pairs: true, stackOnPhone: true }).length, 4);
+});
+
+test("computeJustifiedRows perRow: six squares in rows of three, and in pairs on a phone", () => {
+  const tiles = Array.from({ length: 6 }, (_, i) => ({ image: `t${i}.webp`, width: 1080, height: 1080 }));
+  const desktop = computeJustifiedRows(tiles, 1313, 12, { perRow: 3 });
+  assert.deepEqual(desktop.map((row) => row.images.length), [3, 3]);
+  const phone = computeJustifiedRows(tiles, 346, 8, { pairs: true });
+  assert.deepEqual(phone.map((row) => row.images.length), [2, 2, 2]);
+  phone.forEach((row) => {
+    const width = row.images.reduce((sum, im) => sum + im.ratio * row.height, 0) + 8;
+    assert.ok(Math.abs(width - 346) < 1e-6, "each phone pair fills the column");
+  });
+});
