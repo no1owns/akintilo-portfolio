@@ -376,9 +376,9 @@
   "cover": "/media/gong/gong-brand-system/gong-brand-21.webp",
   "coverAlt": "A \"Reveal: The Revenue Intelligence Podcast\" episode card featuring guest Jane Kim, CRO of CircleCI, on Gong's red-and-purple brand background",
   "coverPosition": "center",
-  "featured": false,
+  "featured": true,
   "relatedSlugs": [
-    "brand-systems-and-web-performance",
+    "appomni-brand-system",
     "secureframe-brand-system",
     "linx-security"
   ],

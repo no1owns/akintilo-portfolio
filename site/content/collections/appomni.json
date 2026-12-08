@@ -12,7 +12,8 @@
   "linkedProjects": [
     "ai-assisted-design-systems",
     "appomni-events",
-    "appomni-web"
+    "appomni-web",
+    "appomni-brand-system"
   ],
   "blocks": [
     {
