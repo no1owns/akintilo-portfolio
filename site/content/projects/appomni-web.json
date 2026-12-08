@@ -178,7 +178,7 @@
     {
       "type": "sectionHeading",
       "title": "AI security",
-      "overview": "The AI security page carried the same structure into a newer product area. Its solution section sets what AppOmni identifies, responds to and enforces beside a short summary. On a phone, the cards stack under it.",
+      "overview": "The AI security page introduced a newer product area. Its solution section sets what AppOmni identifies, responds to and enforces beside a short summary. On a phone, the cards stack under it.",
       "spacing": "generous"
     },
     {
@@ -207,6 +207,62 @@
         }
       ],
       "centerRows": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "AI products",
+      "overview": "Each AI product got its own page built from the same parts: a dark opening, a short challenge and cards that name the problem in plain terms. Marlin AI and AskOmni explain what the AI does for a security team. Agent Inventory and AgentGuard explain how AppOmni secures the AI agents running inside SaaS.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-marlin-ai.webp",
+          "width": 2880,
+          "height": 2702,
+          "alt": "Marlin AI page opening: the Marlin AI mark and “Autonomous AI Security for SaaS and AI apps” on black, then a challenge section, “The attack surface grows. The teams fighting it don’t,” with four cards on alert overload, fragmented correlation, slow investigation and delayed remediation.",
+          "caption": "Marlin AI"
+        },
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-askomni.webp",
+          "width": 2880,
+          "height": 2080,
+          "alt": "AskOmni page opening: “AskOmni” with a description of the AI security assistant, “Solution Overview” and “AskOmni an MCP Server” buttons, and a chat window reading “Hello, I’m your AppOmni assistant,” above a challenge section with two cards on SaaS sprawl and data volume.",
+          "caption": "AskOmni"
+        }
+      ],
+      "stackBelow": 600
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-agent-inventory.webp",
+          "width": 2880,
+          "height": 2294,
+          "alt": "Agent Inventory page opening: the headline and a paragraph on autonomous AI agents beside a shield illustration with Active Agents 64 and External Agents 3 counters, above “You can’t secure what you can’t see” and two cards contrasting chatbot AI then with agentic AI now.",
+          "caption": "Agent Inventory"
+        },
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-agentguard.webp",
+          "width": 2880,
+          "height": 1178,
+          "alt": "AgentGuard page opening: “Runtime AI Security” and “Agentic AI Security for the SaaS Enterprise,” a paragraph on AI agent visibility and guardrails, and “Request a Demo” and “See AgentGuard in Action” buttons beside a blue shield with a robot face.",
+          "caption": "AgentGuard"
+        }
+      ],
+      "stackBelow": 600
     },
     {
       "type": "sectionHeading",
