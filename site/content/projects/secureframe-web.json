@@ -36,7 +36,7 @@
     {
       "type": "sectionHeading",
       "title": "The homepage",
-      "overview": "On a phone, the homepage hero kept to one short promise and a single demo button, and left the product views for further down the page.",
+      "overview": "On a phone, the homepage hero kept to one short promise and a single demo button. Further down, the homepage introduced the two core products side by side, Trust for showing security posture and Comply for getting compliant, each with its own product view.",
       "spacing": "generous"
     },
     {
@@ -57,6 +57,98 @@
           "maxWidth": 375
         }
       ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-home-products.webp",
+          "width": 2284,
+          "height": 1764,
+          "alt": "Homepage product section: “End-to-end compliance right at your fingertips” above two dark cards, Secureframe Trust (“Use security as a launchpad”) with framework badges and security checklists, and Secureframe Comply (“Spend less time on compliance”) with a SOC 2 controls gauge and test status rows.",
+          "caption": "Homepage product section",
+          "maxWidth": 1000
+        }
+      ],
+      "centerRows": true
+    },
+    {
+      "type": "sectionHeading",
+      "title": "Core products",
+      "overview": "Each product page opened with one promise and a product view that backed it up. Comply focused on getting and staying compliant, Trust on showing that posture to customers, and Risk AI on the manual work AI could take off a team’s plate.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-comply-opening.webp",
+          "width": 2880,
+          "height": 1690,
+          "alt": "Secureframe Comply page opening: “Spend more time growing your business,” a line on SOC 2 reports and automated evidence collection, an “Explore Comply” button and an Active Frameworks panel with an 87% SOC 2 gauge, above a “Trusted and used by thousands of companies” logo row.",
+          "caption": "Comply"
+        },
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-trust-opening.webp",
+          "width": 2880,
+          "height": 1860,
+          "alt": "Secureframe Trust page opening: “Use credibility as a launchpad,” a line on answering RFPs and showing security posture in real time, a “Schedule a Demo” button and a Trust Center panel listing document requests, above the same customer logo row.",
+          "caption": "Trust"
+        }
+      ],
+      "stackBelow": 600
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-comply-platform-tabs.webp",
+          "width": 2880,
+          "height": 2206,
+          "alt": "Comply feature selector on dark green: “Your all-in-one compliance platform” with Compliance, Operational and Security tabs, and the Compliance tab open, showing “Minimal effort, maximum compliance,” a short feature list and a dashboard with test, framework and personnel panels.",
+          "caption": "Comply feature selector"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-risk-ai-opening.webp",
+          "width": 2880,
+          "height": 1530,
+          "alt": "Secureframe Risk AI page opening on near-black: a “New: Secureframe Risk AI” pill, the headline “Secureframe Risk AI” and “Harness the power of AI to automate manual compliance tasks” over a field of green vertical light lines.",
+          "caption": "Risk AI"
+        },
+        {
+          "image": "/media/secureframe/secureframe-web/secureframe-web-comply-ai-remediation.webp",
+          "width": 2512,
+          "height": 1448,
+          "alt": "Comply AI product view: a dashboard prompt to complete a risk assessment with Comply AI, overlaid by a Remediation methods panel listing CLI, AWS CDK, Azure Resource Manager, Google Cloud Deployment Manager and Terraform options tagged Comply AI.",
+          "caption": "Comply AI remediation"
+        }
+      ],
+      "stackBelow": 600
     },
     {
       "type": "sectionHeading",
