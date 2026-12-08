@@ -36,7 +36,7 @@
     {
       "type": "sectionHeading",
       "title": "The homepage",
-      "overview": "The homepage led with one statement about SaaS and AI breaches and a single way into the platform. On a phone, the same headline and button stack above the customer logos.",
+      "overview": "The homepage led with one statement about SaaS and AI breaches and a single way into the platform. On a phone, the same headline and button stack above the customer logos. The updated layout pairs the headline with a live alert from the product, then introduces the platform as a loop of four steps.",
       "spacing": "generous"
     },
     {
@@ -65,6 +65,43 @@
         }
       ],
       "centerRows": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-home-hero-updated.webp",
+          "width": 2876,
+          "height": 1294,
+          "alt": "Updated homepage hero on dark navy: “Prevent SaaS and AI Security Breaches” with “SaaS and AI Security” set in italic serif, a paragraph on misconfigured apps, shadow access and unsafe AI actions, “Explore the Platform” and “Get a Demo” buttons, and product cards on the right showing a high-severity impossible travel alert between San Francisco and Frankfurt with guided remediation steps.",
+          "caption": "Updated homepage hero"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/appomni/appomni-web/appomni-web-home-introducing.webp",
+          "width": 2880,
+          "height": 2639,
+          "alt": "“Introducing AppOmni” section on dark navy: a short platform description above a glowing particle infinity loop labeled 1. Identify, 2. Protect and 4. Respond, four outlined cards numbered 01 to 04 for Identify, Protect, Detect and Respond, each with a colored bottom edge, and a “Learn About AppOmni” button.",
+          "caption": "Introducing AppOmni, the platform as four steps",
+          "maxWidth": 1200
+        }
+      ]
     },
     {
       "type": "gallery",
@@ -353,47 +390,6 @@
           "alt": "Thank-you page after a report download: “Thank you!” and a Download button on a dark background with a blue dot wave, a video thumbnail titled “Stay Ahead of SaaS Threats with Posture Findings,” and a “Looking for more SaaS security info?” article suggestion below.",
           "caption": "Thank-you page, a separate conversion example",
           "maxWidth": 1000
-        }
-      ]
-    },
-    {
-      "type": "sectionHeading",
-      "title": "Details in context",
-      "overview": "Smaller components used the same system: a banner for timely research and a promo block for gated reports.",
-      "spacing": "generous"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "images": [
-        {
-          "image": "/media/appomni/appomni-web/appomni-web-announcement-banner.webp",
-          "width": 2870,
-          "height": 182,
-          "alt": "Navy announcement banner: “UNC6040 & UNC6395 target SaaS. Learn why this is happening and how to disrupt their attacks,” with an arrow.",
-          "caption": "Announcement banner",
-          "reviewedRatio": true
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "images": [
-        {
-          "image": "/media/appomni/appomni-web/appomni-web-asset-promo.webp",
-          "width": 2892,
-          "height": 1354,
-          "alt": "Report promo block on bright blue: an open copy of “The State of SaaS Security” report beside “Discover the latest SaaS security trends and challenges in our third annual State of SaaS Security Report,” an email field and a “Download Now” button.",
-          "caption": "Asset promo"
         }
       ]
     }
