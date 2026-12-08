@@ -316,8 +316,8 @@
     },
     {
       "type": "sectionHeading",
-      "title": "Resources and customer stories",
-      "overview": "The resource hub let people browse by type with one row of buttons, or narrow the list by industry and app. Customer stories put the video beside the details a buyer looks for first: the industry, the champion and the apps involved.",
+      "title": "Resources",
+      "overview": "The resource hub let people browse by type with one row of buttons, or narrow the list by industry and app.",
       "spacing": "generous"
     },
     {
@@ -334,23 +334,6 @@
           "height": 2216,
           "alt": "Resource Hub page top: “A collection of content to level up your SaaS security program,” a featured report card for “Salesforce Industry Clouds: 0-days and Exploitable Misconfigs,” buttons for Blog, How-To eBooks, Industry Reports and Security Handbooks, and a filter row for industries, SaaS apps and search.",
           "caption": "Resource hub"
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "images": [
-        {
-          "image": "/media/appomni/appomni-web/appomni-web-customer-video.webp",
-          "width": 2880,
-          "height": 1696,
-          "alt": "Customer story layout: a blue header reading “How the University of Cincinnati Gained Full Visibility & Control Over SaaS Security,” above a dark card with a video player on the left and the industry, champion, SaaS apps and a “Get a demo” button on the right.",
-          "caption": "Customer video story"
         }
       ]
     },
