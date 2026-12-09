@@ -2,6 +2,21 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-09 — Transcarent case study (branch only, not merged)
+
+**Decision:** A standalone `/transcarent/` case study, "Making Healthcare Benefits More Human", built on branch `claude/transcarent-case-study` for review. It uses the existing Communications filter, since the site has no Campaign Art Direction, Digital Design or Creative Systems filters, and adding them would change the homepage filters for every project. It is not featured, so Selected Work is unchanged.
+- **Sequence:** cover, six AI-assisted concept explorations, human-first versus product-first heroes (with the first-round photo-first hero cropped to keep the family and clinician whole), three campaign emails with detail crops and real mobile source layouts, surgery direct mail, component boards, and a closing cross-channel composition.
+- **Labels:** explorations are captioned as explorations and the direct mail as proposed. No results or launch claims.
+- **Inventory:** `docs/transcarent-asset-inventory.md` lists every source node, status and exclusion.
+
+**Update (same day):** Ayodeji confirmed the role as Creative Director and that Todd and Transcarent have not cleared the work, so the page is a draft (`published: false`) with no route, card or sitemap entry, and it opens with an "About this work" note saying the designs are in progress and not approved by Transcarent. The note does not replace permission.
+
+**Update (later):** at Ayodeji's request the page is published with the note in place, still not featured.
+
+**Needs clearance before merge:** every item on the Figma evidence page is unresolved (agency and client permission, AI-assisted images, collaborator credits, official title), plus the "Bart" member quote, institution logos and a lorem ipsum line on the postcard back.
+
+**Decided by:** Ayodeji (brief); implemented by Claude Code.
+
 ## 2026-12-08 (fourth pass) — TripActions Brand System
 
 **Decision:** `/tripactions/` keeps its slug, order, featured flag and collection but is rebuilt as the TripActions Brand System, in two chapters (TripActions, then TripActions Liquid) joined by one product chooser screen. The old performance marketing gallery and stack of films are replaced; their files stay in the media folder.

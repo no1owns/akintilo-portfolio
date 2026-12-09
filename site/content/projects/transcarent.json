@@ -1,0 +1,434 @@
+{
+  "slug": "transcarent",
+  "title": "Making Healthcare Benefits More Human",
+  "category": "Communications",
+  "order": 26.5,
+  "published": true,
+  "company": "Transcarent",
+  "role": "Creative Director",
+  "period": "2026",
+  "summary": "Creative directions and member communications that make Transcarent’s healthcare benefits feel approachable and easier to use.",
+  "overview": "Healthcare benefits can be difficult to understand, particularly when people are unsure what services are available to them or how to access care.\n\nWorking with Pinwheel, I helped develop creative directions and member communications for Transcarent, exploring ways to make its healthcare offerings feel approachable, relevant and easier to navigate.",
+  "outcomes": [],
+  "cover": "/media/transcarent/transcarent/presentation/transcarent-cover.webp",
+  "coverAlt": "Two Transcarent email heroes on deep indigo: “Paying too much for healthcare?” with a man holding a phone that compares care costs, and a mobile layout of “Meet your healthcare advocate.” with a checklist of handled tasks.",
+  "coverCaption": "Product-first and human-first email heroes",
+  "coverWidth": 2137,
+  "coverHeight": 1500,
+  "coverPosition": "center",
+  "featured": false,
+  "relatedSlugs": ["secureframe-brand-system", "lyft"],
+  "companyFolder": "transcarent",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "About this work",
+      "body": "This case study shows concept explorations and proposed designs from an active engagement. The work is in progress and has not been approved by Transcarent. Designs shown here may differ from what is produced or launched.\n\nTranscarent, partner and institution names, logos and product interfaces belong to their respective owners and appear only to show my design process.",
+      "align": "left",
+      "spacing": "regular"
+    },
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Research and creative exploration",
+      "title": "Six directions for a simpler care journey",
+      "overview": "Early concepts explored how a person, their care team and the product could share one frame. These are AI-assisted concept explorations, made to test ideas quickly before any production design.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/explorations/transcarent-concept-care-in-context.webp",
+          "width": 1448,
+          "height": 1086,
+          "alt": "Concept exploration titled “Care in Context”: a woman on a sofa smiles at her phone, framed by floating cards for her care team, a blood pressure trend and a phone screen offering to talk to the care team or book a visit.",
+          "caption": "Exploration: Care in context",
+          "maxWidth": 1100
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/explorations/transcarent-concept-ai-and-human-care.webp",
+          "width": 1448,
+          "height": 1086,
+          "alt": "Concept exploration headed “AI + human care. All in one place.”: a woman reading her phone, with a care plan checklist, a doctor portrait and a health insights chart floating around her.",
+          "caption": "Exploration: AI and human care"
+        },
+        {
+          "image": "/media/transcarent/transcarent/explorations/transcarent-concept-the-care-path.webp",
+          "width": 1448,
+          "height": 1086,
+          "alt": "Concept exploration titled “The Care Path”: a curved line links get care guidance, schedule care and follow your plan, leading from the woman’s phone to a doctor portrait.",
+          "caption": "Exploration: The care path"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "perRow": 3,
+      "stackOnPhone": true,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/explorations/transcarent-concept-guided-care-path.webp",
+          "width": 1448,
+          "height": 1086,
+          "alt": "Concept exploration of an email layout: “Get the right care, step by step,” a four-step path of activate, get guidance, book care and follow up, a phone showing a care hub and a message from the care team.",
+          "caption": "Exploration: Guided care path"
+        },
+        {
+          "image": "/media/transcarent/transcarent/explorations/transcarent-concept-care-team-progress.webp",
+          "width": 1448,
+          "height": 1086,
+          "alt": "Concept exploration of an email layout: “Your care is ready, let’s keep going,” with a three-step progress bar on step two, meet your care team, and a blood pressure card.",
+          "caption": "Exploration: Progress with a care team"
+        },
+        {
+          "image": "/media/transcarent/transcarent/explorations/transcarent-concept-benefits-made-simpler.webp",
+          "width": 1448,
+          "height": 1086,
+          "alt": "Concept exploration headed “Your health benefits, made simpler”: a large phone screen lists activate your benefits, meet your care team and start care, above a numbered three-step strip.",
+          "caption": "Exploration: Benefits made simpler"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Establishing the creative direction",
+      "title": "People first, product close behind",
+      "overview": "The first round led with photography and a provider card laid over it. I then tested two hero compositions side by side, one led by a person and one by the product, each pairing a single benefit message with one clear next step.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/direction/transcarent-photo-first-hero.webp",
+          "width": 1240,
+          "height": 940,
+          "alt": "First-round photo-first hero: a laughing family with a child on his father’s shoulders, outlined by a blue frame, with a provider card below showing a clinician’s photo, a $0 cost-to-you tag and a five-star member rating.",
+          "caption": "First round: photo-first hero",
+          "maxWidth": 900
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 700,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/direction/transcarent-human-first-hero.webp",
+          "width": 1320,
+          "height": 1094,
+          "alt": "Human-first email hero: “Meet your healthcare advocate.” beside a woman seen from behind in an armchair, with a $0 cost-to-you tag and checked tasks for calling insurance, finding a dermatologist, refilling a prescription and disputing a bill.",
+          "caption": "Human-first hero"
+        },
+        {
+          "image": "/media/transcarent/transcarent/direction/transcarent-product-first-hero.webp",
+          "width": 1320,
+          "height": 1094,
+          "alt": "Product-first email hero: “Paying too much for healthcare?” beside a smiling man holding a phone that shows a Care and value screen comparing typical cost with the cost through Transcarent.",
+          "caption": "Product-first hero"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Digital campaign applications",
+      "title": "Three campaigns, one system",
+      "overview": "Member Activation, Healthcare Handled and Lower Cost each answer a different question: what the benefit is, what it takes off your plate and what it can save. The same modules carry all three.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/campaigns/transcarent-member-activation-email.webp",
+          "width": 1320,
+          "height": 4374,
+          "alt": "Member Activation email: “Like having a doctor in the family,” a family photo with a provider card, a what-you-get grid of specialist, speedy care and prescription modules, a three-step how-it-works row and a deep indigo footer listing services.",
+          "caption": "Member Activation",
+          "reviewedRatio": true
+        },
+        {
+          "image": "/media/transcarent/transcarent/campaigns/transcarent-healthcare-handled-email.webp",
+          "width": 1320,
+          "height": 4530,
+          "alt": "Healthcare Handled email: “You focus on health. We’ll handle the hassles.” with a checklist of handled tasks, a four-card services grid with photography and product UI, three numbered steps and the indigo services footer.",
+          "caption": "Healthcare Handled",
+          "reviewedRatio": true
+        },
+        {
+          "image": "/media/transcarent/transcarent/campaigns/transcarent-lower-cost-email.webp",
+          "width": 1320,
+          "height": 4536,
+          "alt": "Lower Cost email: “High quality. Less cost. Healthcare finally adds up.” with a man holding a phone showing care costs, a without-versus-with comparison for a knee replacement, three steps and the indigo services footer.",
+          "caption": "Lower Cost",
+          "reviewedRatio": true
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/campaigns/transcarent-healthcare-handled-hero.webp",
+          "width": 1240,
+          "height": 920,
+          "alt": "Healthcare Handled hero detail: bold indigo headline on lavender, a $0 cost-to-you tag and a frosted card of completed tasks over a woman in an armchair.",
+          "caption": "Healthcare Handled hero"
+        },
+        {
+          "image": "/media/transcarent/transcarent/campaigns/transcarent-lower-cost-hero.webp",
+          "width": 1240,
+          "height": 920,
+          "alt": "Lower Cost hero detail: “High quality. Less cost. Healthcare finally adds up.” beside a phone showing what care could cost with Transcarent, held by a smiling man.",
+          "caption": "Lower Cost hero"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 600,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/campaigns/transcarent-member-activation-benefits.webp",
+          "width": 1240,
+          "height": 1090,
+          "alt": "Member Activation benefits module: “What you get:” with cards for live conversations with top specialists alongside institution logos, speedy care with a phone screen and lower prices on prescriptions.",
+          "caption": "Benefits module, Member Activation"
+        },
+        {
+          "image": "/media/transcarent/transcarent/campaigns/transcarent-lower-cost-comparison.webp",
+          "width": 1240,
+          "height": 880,
+          "alt": "Lower Cost comparison module for a knee replacement: a white without-Transcarent card with separate bills and a cost of $X,XXX beside a dark indigo with-Transcarent card listing a top care center, one flat price and a nurse, with a cost of $0.",
+          "caption": "Cost comparison, Lower Cost"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/campaigns/transcarent-mobile-human-first.webp",
+          "width": 750,
+          "height": 1528,
+          "alt": "Mobile layout of the human-first hero, centered: “Meet your healthcare advocate.” with a full-width Get started button above the checklist image.",
+          "caption": "Mobile, human-first"
+        },
+        {
+          "image": "/media/transcarent/transcarent/campaigns/transcarent-mobile-product-first.webp",
+          "width": 750,
+          "height": 1478,
+          "alt": "Mobile layout of the product-first hero, centered: “Paying too much for healthcare?” above the phone and smiling man.",
+          "caption": "Mobile, product-first"
+        },
+        {
+          "image": "/media/transcarent/transcarent/campaigns/transcarent-mobile-how-it-works.webp",
+          "width": 746,
+          "height": 2178,
+          "alt": "Mobile how-it-works module: three stacked photos numbered 01 to 03 for creating an account, adding family and reaching a doctor, with a Get started button.",
+          "caption": "Mobile, how it works"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Direct mail",
+      "title": "The same logic, on paper",
+      "overview": "For surgery support, each mail piece has one job. The postcard leads with when to call, and the letter explains what the benefit covers. These are proposed designs prepared for review.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 700,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/direct-mail/transcarent-surgery-envelope.webp",
+          "width": 1824,
+          "height": 792,
+          "alt": "Proposed #10 envelope front with placeholders for the employer logo, return address and member address, and the line “Important health information inside.”",
+          "caption": "Envelope, proposed"
+        },
+        {
+          "image": "/media/transcarent/transcarent/direct-mail/transcarent-surgery-letter.webp",
+          "width": 1224,
+          "height": 1584,
+          "alt": "Proposed surgery care letter: Transcarent logo, a notice label, member address and greeting, and a what-you-get list in alternating white and lavender rows for surgeon guidance, nurse support, planning and clear cost information.",
+          "caption": "Letter, proposed"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 700,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/direct-mail/transcarent-surgery-postcard-front.webp",
+          "width": 1566,
+          "height": 810,
+          "alt": "Proposed postcard front: “Facing surgery? Call us first.” beside a photo of a patient talking with a surgeon, a provider card and a member quote, above an indigo band with the phone number and a QR placeholder.",
+          "caption": "Postcard front, proposed"
+        },
+        {
+          "image": "/media/transcarent/transcarent/direct-mail/transcarent-surgery-postcard-back.webp",
+          "width": 1566,
+          "height": 810,
+          "alt": "Proposed postcard back: a violet column of when to call Transcarent beside numbered steps for what happens when you call, a your-cost $0 line and an indigo band with the phone number and logos.",
+          "caption": "Postcard back, proposed"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Campaign design system",
+      "title": "Reusable parts",
+      "overview": "Cost callouts, provider cards, progress steps, product compositions and message modules were built as components, so each email and mailer could be assembled from the same parts.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/system/transcarent-system-cost-and-value.webp",
+          "width": 2400,
+          "height": 2003,
+          "alt": "Cost and value components on lavender: three $0 cost-to-you tags in indigo, outline and coral, two without-versus-with comparison cards, and three care cost tables comparing typical cost with the cost through Transcarent.",
+          "caption": "Cost and value modules"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/system/transcarent-system-people-and-product.webp",
+          "width": 2400,
+          "height": 1659,
+          "alt": "People and product components on lavender: two provider cards, light and dark care team notifications and message bubbles, a vertical how-it-works module and rows of task prompt pills such as call insurance and refill prescription.",
+          "caption": "Provider cards, care team messages, progress and prompts"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 700,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/system/transcarent-system-modules.webp",
+          "width": 2400,
+          "height": 1340,
+          "alt": "Module components on lavender: an email services grid with cards for specialists, talking to a doctor, finding a doctor, Ask Transcarent and expert guidance, beside mailer parts for a scan-to-start QR panel, member data grid and get-started steps.",
+          "caption": "Email and mailer modules"
+        },
+        {
+          "image": "/media/transcarent/transcarent/system/transcarent-progress-photo-steps.webp",
+          "width": 1316,
+          "height": 816,
+          "alt": "Image-led progress module: “How it works” with three photos numbered 01 to 03 and a Set it up before you need it button.",
+          "caption": "Image-led progress steps"
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Closing",
+      "title": "Across channels",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/transcarent/transcarent/presentation/transcarent-across-channels.webp",
+          "width": 2560,
+          "height": 1354,
+          "alt": "The surgery postcard front and back, the surgery letter and a mobile how-it-works email shown together on deep indigo.",
+          "caption": "Postcard, letter and mobile email"
+        }
+      ]
+    }
+  ]
+}
