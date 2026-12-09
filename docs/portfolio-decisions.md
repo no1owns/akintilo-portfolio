@@ -9,6 +9,8 @@ Running log of durable creative/technical decisions for the akintilo-portfolio l
 - **Labels:** explorations are captioned as explorations and the direct mail as proposed. No results or launch claims.
 - **Inventory:** `docs/transcarent-asset-inventory.md` lists every source node, status and exclusion.
 
+**Update (same day):** Ayodeji confirmed the role as Creative Director and that Todd and Transcarent have not cleared the work, so the page is a draft (`published: false`) with no route, card or sitemap entry, and it opens with an "About this work" note saying the designs are in progress and not approved by Transcarent. The note does not replace permission.
+
 **Needs clearance before merge:** every item on the Figma evidence page is unresolved (agency and client permission, AI-assisted images, collaborator credits, official title), plus the "Bart" member quote, institution logos and a lorem ipsum line on the postcard back.
 
 **Decided by:** Ayodeji (brief); implemented by Claude Code.

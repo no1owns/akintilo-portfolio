@@ -1,6 +1,6 @@
 # Transcarent case study: asset inventory
 
-Route: `/transcarent/` · Media: `site/public/media/transcarent/transcarent/` · Figma file `SsDCl1aspNHtMswiHRLxeb` unless noted.
+Route: `/transcarent/` (draft: `published: false` until cleared) · Media: `site/public/media/transcarent/transcarent/` · Figma file `SsDCl1aspNHtMswiHRLxeb` unless noted.
 
 Status key: **Exploration** (concept, not production), **Proposed** (designed for review, not confirmed as approved or shipped), **Component** (reusable part). No item is confirmed as approved, launched or solely authored. The evidence page in the narrative file (`CZZKwr2bNH2VRmjm6BcaAW`, node 1:2) lists every permission as unresolved.
 
@@ -59,4 +59,4 @@ Status key: **Exploration** (concept, not production), **Proposed** (designed fo
 4. AI-assisted concept images cleared for portfolio use, and the provenance of the lifestyle and clinician photography confirmed.
 5. "Bart" member quote and portrait, the surgery postcard photo and the phone number cleared, or the postcard replaced.
 6. Institution logos (Stanford Medicine, Cleveland Clinic, UCLA Health, Johns Hopkins, Northwestern, UT Southwestern, Memorial Sloan Kettering, Temple Health) cleared.
-7. Official contract title confirmed ("Senior Brand Art Director, Contract").
+7. Role confirmed by Ayodeji as Creative Director (2026-12-09).

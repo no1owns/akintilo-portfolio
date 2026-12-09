@@ -3,9 +3,9 @@
   "title": "Making Healthcare Benefits More Human",
   "category": "Communications",
   "order": 26.5,
-  "published": true,
+  "published": false,
   "company": "Transcarent",
-  "role": "Senior Brand Art Director, Contract",
+  "role": "Creative Director",
   "period": "2026",
   "summary": "Creative directions and member communications that make Transcarent’s healthcare benefits feel approachable and easier to use.",
   "overview": "Healthcare benefits can be difficult to understand, particularly when people are unsure what services are available to them or how to access care.\n\nWorking with Pinwheel, I helped develop creative directions and member communications for Transcarent, exploring ways to make its healthcare offerings feel approachable, relevant and easier to navigate.",
@@ -20,6 +20,13 @@
   "relatedSlugs": ["secureframe-brand-system", "lyft"],
   "companyFolder": "transcarent",
   "blocks": [
+    {
+      "type": "text",
+      "title": "About this work",
+      "body": "This case study shows concept explorations and proposed designs from an active engagement. The work is in progress and has not been approved by Transcarent. Designs shown here may differ from what is produced or launched.\n\nTranscarent, partner and institution names, logos and product interfaces belong to their respective owners and appear only to show my design process.",
+      "align": "left",
+      "spacing": "regular"
+    },
     {
       "type": "sectionHeading",
       "eyebrow": "Research and creative exploration",
