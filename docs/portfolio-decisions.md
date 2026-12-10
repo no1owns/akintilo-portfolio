@@ -2,6 +2,19 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-10 (second pass) — AI tools asset handoff applied (for review, not merged)
+
+Applied the "AI Tools Portfolio" handoff package to `ai-assisted-design-systems.json` on branch `claude/ai-tools-assets`, prepared for review without publishing, as the handoff instructs.
+
+- **Replaced with fresh browser captures (1,694px wide, lossless WebP, none upscaled):** component workflow, variants, properties inspector, variant set, Button System Lab, dot-pattern tool, SVG placement, WebP export and motion editor. Captions now follow the handoff manifest, which separates browser recreations, observed public CSS and proposed values.
+- **Revision panels:** the 3,360 x 1,760 PNG exports from native Figma artwork replace my 2x WebP exports. SVG versions stay in the package, not on the site.
+- **Token image:** the readable 2,400px excerpt rendered from the tool's actual JSON replaces the old token screenshot. The optional token-interface capture sits beside the Button System Lab.
+- **Impossible-travel composition:** the handoff identifies it as unrelated to the button tool, so it moved from the Encode step to the Explain step. Its caption no longer claims it applies the button system.
+- **Readable sizes:** the build capture and the inspector each get their own row (up to 847px and 1,100px); the dot tool sits alone at up to 800px; the two asset utilities pair up instead of a row of three; the motion editor shows at up to 1,000px. The tall variants capture still sits beside the variant set, so its detail needs the image viewer.
+- **Creative Brief Generator experiment:** two captures of the live tool with a new demonstration brief ("Portfolio workflow example", client "Demonstration only") were added to its gallery, captioned as a demonstration, not client work.
+- **Removed** the replaced originals and the unused `motion-system-presentation.jpg`. `docs/media-asset-ledger.csv` and `docs/asset-migration-ledger.md` are historical snapshots and still list the old filenames.
+- **Not used:** the SVG and JSON exports and reference slides. They aren't linked from the site, and the live-tool URLs stay out of public calls to action.
+
 ## 2026-12-10 — AI-Assisted Design Workflows as a walkthrough; videos in a row
 
 **Page (`ai-assisted-design-systems.json`).** Rebuilt from the "AI Workflow Design · Version 2" Figma deck as a step-by-step walkthrough of how I use AI: process, then Define, Revise, Build, Extend, Encode, Automate, Explain and Motion, followed by what I tested and corrected, the responsibility split, the outcome and a closing takeaway. Only the AppOmni slides are used; the personal projects in the deck (Brief Generator, Form Studio, a fan game) and the earlier Navan/MongoDB slide are left out by Ayodeji's choice. Title unchanged. Every recreated-demonstration disclaimer is kept; the reconstructed brief is written in first person.

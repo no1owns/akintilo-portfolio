@@ -93,16 +93,16 @@
       "spacing": "regular",
       "images": [
         {
-          "image": "/media/appomni/ai-assisted-design-systems/revision-initial-output.webp",
-          "width": 1680,
-          "height": 880,
+          "image": "/media/appomni/ai-assisted-design-systems/revision-initial-output.png",
+          "width": 3360,
+          "height": 1760,
           "alt": "Initial output: an activity card crowded with a filter breadcrumb, three summary counts, a bar chart, and a row of table column labels",
           "caption": "Initial: too much visible content"
         },
         {
-          "image": "/media/appomni/ai-assisted-design-systems/revision-simplified-output.webp",
-          "width": 1680,
-          "height": 880,
+          "image": "/media/appomni/ai-assisted-design-systems/revision-simplified-output.png",
+          "width": 3360,
+          "height": 1760,
           "alt": "Revised output: the same bar chart under a single heading, \"Focus on the activity pattern\", with the counts, filters, and column labels removed",
           "caption": "Revised: fewer competing elements"
         }
@@ -124,22 +124,36 @@
       "spacing": "regular",
       "images": [
         {
-          "image": "/media/appomni/ai-assisted-design-systems/component-workflow-build.jpg",
-          "width": 1348,
-          "height": 1819,
+          "image": "/media/appomni/ai-assisted-design-systems/component-workflow-build.webp",
+          "width": 1694,
+          "height": 1840,
           "alt": "Recreated \"Component Workflow / Studio\" interface showing a published AppOmni section reconstructed into an editable component, with a properties panel, a proposed component structure, and a generated component specification",
-          "caption": "Recreated component workflow."
-        },
-        {
-          "image": "/media/appomni/ai-assisted-design-systems/component-properties-inspector.jpg",
-          "width": 1348,
-          "height": 926,
-          "alt": "A recreated design-tool inspection view of the same AppOmni feature section, showing its layer structure, nested components, and exposed properties (viewport, theme, layout, card count) in a Design/Prototype panel",
-          "caption": "Recreated browser view of the component's structure and properties."
+          "caption": "Recreated component workflow. Published reference images; proposed component structure.",
+          "maxWidth": 847
         }
       ],
       "singleRow": true,
-      "stackOnPhone": true
+      "stackOnPhone": true,
+      "centerRows": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/component-properties-inspector.webp",
+          "width": 1694,
+          "height": 1101,
+          "alt": "A recreated design-tool inspection view of the same AppOmni feature section, showing its layer structure, nested components, and exposed properties (viewport, theme, layout, card count) in a Design/Prototype panel",
+          "caption": "Browser recreation of component properties, not native Figma.",
+          "maxWidth": 1100
+        }
+      ],
+      "singleRow": true,
+      "stackOnPhone": true,
+      "centerRows": true
     },
     {
       "type": "caseSection",
@@ -155,18 +169,18 @@
       "spacing": "regular",
       "images": [
         {
-          "image": "/media/appomni/ai-assisted-design-systems/component-workflow-variants.jpg",
-          "width": 1348,
-          "height": 2712,
+          "image": "/media/appomni/ai-assisted-design-systems/component-workflow-variants.webp",
+          "width": 1694,
+          "height": 2895,
           "alt": "Recreated \"Create variants\" step showing the same AppOmni feature section recomposed across desktop and mobile, dark and light theme combinations, with icon, label, and content variations",
-          "caption": "Recreated variant step."
+          "caption": "Recreated responsive and theme variants."
         },
         {
-          "image": "/media/appomni/ai-assisted-design-systems/component-variant-set.jpg",
-          "width": 1348,
-          "height": 926,
+          "image": "/media/appomni/ai-assisted-design-systems/component-variant-set.webp",
+          "width": 1694,
+          "height": 1176,
           "alt": "A component-set view in the recreated workflow grouping four variants of the same AppOmni feature section by viewport (desktop/mobile) and theme (dark/light)",
-          "caption": "Recreated variant set, organized for reuse."
+          "caption": "Browser recreation of a component variant set."
         }
       ],
       "singleRow": true,
@@ -186,18 +200,18 @@
       "spacing": "regular",
       "images": [
         {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-button-lab.jpg",
-          "width": 1287,
-          "height": 936,
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-button-lab.webp",
+          "width": 1694,
+          "height": 1797,
           "alt": "Recreated \"Button System Lab\" showing six AppOmni button families (primary, light, dark, and their outline variants) with AA text-contrast ratios for each",
-          "caption": "Recreated Button System Lab."
+          "caption": "Recreated Button System Lab, based on observed public CSS and proposed states. Color contrast alone does not establish WCAG compliance."
         },
         {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-button-tokens.png",
-          "width": 2000,
-          "height": 1460,
-          "alt": "Generated token JSON export from the Button System Lab, showing shared geometry values and primary-button state colors each labeled with an \"Observed CSS\" or \"Observed focus rule\" provenance",
-          "caption": "Exported token JSON."
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-button-token-interface.webp",
+          "width": 1694,
+          "height": 1797,
+          "alt": "Recreated Button System Lab on its Tokens tab: the button family list, a \"Tokens, ready to travel\" panel with the generated JSON, and the primary button's state controls",
+          "caption": "Actual token interface in the recreated Button System Lab."
         }
       ],
       "perRow": 2,
@@ -210,12 +224,12 @@
       "spacing": "regular",
       "images": [
         {
-          "image": "/media/appomni/ai-assisted-design-systems/impossible-travel-composition.webp",
-          "width": 1392,
-          "height": 1064,
-          "alt": "AppOmni product composition of an \"Impossible travel activity detected\" alert: detection logic, a location-activity panel with a map path from San Francisco to Frankfurt, and a summary with guided remediation steps",
-          "caption": "The same system applied to an AppOmni UI composition. Color contrast alone does not establish WCAG compliance.",
-          "maxWidth": 1100
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-button-tokens.png",
+          "width": 2400,
+          "height": 2089,
+          "alt": "Excerpt of the Button System Lab token JSON on navy: shared geometry values, then primary button default, hover and focus colors, each labeled \"Observed CSS\" or \"Observed focus rule\"",
+          "caption": "Actual token JSON excerpt from the recreated Button System Lab. Observed public CSS and proposed states retain provenance.",
+          "maxWidth": 840
         }
       ],
       "singleRow": true,
@@ -235,29 +249,16 @@
       "spacing": "regular",
       "images": [
         {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-dot-pattern.jpg",
-          "width": 1348,
-          "height": 926,
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-dot-pattern.webp",
+          "width": 1694,
+          "height": 1609,
           "alt": "Recreated \"Dot Pattern Studio\" generative tool showing an editable wave-arranged dot field with spacing, radius, and canvas controls, exported as SVG",
-          "caption": "Dot matrix effects"
-        },
-        {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-svg-placement.jpg",
-          "width": 1311,
-          "height": 719,
-          "alt": "Recreated brand-logo placement tool composing four sample SVG marks (Google, Accenture, Cisco, PwC) from a small supplied logo library into a horizontal row",
-          "caption": "Brand logo placement"
-        },
-        {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-webp-export.jpg",
-          "width": 1311,
-          "height": 719,
-          "alt": "A WebP asset-export demo showing one sample PNG reduced from 547.6 KB to 60.3 KB, an 89% size reduction on this single image",
-          "caption": "WebP export"
+          "caption": "Recreated dot-pattern utility with editable vector output.",
+          "maxWidth": 800
         }
       ],
-      "perRow": 3,
-      "stackOnPhone": true
+      "singleRow": true,
+      "centerRows": true
     },
     {
       "type": "gallery",
@@ -276,6 +277,30 @@
       ],
       "singleRow": true,
       "centerRows": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-svg-placement.webp",
+          "width": 1694,
+          "height": 1147,
+          "alt": "Recreated brand-logo placement tool composing four sample SVG marks (Google, Accenture, Cisco, PwC) from a small supplied logo library into a horizontal row",
+          "caption": "Recreated SVG placement utility with a bundled four-logo sample library."
+        },
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-webp-export.webp",
+          "width": 1694,
+          "height": 1132,
+          "alt": "A WebP asset-export demo showing one sample PNG reduced from 547.6 KB to 60.3 KB, an 89% size reduction on this single image",
+          "caption": "Recreated WebP conversion utility. File-size figures describe the one displayed sample."
+        }
+      ],
+      "perRow": 2,
+      "stackOnPhone": true
     },
     {
       "type": "caseSection",
@@ -322,6 +347,24 @@
       "spacing": "regular",
       "images": [
         {
+          "image": "/media/appomni/ai-assisted-design-systems/impossible-travel-composition.webp",
+          "width": 1392,
+          "height": 1064,
+          "alt": "AppOmni product composition of an \"Impossible travel activity detected\" alert: detection logic, a location-activity panel with a map path from San Francisco to Frankfurt, and a summary with guided remediation steps",
+          "caption": "AppOmni product composition: an impossible-travel alert with its detection logic, location activity and guided remediation.",
+          "maxWidth": 1100
+        }
+      ],
+      "singleRow": true,
+      "centerRows": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
           "image": "/media/appomni/ai-assisted-design-systems/storyboard-monitored-services.webp",
           "width": 2000,
           "height": 1115,
@@ -358,12 +401,12 @@
       "spacing": "regular",
       "images": [
         {
-          "image": "/media/appomni/ai-assisted-design-systems/motion-system-editor.jpg",
-          "width": 936,
-          "height": 936,
+          "image": "/media/appomni/ai-assisted-design-systems/motion-system-editor.webp",
+          "width": 1694,
+          "height": 1647,
           "alt": "Recreated \"Motion System / Studio\" interface with sliders for base duration, sequence stagger, travel distance, and easing curve, plus a live replay and exported motion-token JSON",
-          "caption": "Recreated controls. Timing and easing values are proposed, guided by the original animation.",
-          "maxWidth": 936
+          "caption": "Recreated motion editor. Numeric tokens and sample UI are illustrative; timing and easing values are proposed, guided by the original animation.",
+          "maxWidth": 1000
         }
       ],
       "singleRow": true,

@@ -10,5 +10,21 @@
   "coverAlt": "Creative Brief Generator interface showing project, strategy, execution, references, and AI context controls",
   "liveUrl": "https://no1owns.github.io/ForgeHQ/projects/creative-brief-generator/",
   "sourceUrl": "https://github.com/no1owns/ForgeHQ/tree/main/projects/creative-brief-generator",
-  "gallery": []
+  "detailUrl": "/creative-brief-generator",
+  "gallery": [
+    {
+      "image": "/media/lab/creative-brief-generator/creative-brief-generator-interface.webp",
+      "width": 1694,
+      "height": 3067,
+      "alt": "Creative Brief Generator form filled in with a demonstration brief: project \"Portfolio workflow example\", client \"Demonstration only\", audience \"Independent designers managing several client projects\", tone sliders set to Approachable & Grounded, and deliverable options",
+      "caption": "New demonstration brief in the live tool. The \"Portfolio workflow example\" project and its \"Demonstration only\" client are sample inputs, not client work."
+    },
+    {
+      "image": "/media/lab/creative-brief-generator/creative-brief-ai-context-export.webp",
+      "width": 1694,
+      "height": 3132,
+      "alt": "The same demonstration brief after generating: Always maintain and Never guardrails selected, the generated system prompt that carries the audience, key message, tone and guardrails, and the style keywords drawn from it",
+      "caption": "The generated AI context for the demonstration brief: selected guardrails, the system prompt and style keywords, shown as the tool produced them."
+    }
+  ]
 }
