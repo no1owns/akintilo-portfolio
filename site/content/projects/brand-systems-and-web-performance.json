@@ -2,6 +2,9 @@
   "slug": "brand-systems-and-web-performance",
   "title": "Security Brand and Web Systems",
   "category": "Brand Systems",
+  "capabilities": [
+    "Web and Digital Experiences"
+  ],
   "order": 1,
   "published": false,
   "company": "Secureframe / AppOmni",

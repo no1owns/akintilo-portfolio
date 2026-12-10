@@ -4,6 +4,7 @@ import {createServer} from 'vite';
 import {renderToString} from 'react-dom/server';
 import React from 'react';
 import {validateRedirects,redirectPage} from './redirects.mjs';
+import {PATH_ALIASES} from '../src/taxonomy.js';
 const settings=JSON.parse(fs.readFileSync('content/settings.json'));
 const reel=JSON.parse(fs.readFileSync('content/reel.json'));
 const projects=fs.readdirSync('content/projects').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('content/projects/'+f))).filter(p=>p.published);
@@ -11,7 +12,7 @@ const collectionsDir='content/collections';
 const collections=fs.existsSync(collectionsDir)?fs.readdirSync(collectionsDir).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(collectionsDir+'/'+f))).filter(c=>c.published):[];
 const experiments=fs.readdirSync('content/experiments').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('content/experiments/'+f))).filter(e=>e.published);
 const experimentRoutes=experiments.filter(e=>e.detailUrl).map(e=>e.detailUrl.replace(/^\//,''));
-const routes=['','about','resume','contact','experiments','brand-storytelling','partnership-campaigns','technical-storytelling','communications','events-and-environments',...projects.map(p=>p.slug),...collections.map(c=>c.slug),...experimentRoutes];
+const routes=['','about','resume','contact','experiments',...Object.keys(PATH_ALIASES),...projects.map(p=>p.slug),...collections.map(c=>c.slug),...experimentRoutes];
 const unlistedRoutes=['reel'];
 // Each page gets exactly one description below, so the template's site-wide one is removed
 // here (otherwise every page carried two, and search engines tend to read the first). Pages

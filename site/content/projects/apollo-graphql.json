@@ -2,6 +2,9 @@
   "slug": "apollo-graphql",
   "title": "Apollo GraphQL Summit Brand Experience",
   "category": "Events and Environments",
+  "capabilities": [
+    "Brand Systems"
+  ],
   "order": 6,
   "published": true,
   "company": "Apollo GraphQL",

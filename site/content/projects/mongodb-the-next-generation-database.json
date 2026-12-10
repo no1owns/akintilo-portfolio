@@ -2,6 +2,9 @@
   "slug": "mongodb-the-next-generation-database",
   "title": "MongoDB Brand System",
   "category": "Brand Systems",
+  "capabilities": [
+    "Campaigns and Partnerships"
+  ],
   "order": 0.2,
   "published": true,
   "company": "MongoDB",

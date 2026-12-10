@@ -1,7 +1,10 @@
 {
   "slug": "ai-assisted-design-systems",
   "title": "AI-Assisted Design Workflows",
-  "category": "Brand Systems",
+  "category": "Creative Tools and AI",
+  "capabilities": [
+    "Web and Digital Experiences"
+  ],
   "order": 4,
   "published": true,
   "company": "AppOmni",

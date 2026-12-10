@@ -1,7 +1,10 @@
 {
   "slug": "dream-big",
   "title": "Dream Big: MongoDB Launch Experience",
-  "category": "Brand Systems",
+  "category": "Events and Environments",
+  "capabilities": [
+    "Campaigns and Partnerships"
+  ],
   "order": 14,
   "published": true,
   "company": "MongoDB",

@@ -1,7 +1,10 @@
 {
   "slug": "linx-security",
   "title": "Linx AI-Assisted Illustration System",
-  "category": "Brand Systems",
+  "category": "Creative Tools and AI",
+  "capabilities": [
+    "Brand Systems"
+  ],
   "order": 7,
   "published": true,
   "company": "Linx",
