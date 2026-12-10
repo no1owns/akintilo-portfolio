@@ -81,6 +81,18 @@ All of these are new or extended block types in `App.jsx`, with CMS types and pr
 - **Legacy URLs.** Redirects moved from `prerender.mjs` into `content/redirects.json`, built by `scripts/redirects.mjs` and tested. Added `/mongodb-brand-campaign-mission-critical` → `/dream-big#for-giant-ideas` and `/mongodb-ipo-launch` → `/mongodb-ipo-nasdaq-debut`. Blocks take an optional `anchor`. See `docs/legacy-url-map.md`.
 - **Recommendations.** Five LinkedIn recommendations stored verbatim in `content/recommendations.json` (published, per Ayodeji). Rendering comes in batch 2.
 - **Lyft.** The Adobe-hosted internal communications embed is replaced by the local film Ayodeji added (`Lyft - Rider Growth.m4v`, kept as the source), remuxed to `lyft-rider-growth.mp4` with a poster. It is silent and 9 seconds long, so it loops like the site's other short motion pieces. This was the last website dependency on Adobe.
+## 2026-12-10 (second pass) — AI tools asset handoff applied (for review, not merged)
+
+Applied the "AI Tools Portfolio" handoff package to `ai-assisted-design-systems.json` on branch `claude/ai-tools-assets`, prepared for review without publishing, as the handoff instructs.
+
+- **Replaced with fresh browser captures (1,694px wide, lossless WebP, none upscaled):** component workflow, variants, properties inspector, variant set, Button System Lab, dot-pattern tool, SVG placement, WebP export and motion editor. Captions now follow the handoff manifest, which separates browser recreations, observed public CSS and proposed values.
+- **Revision panels:** the 3,360 x 1,760 PNG exports from native Figma artwork replace my 2x WebP exports. SVG versions stay in the package, not on the site.
+- **Token image:** the readable 2,400px excerpt rendered from the tool's actual JSON replaces the old token screenshot. The optional token-interface capture sits beside the Button System Lab.
+- **Impossible-travel composition:** the handoff identifies it as unrelated to the button tool, so it moved from the Encode step to the Explain step. Its caption no longer claims it applies the button system.
+- **Readable sizes:** the build capture and the inspector each get their own row (up to 847px and 1,100px); the dot tool sits alone at up to 800px; the two asset utilities pair up instead of a row of three; the motion editor shows at up to 1,000px. The tall variants capture still sits beside the variant set, so its detail needs the image viewer.
+- **Creative Brief Generator experiment:** two captures of the live tool with a new demonstration brief ("Portfolio workflow example", client "Demonstration only") were added to its gallery, captioned as a demonstration, not client work.
+- **Removed** the replaced originals and the unused `motion-system-presentation.jpg`. `docs/media-asset-ledger.csv` and `docs/asset-migration-ledger.md` are historical snapshots and still list the old filenames.
+- **Not used:** the SVG and JSON exports and reference slides. They aren't linked from the site, and the live-tool URLs stay out of public calls to action.
 
 ## 2026-12-10 — AI-Assisted Design Workflows as a walkthrough; videos in a row
 
