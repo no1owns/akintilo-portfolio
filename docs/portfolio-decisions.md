@@ -2,6 +2,32 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-10 (fifth pass) — Consolidation batch 3: case-study components
+
+All of these are new or extended block types in `App.jsx`, with CMS types and previews in `admin/editor.js`. Layout maths is in `src/presentation.js` and tested. Every component keeps its content in normal page flow; interactive parts are additions, never the only way in.
+
+- **Guide viewer** (DocuSign Brand System).
+  - "Show all N pages" lays every guideline page out in page flow with its label; "Show one page at a time" returns to the tabbed view.
+  - The sheet is now a real button, so it is keyboard-focusable.
+  - Presentation view opens the guide expanded.
+- **Image viewer focus fix.** The Lightbox effect now runs once per opening. Before, inline callbacks re-ran it on every navigation and bounced focus to the trigger. Verified: focus stays in the dialog while stepping and returns on Escape.
+- **Comparison** (`comparison`). First use: Transcarent's human-first and product-first heroes.
+  - Two labelled versions sit side by side at one height and stack on a phone; each opens full size.
+  - Optional `slider` overlays them when both share a shape. It works with the keyboard, side by side is the default, and presentation view always shows side by side.
+  - Not used on Secureframe: its "earlier identity" section holds two before-refresh ads with no like-for-like after version, so a comparison there would mislead.
+- **Campaign ecosystem** (`ecosystem`). An optional lead composition plus labelled channel rows at natural ratios. First use: Transcarent's Email, Email details and Mobile rows.
+- **Presentation sequence** (`presentation`). First use: Meta Connect's seven-slide gallery.
+  - Featured slides show large in page flow; by default that is the first three, or a chosen `featured` list.
+  - The rest appear with "Show all N slides" in a two-up sequence.
+  - Any slide opens the full-screen viewer; the arrow keys step through the whole deck.
+  - Decks of four or fewer show everything.
+- **Editorial composition.** Existing justified options already cover full-width, paired, natural-ratio and detail crops (`fullImage`). Added `featureSide: "right"` for asymmetric feature stacks.
+- **Presentation view.** `?view=present` turns it on and `?view=normal` turns it off; the choice is remembered in this browser.
+  - It hides the main nav and hero animation and shows an "Exit presentation view" link.
+  - Guides and slide decks open expanded. Content and order are unchanged.
+  - The footer has a "Presentation view" link.
+- **Media audit.** `audit:media` now also checks image dimensions inside comparison, ecosystem and presentation blocks.
+
 ## 2026-12-10 (fourth pass) — Consolidation batch 2: homepage experience
 
 - **Hero line field.** Ported from the legacy portfolio's canvas hero (`web-portfolio/portfolio.js`). The pure maths is in `src/heroLineField.js` (tested); the `HeroLineField` component is in `App.jsx`.

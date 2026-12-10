@@ -29,6 +29,14 @@ const CONTENT_SOURCES = [
 function justifiedImagesFromBlocks(data) {
   const out = [];
   (data.blocks || []).forEach((block, blockIndex) => {
+    // Comparison, ecosystem and presentation blocks (2026-12) lay their images out with the
+    // same justified maths, so their dimensions are checked too.
+    if (block.type === 'comparison') (block.items || []).forEach((image, i) => out.push({ image, where: `blocks[${blockIndex}].items[${i}]` }));
+    if (block.type === 'presentation') (block.slides || []).forEach((image, i) => out.push({ image, where: `blocks[${blockIndex}].slides[${i}]` }));
+    if (block.type === 'ecosystem') {
+      if (block.hero) out.push({ image: block.hero, where: `blocks[${blockIndex}].hero` });
+      (block.groups || []).forEach((group, g) => (group.images || []).forEach((image, i) => out.push({ image, where: `blocks[${blockIndex}].groups[${g}].images[${i}]` })));
+    }
     if (block.type !== 'gallery' || (block.layout || 'bento') !== 'justified') return;
     (block.images || []).forEach((image, imageIndex) => {
       out.push({ image, where: `blocks[${blockIndex}].images[${imageIndex}]` });

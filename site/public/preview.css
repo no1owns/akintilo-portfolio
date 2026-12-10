@@ -283,5 +283,51 @@
 /* Six capability filters (2026-12): chips show "&" for "and" and sit a little closer so they
    fit one line at desktop; cards and URLs keep the full category names. */
 .filters{column-gap:22px}
+/* Guide viewer additions (2026-12): the sheet is a real button; "Show all pages" lays every
+   page out in page flow with its label. */
+button.guide-sheet{display:block;width:100%;padding:0;border:0;font:inherit;color:inherit}
+button.guide-sheet:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.guide-sheet img{display:block;width:100%;height:auto}
+.guide-actions{display:inline-flex;gap:22px;align-items:center;flex-wrap:wrap}
+.guide-all{background:none;border:0;border-bottom:1px solid;color:var(--text);margin:0;padding:4px 0;font-size:14px;cursor:pointer}
+.guide-all:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.guide-viewer.guide-all-pages{display:block}
+.guide-all-bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:26px}
+.guide-all-list{list-style:none;margin:0;padding:0;display:grid;gap:56px}
+.guide-all-label{font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-secondary);margin:0 0 12px}
+/* Asymmetric feature stack on the right (2026-12). */
+.feature-stack.feature-right{flex-direction:row-reverse}
+/* Creative comparison (2026-12). */
+.comparison{margin:0}
+.comparison-modes{display:inline-flex;gap:0;margin-bottom:16px;border:1px solid var(--border);border-radius:2px}
+.comparison-modes button{background:none;border:0;padding:8px 14px;font-family:var(--font-mono);font-size:13px;letter-spacing:.02em;color:var(--text-secondary);cursor:pointer}
+.comparison-modes button[aria-pressed="true"]{color:var(--bg);background:var(--text)}
+.comparison-modes button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.comparison-slider{position:relative;width:100%;max-width:1100px;margin:0 auto;overflow:hidden;background:var(--surface)}
+.comparison-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.comparison-over{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.comparison-slider::after{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--text);pointer-events:none}
+.comparison-label{position:absolute;top:12px;padding:4px 8px;background:rgba(11,11,10,.78);font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--text);pointer-events:none}
+.comparison-label.is-left{left:12px}.comparison-label.is-right{right:12px}
+.comparison-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.comparison-slider:has(.comparison-range:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+/* Campaign ecosystem (2026-12). */
+.ecosystem{display:grid;gap:44px}
+.ecosystem-label{margin:0 0 14px}
+/* Presentation sequence (2026-12). */
+.presentation{display:grid;gap:28px}
+.presentation-featured{display:grid;gap:32px;max-width:1200px;width:100%;margin:0 auto}
+.presentation-slide{margin:0}
+.presentation-slide img{display:block;width:100%;height:auto}
+.presentation-toggle{justify-self:start;background:none;border:0;border-bottom:1px solid;color:var(--text);cursor:pointer;margin:0;font:inherit;font-size:15px}
+.presentation-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.presentation-rest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:560px){.presentation-rest{grid-template-columns:1fr}.feature-stack.feature-right{flex-direction:column}}
+/* Presentation view (2026-12): same content and order, quieter chrome for screen sharing. */
+.present-exit{display:none}
+.present-view .present-exit{display:inline-flex;font-family:var(--font-mono);font-size:13px;letter-spacing:.02em;color:var(--text-secondary);border-bottom:1px solid var(--border);padding-bottom:4px}
+.present-view .site-header nav,.present-view .menu-toggle{display:none}
+.present-view .hero-lines{display:none}
+.present-toggle{font-family:var(--font-mono);font-size:14px;color:var(--text-secondary)}
 
 .preview{padding:32px;max-width:1100px;margin:auto}.preview h1{font-size:48px;line-height:1.05}.preview .summary{font-size:23px}.preview p{white-space:pre-line}.preview img{max-width:100%}.preview h2{margin-top:32px}.preview .gallery.layout-bento{display:block;columns:3;column-gap:24px}.preview .gallery.layout-bento figure{break-inside:avoid;margin:0 0 24px}.preview .gallery.layout-bento figure[data-size="wide"]{column-span:all}

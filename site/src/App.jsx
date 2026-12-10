@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef, useLayoutEffect, useId} from 'react';
+import React, {useState, useEffect, useRef, useLayoutEffect, useId, useContext, createContext} from 'react';
 import {flushSync} from 'react-dom';
 import {HiArrowLongRight} from 'react-icons/hi2';
 import settings from '../content/settings.json';
@@ -9,6 +9,7 @@ import {isLongFormPresentation, longFormAriaLabel} from './longform.js';
 import {FIELD, buildField, stepLine} from './heroLineField.js';
 import {CATEGORIES, PATH_ALIASES, normalizeCategory, projectMatches} from './taxonomy.js';
 import recommendationData from '../content/recommendations.json';
+import {comparisonPosition, featuredSlides} from './presentation.js';
 // GA4-ready measurement (2026-11): pushes to the existing GTM dataLayer (container
 // GTM-M57JKC34, loaded site-wide in index.html). Inert on its own -- no network call,
 // no new tag -- until GTM is configured to pick these events up. SSR-safe since
@@ -30,6 +31,11 @@ const recommendations=(recommendationData.recommendations||[]).filter(r=>r.publi
 // The homepage lands on 'Selected' (the curated featured grid, no chip pressed). 'All' is a
 // real filter showing every published project, reachable at /?category=All (2026-12).
 function categoryFromLocation(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');if(aliases[path])return aliases[path];const qp=normalizeCategory(new URLSearchParams(location.search).get('category'));return qp||'Selected';}
+// Presentation view (2026-12): ?view=present turns it on and ?view=normal turns it off; the
+// choice is remembered in this browser, so it is set once for a whole interview. It expands
+// guide viewers and slide sequences and quiets the site chrome; content and order are the same.
+export const PresentContext=createContext(false);
+function readPresentMode(){if(typeof window==='undefined')return false;const v=new URLSearchParams(location.search).get('view');try{if(v==='present')localStorage.setItem('presentView','1');if(v==='normal')localStorage.removeItem('presentView');return localStorage.getItem('presentView')==='1';}catch{return v==='present';}}
 const workURL=(c)=>c==='Selected'?'/':'/?category='+encodeURIComponent(c)+'#work';
 export function safeURL(value){try {const u=new URL(value,location.origin);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}}
 export function mediaURL(value){if(!value)return '';return value.startsWith('/media/')?value:safeURL(value);}
@@ -194,13 +200,17 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
   const zoomedRef = useRef(false);
   useEffect(() => { setZoomed(false); }, [index]);
   useEffect(() => { zoomedRef.current = zoomed; if (zoomed) figureRef.current?.focus(); }, [zoomed]);
+  // Handlers live in a ref (2026-12) so the effect below runs once per opening. Callers pass
+  // inline functions, and re-running it on every render sent focus back to the trigger.
+  const handlers = useRef({onClose, onNavigate});
+  handlers.current = {onClose, onNavigate};
   useEffect(() => {
     closeRef.current?.focus();
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') { onClose(); return; }
+      if (event.key === 'Escape') { handlers.current.onClose(); return; }
       if (zoomedRef.current && event.key.startsWith('Arrow')) return;
-      if (event.key === 'ArrowLeft') { onNavigate(-1); return; }
-      if (event.key === 'ArrowRight') { onNavigate(1); return; }
+      if (event.key === 'ArrowLeft') { handlers.current.onNavigate(-1); return; }
+      if (event.key === 'ArrowRight') { handlers.current.onNavigate(1); return; }
       if (event.key === 'Tab') {
         const focusable = Array.from(dialogRef.current?.querySelectorAll('button') || []);
         if (!focusable.length) return;
@@ -222,7 +232,7 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
       document.body.style.overflow = '';
       restoreFocusRef?.current?.focus();
     };
-  }, [onClose, onNavigate, restoreFocusRef]);
+  }, []);
   const image = images[index];
   const view = viewerImage(image, index + 1, images.length);
   const label = view.label;
@@ -300,7 +310,7 @@ function JustifiedGallery({block}) {
   return (
     <div ref={ref} className="gallery layout-justified">
       {featureStack && (
-        <div className="feature-stack" style={{gap}}>
+        <div className={`feature-stack${block.featureSide==='right'?' feature-right':''}`} style={{gap}}>
           {tile(shown[0], 0, featureStack.featureWidth, featureStack.height)}
           <div className="feature-stack-column" style={{width: featureStack.stackWidth, gap}}>
             {shown.slice(1).map((image, i) => tile(image, i + 1, featureStack.stackWidth, featureStack.stack[i]))}
@@ -405,6 +415,9 @@ function SceneBlock({block, eager = false}) {
 // its own width and height so switching doesn't shift the layout. Nothing advances on its own.
 function GuideViewer({block}) {
   const sheets = block.sheets || [];
+  const present = useContext(PresentContext);
+  const [all, setAll] = useState(present);
+  const [openAt, setOpenAt] = useState(null);
   const [current, setCurrent] = useState(() => Math.min(Math.max(0, Number(block.defaultIndex) || 0), Math.max(0, sheets.length - 1)));
   const [open, setOpen] = useState(false);
   const zoomRef = useRef(null);
@@ -421,6 +434,29 @@ function GuideViewer({block}) {
     select(target, true);
   };
   const viewerSheets = sheets.map((s) => ({...s, caption: s.label, viewerZoom: true, viewerPan: true}));
+  const allToggle = <button type="button" className="guide-all text-link" aria-expanded={all} onClick={() => setAll((a) => !a)}>{all ? 'Show one page at a time' : `Show all ${sheets.length} pages`}</button>;
+  // Show all (2026-12): every page in normal page flow, labelled, for screen sharing and
+  // continuous reading. Presentation view starts here.
+  if (all) return (
+    <figure className="guide-viewer guide-all-pages">
+      <div className="guide-all-bar"><span className="eyebrow">{block.label || 'Guide pages'} · {sheets.length} pages</span>{allToggle}</div>
+      <ol className="guide-all-list">
+        {sheets.map((s, i) => (
+          <li key={i} className="guide-all-item">
+            <p className="guide-all-label">{s.label}</p>
+            <button type="button" className="guide-sheet" aria-label={`View full size: ${s.label}`} onClick={(e) => { zoomRef.current = e.currentTarget; setCurrent(i); setOpenAt(i); }}>
+              <Img src={mediaURL(s.image)} alt={s.alt || ''} width={s.width} height={s.height} loading="lazy" />
+            </button>
+          </li>
+        ))}
+      </ol>
+      {block.caption && <figcaption>{block.caption}</figcaption>}
+      {openAt !== null && (
+        <Lightbox images={viewerSheets} index={openAt} onClose={() => setOpenAt(null)}
+          onNavigate={(dir) => setOpenAt((c) => (c + dir + sheets.length) % sheets.length)} restoreFocusRef={zoomRef} />
+      )}
+    </figure>
+  );
   return (
     <figure className="guide-viewer">
       <div className="guide-tabs" role="tablist" aria-label={block.label || 'Guide pages'} onKeyDown={onKeyDown}>
@@ -430,12 +466,12 @@ function GuideViewer({block}) {
         ))}
       </div>
       <div className="guide-panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${current}`}>
-        <div className="guide-sheet" onClick={() => setOpen(true)}>
+        <button type="button" className="guide-sheet" aria-label={`View full size: ${sheet.label}`} onClick={() => setOpen(true)}>
           <Img key={sheet.image} src={mediaURL(sheet.image)} alt={sheet.alt || ''} width={sheet.width} height={sheet.height} loading="lazy" />
-        </div>
+        </button>
         <div className="guide-meta">
           <span>{sheet.label} · {current + 1} of {sheets.length}</span>
-          <button ref={zoomRef} type="button" className="guide-zoom" onClick={() => setOpen(true)}>View full size</button>
+          <span className="guide-actions"><button ref={zoomRef} type="button" className="guide-zoom" onClick={() => setOpen(true)}>View full size</button>{allToggle}</span>
         </div>
       </div>
       {block.caption && <figcaption>{block.caption}</figcaption>}
@@ -447,6 +483,71 @@ function GuideViewer({block}) {
   );
 }
 
+// Creative comparison (2026-12): two versions side by side at one height (stacked on a
+// phone), each labelled and openable full size. An optional slider overlays them when both
+// share a shape; it is opt-in and the side-by-side view is always one click away.
+function Comparison({block}){
+  const items=(block.items||[]).slice(0,2);
+  const present=useContext(PresentContext);
+  const canSlide=!!block.slider&&items.length===2&&items.every(i=>i.width&&i.height)&&Math.abs(items[0].width/items[0].height-items[1].width/items[1].height)<0.02;
+  const [mode,setMode]=useState('side');
+  const [pos,setPos]=useState(50);
+  const id=useId();
+  if(items.length<2)return null;
+  const side=mode==='side'||!canSlide||present;
+  const gallery={images:items.map(i=>({...i,caption:i.caption?`${i.label}. ${i.caption}`:i.label})),singleRow:true,stackOnPhone:true,stackBelow:block.stackBelow||600};
+  return <figure className="comparison">
+    {canSlide&&!present&&<div className="comparison-modes" role="group" aria-label="Comparison view"><button type="button" aria-pressed={side} onClick={()=>setMode('side')}>Side by side</button><button type="button" aria-pressed={!side} onClick={()=>setMode('slider')}>Slider</button></div>}
+    {side?<JustifiedGallery block={gallery}/>:<div className="comparison-slider" style={{'--pos':pos+'%',aspectRatio:`${items[0].width}/${items[0].height}`}}>
+      <Img className="comparison-under" src={mediaURL(items[1].image)} alt={items[1].alt||''} width={items[1].width} height={items[1].height}/>
+      <Img className="comparison-over" src={mediaURL(items[0].image)} alt={items[0].alt||''} width={items[0].width} height={items[0].height}/>
+      <span className="comparison-label is-left" aria-hidden="true">{items[0].label}</span><span className="comparison-label is-right" aria-hidden="true">{items[1].label}</span>
+      <input className="comparison-range" type="range" min="0" max="100" value={pos} id={id} aria-label={`Reveal ${items[0].label} or ${items[1].label}`} aria-valuetext={`${pos}% ${items[0].label}`} onChange={e=>setPos(comparisonPosition(e.target.value))}/>
+    </div>}
+    {block.caption&&<figcaption>{block.caption}</figcaption>}
+  </figure>;
+}
+// Campaign ecosystem (2026-12): an optional dominant composition, then labelled channel rows
+// (email, mobile, print, ads, product UI...) at natural ratios, each with the image viewer.
+function Ecosystem({block}){
+  return <div className="ecosystem">
+    {block.hero&&<JustifiedGallery block={{images:[block.hero],singleRow:true,centerRows:true}}/>}
+    {(block.groups||[]).map((g,i)=><section className="ecosystem-group" key={i} aria-label={g.label||undefined}>
+      {g.label&&<p className="eyebrow ecosystem-label">{g.label}</p>}
+      <JustifiedGallery block={{images:g.images||[],perRow:g.perRow,singleRow:g.singleRow,stackOnPhone:g.stackOnPhone!==false,centerRows:g.centerRows}}/>
+    </section>)}
+    {block.caption&&<p className="gallery-caption">{block.caption}</p>}
+  </div>;
+}
+// Presentation sequence (2026-12): the strongest slides large in page flow, the rest one
+// click away in a continuous two-up sequence (already open in presentation view). Every
+// slide opens the full-screen viewer, where the arrow keys step through the whole deck.
+function PresentationBlock({block}){
+  const slides=block.slides||[];
+  const present=useContext(PresentContext);
+  const [all,setAll]=useState(present);
+  const [openAt,setOpenAt]=useState(null);
+  const triggerRef=useRef(null);
+  const {featured,rest}=featuredSlides(slides.length,block.featured);
+  if(!slides.length)return null;
+  const viewer=slides.map((s,i)=>({...s,caption:s.caption||`Slide ${i+1} of ${slides.length}`}));
+  const slide=(i,large)=><figure key={i} className={`presentation-slide${large?' is-large':''}`}>
+    <button type="button" className="justified-trigger" aria-label={`View slide ${i+1} of ${slides.length} full screen${slides[i].caption?': '+slides[i].caption:''}`} onClick={e=>{triggerRef.current=e.currentTarget;setOpenAt(i);}}>
+      <Img src={mediaURL(slides[i].image)} alt={slides[i].alt||''} width={slides[i].width} height={slides[i].height} loading="lazy"/>
+    </button>
+    {slides[i].caption&&<figcaption className="justified-caption">{slides[i].caption}</figcaption>}
+  </figure>;
+  return <div className="presentation">
+    {block.video&&<Video block={block.video}/>}
+    <div className="presentation-featured">{featured.map(i=>slide(i,true))}</div>
+    {rest.length>0&&<>
+      <button type="button" className="presentation-toggle text-link" aria-expanded={all} onClick={()=>setAll(a=>!a)}>{all?'Show fewer slides':`Show all ${slides.length} slides`}<Arrow/></button>
+      {all&&<div className="presentation-rest">{rest.map(i=>slide(i,false))}</div>}
+    </>}
+    {block.caption&&<p className="gallery-caption">{block.caption}</p>}
+    {openAt!==null&&<Lightbox images={viewer} index={openAt} onClose={()=>setOpenAt(null)} onNavigate={d=>setOpenAt(c=>(c+d+slides.length)%slides.length)} restoreFocusRef={triggerRef}/>}
+  </div>;
+}
 // Optional still in a video pair (2026-12): an item with `image` instead of `file` shows the
 // still beside the film, with the same title row so both start level, and opens in the viewer.
 function PairImage({item}) {
@@ -477,6 +578,9 @@ export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><di
  {b.type==='split'&&<div className={`split image-${b.side||'left'}`}><Img src={mediaURL(b.image)} alt={b.alt||''} loading="lazy"/><div><h2>{b.title}</h2><Text>{b.body}</Text></div></div>}
  {b.type==='video'&&(b.width==='two-thirds'?<div className="width-two-thirds"><Video block={b}/></div>:<Video block={b}/>)}
  {b.type==='scene'&&<SceneBlock block={b}/>}
+ {b.type==='comparison'&&<Comparison block={b}/>}
+ {b.type==='ecosystem'&&<Ecosystem block={b}/>}
+ {b.type==='presentation'&&<PresentationBlock block={b}/>}
  {b.type==='guide'&&<GuideViewer block={b}/>}
  {b.type==='videoPair'&&<div className="video-pair">{(b.videos||[]).map((v,j)=>v.image?<PairImage key={j} item={v}/>:<Video key={j} block={v}/>)}</div>}
  {/* Videos in a row (2026-12): two or three films side by side instead of one full-width film each. Same items as videoPair, any count; a row of 3 drops to 2 on a tablet and 1 on a phone. */}
@@ -757,4 +861,4 @@ function Reel(){
 // browser's jump to a #section. Scroll to it, and keep it aligned for a few seconds while
 // galleries size themselves, until the visitor starts scrolling.
 function useHashScroll(){useEffect(()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id||typeof ResizeObserver==='undefined')return;const go=()=>document.getElementById(id)?.scrollIntoView({block:'start'});let done=false;const stop=()=>{if(done)return;done=true;ro.disconnect();['wheel','touchstart','keydown'].forEach(t=>window.removeEventListener(t,stop));clearTimeout(timer);};const ro=new ResizeObserver(()=>{if(!done)go();});ro.observe(document.body);['wheel','touchstart','keydown'].forEach(t=>window.addEventListener(t,stop,{passive:true}));const timer=setTimeout(stop,4000);requestAnimationFrame(go);return stop;},[]);}
-export function App(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');const [menu,setMenu]=useState(false);const project=projects.find(p=>p.slug===path);const collection=!project&&collections.find(c=>c.slug===path);const experiment=!project&&!collection&&experiments.find(e=>e.detailUrl==='/'+path);const title=project?.title||collection?.company||experiment?.title||({about:'About',resume:'Experience',contact:'Contact',experiments:'Experiments',reel:reel.title}[path])||'Brand systems. Clearer stories.';useEffect(()=>{document.title=title+' | Ayodeji Akintilo';},[title]);useHashScroll();return <><a className="skip" href="#main">Skip to content</a><div className="shell"><header className="site-header"><a className="wordmark" href="/">{settings.name}</a><button className="menu-toggle" aria-expanded={menu} aria-controls="main-nav" onClick={()=>setMenu(!menu)}>{menu?'Close':'Menu'}</button><nav id="main-nav" className={menu?'open':''} aria-label="Main navigation">{[['Work','/'],['Experiments','/experiments'],['About','/about'],['Experience','/resume'],['Contact','/contact']].map(([name,url])=><a key={url} aria-current={location.pathname===url?'page':undefined} href={url}>{name}</a>)}</nav></header><main id="main">{project?<Project p={project}/>:collection?<Collection c={collection}/>:experiment?<ExperimentDetail e={experiment}/>:path==='about'?<About/>:path==='resume'?<Resume/>:path==='contact'?<Contact/>:path==='experiments'?<ExperimentsPage/>:path==='reel'?<Reel/>:!path||aliases[path]?<Home initial={categoryFromLocation()}/>:<section className="simple-page"><h1>Page not found.</h1><a href="/">Explore the work <Arrow/></a></section>}</main><footer><a href="/">{settings.name}</a><a href="/contact" onClick={()=>track('contact_click',{method:'nav'})}>Get in touch <Arrow/></a></footer></div></>;}
+export function App(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');const [menu,setMenu]=useState(false);const project=projects.find(p=>p.slug===path);const collection=!project&&collections.find(c=>c.slug===path);const experiment=!project&&!collection&&experiments.find(e=>e.detailUrl==='/'+path);const title=project?.title||collection?.company||experiment?.title||({about:'About',resume:'Experience',contact:'Contact',experiments:'Experiments',reel:reel.title}[path])||'Brand systems. Clearer stories.';useEffect(()=>{document.title=title+' | Ayodeji Akintilo';},[title]);useHashScroll();const [present]=useState(readPresentMode);useEffect(()=>{document.documentElement.classList.toggle('present-view',present);},[present]);const viewURL=(v)=>location.pathname+'?view='+v;return <PresentContext.Provider value={present}><a className="skip" href="#main">Skip to content</a><div className="shell"><header className="site-header"><a className="wordmark" href="/">{settings.name}</a><button className="menu-toggle" aria-expanded={menu} aria-controls="main-nav" onClick={()=>setMenu(!menu)}>{menu?'Close':'Menu'}</button>{present&&<a className="present-exit" href={viewURL('normal')}>Exit presentation view</a>}<nav id="main-nav" className={menu?'open':''} aria-label="Main navigation">{[['Work','/'],['Experiments','/experiments'],['About','/about'],['Experience','/resume'],['Contact','/contact']].map(([name,url])=><a key={url} aria-current={location.pathname===url?'page':undefined} href={url}>{name}</a>)}</nav></header><main id="main">{project?<Project p={project}/>:collection?<Collection c={collection}/>:experiment?<ExperimentDetail e={experiment}/>:path==='about'?<About/>:path==='resume'?<Resume/>:path==='contact'?<Contact/>:path==='experiments'?<ExperimentsPage/>:path==='reel'?<Reel/>:!path||aliases[path]?<Home initial={categoryFromLocation()}/>:<section className="simple-page"><h1>Page not found.</h1><a href="/">Explore the work <Arrow/></a></section>}</main><footer><a href="/">{settings.name}</a><a className="present-toggle" href={viewURL(present?'normal':'present')}>{present?'Exit presentation view':'Presentation view'}</a><a href="/contact" onClick={()=>track('contact_click',{method:'nav'})}>Get in touch <Arrow/></a></footer></div></PresentContext.Provider>;}
