@@ -363,14 +363,14 @@
       "pixelRatio": 2,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-ad-300x600.webp",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-display-tower.webp",
           "width": 600,
           "height": 1200,
           "alt": "MongoDB Atlas ad, 300 by 600, on dark gray: the Atlas wordmark, “Officially Hosted MongoDB,” the line “The fast & easy way to try out MongoDB. Deploy a free cluster in minutes” and a Get Started Free button.",
           "caption": ""
         },
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-ad-920x250.webp",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-display-wide.webp",
           "width": 1840,
           "height": 500,
           "alt": "MongoDB Atlas ad, 920 by 250, on dark gray: the Atlas wordmark beside the line “The fast & easy way to try out MongoDB. Deploy a free cluster in minutes” and a Get Started Free button.",
@@ -378,7 +378,7 @@
           "row": 1
         },
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-ad-250x320.webp",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-display-medium.webp",
           "width": 500,
           "height": 640,
           "alt": "MongoDB Atlas ad, 250 by 320, on a light background: a laptop showing a database icon, “Atlas Database as a Service,” the line “Create a fully elastic MongoDB cluster in minutes. Start free.” and a Get Started Free button.",
@@ -386,7 +386,7 @@
           "row": 2
         },
         {
-          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-ad-320x50.webp",
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-display-mobile-strip.webp",
           "width": 640,
           "height": 100,
           "alt": "MongoDB Atlas ad, 320 by 50: “Officially Hosted MongoDB,” the Atlas wordmark and the MongoDB logo in a single strip.",

@@ -15,7 +15,7 @@
   "coverWidth": 1080,
   "coverHeight": 1080,
   "coverMaxWidth": 760,
-  "coverVideo": "/media/navan/tripactions/motion-tripactions-ad-1.mp4",
+  "coverVideo": "/media/navan/tripactions/motion-tripactions-hello-travel.mp4",
   "coverPosition": "center",
   "featured": true,
   "relatedSlugs": ["tripactions-visual-product-ux", "visa"],
@@ -118,8 +118,8 @@
     {
       "type": "video",
       "title": "Bring It On",
-      "file": "/media/navan/tripactions/motion-tripactions-ad-2.mp4",
-      "poster": "/media/navan/tripactions/motion-tripactions-ad-2-poster.webp",
+      "file": "/media/navan/tripactions/motion-tripactions-bring-it-on.mp4",
+      "poster": "/media/navan/tripactions/motion-tripactions-bring-it-on-poster.webp",
       "playback": "controls",
       "width": 1080,
       "height": 1080,
@@ -185,8 +185,8 @@
     {
       "type": "video",
       "title": "Future of Work",
-      "file": "/media/navan/tripactions/motion-tripactions-ad-3.mp4",
-      "poster": "/media/navan/tripactions/motion-tripactions-ad-3-poster.webp",
+      "file": "/media/navan/tripactions/motion-tripactions-future-of-work.mp4",
+      "poster": "/media/navan/tripactions/motion-tripactions-future-of-work-poster.webp",
       "playback": "controls",
       "width": 1080,
       "height": 1080,
@@ -387,7 +387,7 @@
       "centerRows": true,
       "images": [
         {
-          "image": "/media/navan/tripactions/tripactions-liquid-display-970x250.webp",
+          "image": "/media/navan/tripactions/tripactions-liquid-display-wide.webp",
           "width": 1940,
           "height": 500,
           "alt": "Display ad, 970 by 250: the Liquid by TripActions logo, “Fly through expenses. No expense reports. Automated reconciliation.” and the card tearing through a receipt, with a blue arrow panel.",
@@ -406,7 +406,7 @@
       "centerRows": true,
       "images": [
         {
-          "image": "/media/navan/tripactions/tripactions-liquid-display-300x250.webp",
+          "image": "/media/navan/tripactions/tripactions-liquid-display-rectangle.webp",
           "width": 600,
           "height": 500,
           "alt": "Display ad, 300 by 250: the Liquid logo, “Fly through expenses. No expense reports. Automated reconciliation.” and a Learn More button beside a torn receipt.",
@@ -425,7 +425,7 @@
       "centerRows": true,
       "images": [
         {
-          "image": "/media/navan/tripactions/tripactions-liquid-display-300x50.webp",
+          "image": "/media/navan/tripactions/tripactions-liquid-display-mobile-strip.webp",
           "width": 600,
           "height": 100,
           "alt": "Display ad, 300 by 50: the Liquid logo and “Fly through expenses. No expense reports. Automated reconciliation.” with a blue arrow.",
