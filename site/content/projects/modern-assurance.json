@@ -1,0 +1,246 @@
+{
+  "slug": "modern-assurance",
+  "title": "Establishing Presence Online",
+  "category": "Web and Digital Experiences",
+  "capabilities": [
+    "Brand Systems"
+  ],
+  "order": 27,
+  "published": true,
+  "company": "Modern Assurance",
+  "role": "Principal Designer, Secureframe",
+  "summary": "A visual identity and website design for Modern Assurance, a SOC 2 audit firm for tech startups.",
+  "overview": "During my time as Principal Designer at Secureframe, I designed a visual identity and website for Modern Assurance, a SOC 2 audit firm serving tech startups. The work covered a wordmark and symbol, a color palette, social images, and pages for the home page, services, client testimonials and about, at desktop and mobile widths.\n\nThe designs shown here come from the working design files. Some copy is still placeholder text, and the photography is stock imagery.",
+  "outcomes": [],
+  "cover": "/media/secureframe/modern-assurance/modern-assurance-home-hero.webp",
+  "coverAlt": "Modern Assurance home page hero: “Expect more” in white on red, over the outline of the M/A symbol, with a “Work with us” button",
+  "coverPosition": "center",
+  "cardImage": "/media/secureframe/modern-assurance/modern-assurance-social-symbol.webp",
+  "cardImageAlt": "The Modern Assurance M/A symbol in white on a red gradient with outlined letterforms behind it",
+  "featured": false,
+  "relatedSlugs": [
+    "secureframe-brand-system",
+    "secureframe-web",
+    "appomni-web"
+  ],
+  "companyFolder": "secureframe",
+  "collection": "secureframe",
+  "blocks": [
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Identity",
+      "title": "A serif wordmark and a single-line symbol",
+      "overview": "The wordmark is set in a serif. The symbol draws the M and A as one continuous line, and the same strokes return at large scale as a background pattern. Red, navy and a dark teal lead the palette, with newsprint neutrals and an aqua accent.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "separate": true,
+      "perRow": 2,
+      "stackOnPhone": true,
+      "images": [
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-wordmark-light-dark.webp",
+          "width": 2000,
+          "height": 1067,
+          "alt": "Modern Assurance wordmark in white on black and in black on a light background",
+          "caption": "Wordmark, light and dark"
+        },
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-wordmark-navy-red.webp",
+          "width": 2000,
+          "height": 1067,
+          "alt": "Modern Assurance wordmark in navy and in red on a light background",
+          "caption": "Wordmark, navy and red"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "separate": true,
+      "perRow": 2,
+      "stackOnPhone": true,
+      "images": [
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-symbol.webp",
+          "width": 2000,
+          "height": 1067,
+          "alt": "The M/A symbol in white on black, and in red, navy and black on a light background",
+          "caption": "Symbol"
+        },
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-palette.webp",
+          "width": 2000,
+          "height": 1111,
+          "alt": "Color palette: primary red, navy and Poseidon dark teal; secondary paper white, newsprint shade, newsprint tint and aqua",
+          "caption": "Palette"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "separate": true,
+      "perRow": 3,
+      "stackOnPhone": true,
+      "images": [
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-social-pattern.webp",
+          "width": 1600,
+          "height": 836,
+          "alt": "Social image with the outlined M/A pattern on a red gradient",
+          "caption": "Social image, pattern"
+        },
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-social-symbol.webp",
+          "width": 1600,
+          "height": 836,
+          "alt": "Social image with the white M/A symbol on red",
+          "caption": "Social image, symbol"
+        },
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-social-wordmark.webp",
+          "width": 1600,
+          "height": 836,
+          "alt": "Social image with the white Modern Assurance wordmark on red",
+          "caption": "Social image, wordmark"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "separate": true,
+      "singleRow": true,
+      "images": [
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-linkedin-banner.webp",
+          "width": 2256,
+          "height": 382,
+          "alt": "LinkedIn page banner with the outlined M/A pattern on red",
+          "caption": "LinkedIn banner",
+          "reviewedRatio": true
+        }
+      ]
+    },
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Website",
+      "title": "Expect more",
+      "overview": "The site leads with a bold red hero, then alternates newsprint and white sections that pair short benefit statements with photography. Customer quotes sit on red panels, and a navy footer carries the wordmark.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "separate": true,
+      "perRow": 4,
+      "pairBelow": 900,
+      "stackOnPhone": true,
+      "caption": "Full pages. Select any page to view it at full size.",
+      "images": [
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-page-home.webp",
+          "width": 1440,
+          "height": 4518,
+          "alt": "Full Modern Assurance home page design",
+          "caption": "Home",
+          "viewerZoom": true
+        },
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-page-services.webp",
+          "width": 1440,
+          "height": 3936,
+          "alt": "Full services page design with compliance options and service sections",
+          "caption": "Services",
+          "viewerZoom": true
+        },
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-page-testimonials.webp",
+          "width": 1440,
+          "height": 3519,
+          "alt": "Full client testimonials page design with long-form customer stories",
+          "caption": "Testimonials",
+          "viewerZoom": true
+        },
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-page-about.webp",
+          "width": 1440,
+          "height": 4011,
+          "alt": "Full about page design with team photography, statistics and client testimonials",
+          "caption": "About",
+          "viewerZoom": true
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "separate": true,
+      "singleRow": true,
+      "stackBelow": 700,
+      "images": [
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-home-story.webp",
+          "width": 2000,
+          "height": 1325,
+          "alt": "Home page section “Tell your unique story” with two benefit points and a portrait photograph",
+          "caption": "Benefit section"
+        },
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-home-customer.webp",
+          "width": 2000,
+          "height": 944,
+          "alt": "Home page customer quote on a red panel beside a photograph of two people meeting in an office",
+          "caption": "Customer quote"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "separate": true,
+      "perRow": 3,
+      "stackOnPhone": true,
+      "images": [
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-mobile-home.webp",
+          "width": 750,
+          "height": 1624,
+          "alt": "Mobile home page: “Expect more” on red with Start Now and Contact Sales buttons",
+          "caption": "Mobile home"
+        },
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-mobile-about.webp",
+          "width": 750,
+          "height": 1624,
+          "alt": "Mobile about page: a team photograph above “The professionals you want to work with” on red",
+          "caption": "Mobile about"
+        },
+        {
+          "image": "/media/secureframe/modern-assurance/modern-assurance-mobile-story.webp",
+          "width": 750,
+          "height": 1624,
+          "alt": "Mobile home page section “Tell your unique story” with a portrait photograph",
+          "caption": "Mobile benefit section"
+        }
+      ]
+    }
+  ]
+}

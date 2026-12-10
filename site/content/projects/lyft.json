@@ -1,7 +1,10 @@
 {
   "slug": "lyft",
   "title": "Lyft Business Launch and Internal Communications",
-  "category": "Communications",
+  "category": "Campaigns and Partnerships",
+  "capabilities": [
+    "Presentations and Storytelling"
+  ],
   "order": 26,
   "published": true,
   "company": "Lyft Business",
@@ -96,7 +99,10 @@
     {
       "type": "video",
       "title": "Motion Design for Internal Communications",
-      "url": "https://www-ccv.adobe.io/v1/player/ccv/SMIcP4zAIjK/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
+      "file": "/media/lyft/lyft-rider-growth.mp4",
+      "poster": "/media/lyft/lyft-rider-growth-poster.webp",
+      "width": 1920,
+      "height": 1080,
       "spacing": "regular"
     }
   ],

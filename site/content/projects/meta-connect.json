@@ -1,7 +1,10 @@
 {
   "slug": "meta-connect",
   "title": "Meta Connect 2025 Developer Keynote",
-  "category": "Brand Systems",
+  "category": "Presentations and Storytelling",
+  "capabilities": [
+    "Events and Environments"
+  ],
   "order": 0,
   "published": true,
   "company": "Meta",
@@ -83,11 +86,9 @@
       "spacing": "generous"
     },
     {
-      "type": "gallery",
-      "layout": "justified",
-      "title": "",
+      "type": "presentation",
       "spacing": "regular",
-      "images": [
+      "slides": [
         {
           "image": "/media/meta-connect/meta-connect-07.webp",
           "width": 1920,

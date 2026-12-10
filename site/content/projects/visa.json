@@ -1,7 +1,7 @@
 {
   "slug": "visa",
   "title": "TripActions x Visa Partnership Campaign",
-  "category": "Partnerships",
+  "category": "Campaigns and Partnerships",
   "order": 17,
   "published": true,
   "company": "TripActions / Visa",
@@ -100,7 +100,7 @@
   "cover": "/media/navan/visa/80949dacdef53d3c.webp",
   "coverAlt": "Global Partnership Campaigns project collage",
   "coverPosition": "center",
-  "featured": false,
+  "featured": true,
   "companyFolder": "navan",
   "collection": "navan"
 }

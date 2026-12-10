@@ -1,7 +1,10 @@
 {
   "slug": "dream-big",
   "title": "Dream Big: MongoDB Launch Experience",
-  "category": "Brand Systems",
+  "category": "Events and Environments",
+  "capabilities": [
+    "Campaigns and Partnerships"
+  ],
   "order": 14,
   "published": true,
   "company": "MongoDB",
@@ -119,7 +122,8 @@
       "type": "sectionHeading",
       "title": "For Giant Ideas",
       "overview": "The photographs pick up on everyday moments, from a team gathered around a laptop to someone riding the train. Look closely and you’ll see lines of code in the windows and walls.",
-      "spacing": "generous"
+      "spacing": "generous",
+      "anchor": "for-giant-ideas"
     },
     {
       "type": "gallery",

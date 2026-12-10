@@ -116,5 +116,11 @@
   "cover": "/media/docusign/event-brand-experiential/4ca3581d39bc1daa.webp",
   "coverAlt": "DocuSign Momentum '15 conference website homepage shown on a laptop, headlined \"The Future of Business Is Digital\"",
   "coverPosition": "center",
-  "featured": false
+  "featured": false,
+  "relatedSlugs": [
+    "docusign-brand-system",
+    "docusign-enterprise-campaign",
+    "microsoft-docusign",
+    "docusign-for-evernote"
+  ]
 }

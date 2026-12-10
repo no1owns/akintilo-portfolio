@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef, useLayoutEffect, useId} from 'react';
+import React, {useState, useEffect, useRef, useLayoutEffect, useId, useContext, createContext} from 'react';
 import {flushSync} from 'react-dom';
 import {HiArrowLongRight} from 'react-icons/hi2';
 import settings from '../content/settings.json';
@@ -6,6 +6,11 @@ import reel from '../content/reel.json';
 import {bentoShapeFor} from './bento.js';
 import {justifiedTargetHeight, computeJustifiedRows, computeFeatureStack} from './justified.js';
 import {isLongFormPresentation, longFormAriaLabel} from './longform.js';
+import {FIELD, buildField, stepLine} from './heroLineField.js';
+import {CATEGORIES, PATH_ALIASES, normalizeCategory, projectMatches} from './taxonomy.js';
+import recommendationData from '../content/recommendations.json';
+import {comparisonPosition, featuredSlides} from './presentation.js';
+import {nextProject, isCurrentPath} from './navigation.js';
 // GA4-ready measurement (2026-11): pushes to the existing GTM dataLayer (container
 // GTM-M57JKC34, loaded site-wide in index.html). Inert on its own -- no network call,
 // no new tag -- until GTM is configured to pick these events up. SSR-safe since
@@ -21,11 +26,17 @@ const experimentFiles=import.meta.glob('../content/experiments/*.json',{eager:tr
 const experiments=Object.values(experimentFiles).filter(e=>e.published).sort((a,b)=>a.order-b.order);
 const collectionFiles=import.meta.glob('../content/collections/*.json',{eager:true,import:'default'});
 const collections=Object.values(collectionFiles).filter(c=>c.published).sort((a,b)=>(a.order||0)-(b.order||0));
-const cats=['All','Brand Systems','Partnerships','Technical Storytelling','Communications','Events and Environments'];
-const aliases={'brand-storytelling':'Brand Systems','partnership-campaigns':'Partnerships','technical-storytelling':'Technical Storytelling','communications':'Communications','events-and-environments':'Events and Environments'};
+const cats=['All',...CATEGORIES];
+const aliases=PATH_ALIASES;
+const recommendations=(recommendationData.recommendations||[]).filter(r=>r.published);
 // The homepage lands on 'Selected' (the curated featured grid, no chip pressed). 'All' is a
 // real filter showing every published project, reachable at /?category=All (2026-12).
-function categoryFromLocation(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');if(aliases[path])return aliases[path];const qp=new URLSearchParams(location.search).get('category');return cats.includes(qp)?qp:'Selected';}
+function categoryFromLocation(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');if(aliases[path])return aliases[path];const qp=normalizeCategory(new URLSearchParams(location.search).get('category'));return qp||'Selected';}
+// Presentation view (2026-12): ?view=present turns it on and ?view=normal turns it off; the
+// choice is remembered in this browser, so it is set once for a whole interview. It expands
+// guide viewers and slide sequences and quiets the site chrome; content and order are the same.
+export const PresentContext=createContext(false);
+function readPresentMode(){if(typeof window==='undefined')return false;const v=new URLSearchParams(location.search).get('view');try{if(v==='present')localStorage.setItem('presentView','1');if(v==='normal')localStorage.removeItem('presentView');return localStorage.getItem('presentView')==='1';}catch{return v==='present';}}
 const workURL=(c)=>c==='Selected'?'/':'/?category='+encodeURIComponent(c)+'#work';
 export function safeURL(value){try {const u=new URL(value,location.origin);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}}
 export function mediaURL(value){if(!value)return '';return value.startsWith('/media/')?value:safeURL(value);}
@@ -190,13 +201,17 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
   const zoomedRef = useRef(false);
   useEffect(() => { setZoomed(false); }, [index]);
   useEffect(() => { zoomedRef.current = zoomed; if (zoomed) figureRef.current?.focus(); }, [zoomed]);
+  // Handlers live in a ref (2026-12) so the effect below runs once per opening. Callers pass
+  // inline functions, and re-running it on every render sent focus back to the trigger.
+  const handlers = useRef({onClose, onNavigate});
+  handlers.current = {onClose, onNavigate};
   useEffect(() => {
     closeRef.current?.focus();
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') { onClose(); return; }
+      if (event.key === 'Escape') { handlers.current.onClose(); return; }
       if (zoomedRef.current && event.key.startsWith('Arrow')) return;
-      if (event.key === 'ArrowLeft') { onNavigate(-1); return; }
-      if (event.key === 'ArrowRight') { onNavigate(1); return; }
+      if (event.key === 'ArrowLeft') { handlers.current.onNavigate(-1); return; }
+      if (event.key === 'ArrowRight') { handlers.current.onNavigate(1); return; }
       if (event.key === 'Tab') {
         const focusable = Array.from(dialogRef.current?.querySelectorAll('button') || []);
         if (!focusable.length) return;
@@ -218,7 +233,7 @@ function Lightbox({images, index, onClose, onNavigate, restoreFocusRef}) {
       document.body.style.overflow = '';
       restoreFocusRef?.current?.focus();
     };
-  }, [onClose, onNavigate, restoreFocusRef]);
+  }, []);
   const image = images[index];
   const view = viewerImage(image, index + 1, images.length);
   const label = view.label;
@@ -296,7 +311,7 @@ function JustifiedGallery({block}) {
   return (
     <div ref={ref} className="gallery layout-justified">
       {featureStack && (
-        <div className="feature-stack" style={{gap}}>
+        <div className={`feature-stack${block.featureSide==='right'?' feature-right':''}`} style={{gap}}>
           {tile(shown[0], 0, featureStack.featureWidth, featureStack.height)}
           <div className="feature-stack-column" style={{width: featureStack.stackWidth, gap}}>
             {shown.slice(1).map((image, i) => tile(image, i + 1, featureStack.stackWidth, featureStack.stack[i]))}
@@ -401,6 +416,9 @@ function SceneBlock({block, eager = false}) {
 // its own width and height so switching doesn't shift the layout. Nothing advances on its own.
 function GuideViewer({block}) {
   const sheets = block.sheets || [];
+  const present = useContext(PresentContext);
+  const [all, setAll] = useState(present);
+  const [openAt, setOpenAt] = useState(null);
   const [current, setCurrent] = useState(() => Math.min(Math.max(0, Number(block.defaultIndex) || 0), Math.max(0, sheets.length - 1)));
   const [open, setOpen] = useState(false);
   const zoomRef = useRef(null);
@@ -417,6 +435,29 @@ function GuideViewer({block}) {
     select(target, true);
   };
   const viewerSheets = sheets.map((s) => ({...s, caption: s.label, viewerZoom: true, viewerPan: true}));
+  const allToggle = <button type="button" className="guide-all text-link" aria-expanded={all} onClick={() => setAll((a) => !a)}>{all ? 'Show one page at a time' : `Show all ${sheets.length} pages`}</button>;
+  // Show all (2026-12): every page in normal page flow, labelled, for screen sharing and
+  // continuous reading. Presentation view starts here.
+  if (all) return (
+    <figure className="guide-viewer guide-all-pages">
+      <div className="guide-all-bar"><span className="eyebrow">{block.label || 'Guide pages'} · {sheets.length} pages</span>{allToggle}</div>
+      <ol className="guide-all-list">
+        {sheets.map((s, i) => (
+          <li key={i} className="guide-all-item">
+            <p className="guide-all-label">{s.label}</p>
+            <button type="button" className="guide-sheet" aria-label={`View full size: ${s.label}`} onClick={(e) => { zoomRef.current = e.currentTarget; setCurrent(i); setOpenAt(i); }}>
+              <Img src={mediaURL(s.image)} alt={s.alt || ''} width={s.width} height={s.height} loading="lazy" />
+            </button>
+          </li>
+        ))}
+      </ol>
+      {block.caption && <figcaption>{block.caption}</figcaption>}
+      {openAt !== null && (
+        <Lightbox images={viewerSheets} index={openAt} onClose={() => setOpenAt(null)}
+          onNavigate={(dir) => setOpenAt((c) => (c + dir + sheets.length) % sheets.length)} restoreFocusRef={zoomRef} />
+      )}
+    </figure>
+  );
   return (
     <figure className="guide-viewer">
       <div className="guide-tabs" role="tablist" aria-label={block.label || 'Guide pages'} onKeyDown={onKeyDown}>
@@ -426,12 +467,12 @@ function GuideViewer({block}) {
         ))}
       </div>
       <div className="guide-panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${current}`}>
-        <div className="guide-sheet" onClick={() => setOpen(true)}>
+        <button type="button" className="guide-sheet" aria-label={`View full size: ${sheet.label}`} onClick={() => setOpen(true)}>
           <Img key={sheet.image} src={mediaURL(sheet.image)} alt={sheet.alt || ''} width={sheet.width} height={sheet.height} loading="lazy" />
-        </div>
+        </button>
         <div className="guide-meta">
           <span>{sheet.label} · {current + 1} of {sheets.length}</span>
-          <button ref={zoomRef} type="button" className="guide-zoom" onClick={() => setOpen(true)}>View full size</button>
+          <span className="guide-actions"><button ref={zoomRef} type="button" className="guide-zoom" onClick={() => setOpen(true)}>View full size</button>{allToggle}</span>
         </div>
       </div>
       {block.caption && <figcaption>{block.caption}</figcaption>}
@@ -443,6 +484,71 @@ function GuideViewer({block}) {
   );
 }
 
+// Creative comparison (2026-12): two versions side by side at one height (stacked on a
+// phone), each labelled and openable full size. An optional slider overlays them when both
+// share a shape; it is opt-in and the side-by-side view is always one click away.
+function Comparison({block}){
+  const items=(block.items||[]).slice(0,2);
+  const present=useContext(PresentContext);
+  const canSlide=!!block.slider&&items.length===2&&items.every(i=>i.width&&i.height)&&Math.abs(items[0].width/items[0].height-items[1].width/items[1].height)<0.02;
+  const [mode,setMode]=useState('side');
+  const [pos,setPos]=useState(50);
+  const id=useId();
+  if(items.length<2)return null;
+  const side=mode==='side'||!canSlide||present;
+  const gallery={images:items.map(i=>({...i,caption:i.caption?`${i.label}. ${i.caption}`:i.label})),singleRow:true,stackOnPhone:true,stackBelow:block.stackBelow||600};
+  return <figure className="comparison">
+    {canSlide&&!present&&<div className="comparison-modes" role="group" aria-label="Comparison view"><button type="button" aria-pressed={side} onClick={()=>setMode('side')}>Side by side</button><button type="button" aria-pressed={!side} onClick={()=>setMode('slider')}>Slider</button></div>}
+    {side?<JustifiedGallery block={gallery}/>:<div className="comparison-slider" style={{'--pos':pos+'%',aspectRatio:`${items[0].width}/${items[0].height}`}}>
+      <Img className="comparison-under" src={mediaURL(items[1].image)} alt={items[1].alt||''} width={items[1].width} height={items[1].height}/>
+      <Img className="comparison-over" src={mediaURL(items[0].image)} alt={items[0].alt||''} width={items[0].width} height={items[0].height}/>
+      <span className="comparison-label is-left" aria-hidden="true">{items[0].label}</span><span className="comparison-label is-right" aria-hidden="true">{items[1].label}</span>
+      <input className="comparison-range" type="range" min="0" max="100" value={pos} id={id} aria-label={`Reveal ${items[0].label} or ${items[1].label}`} aria-valuetext={`${pos}% ${items[0].label}`} onChange={e=>setPos(comparisonPosition(e.target.value))}/>
+    </div>}
+    {block.caption&&<figcaption>{block.caption}</figcaption>}
+  </figure>;
+}
+// Campaign ecosystem (2026-12): an optional dominant composition, then labelled channel rows
+// (email, mobile, print, ads, product UI...) at natural ratios, each with the image viewer.
+function Ecosystem({block}){
+  return <div className="ecosystem">
+    {block.hero&&<JustifiedGallery block={{images:[block.hero],singleRow:true,centerRows:true}}/>}
+    {(block.groups||[]).map((g,i)=><section className="ecosystem-group" key={i} aria-label={g.label||undefined}>
+      {g.label&&<p className="eyebrow ecosystem-label">{g.label}</p>}
+      <JustifiedGallery block={{images:g.images||[],perRow:g.perRow,singleRow:g.singleRow,stackOnPhone:g.stackOnPhone!==false,centerRows:g.centerRows}}/>
+    </section>)}
+    {block.caption&&<p className="gallery-caption">{block.caption}</p>}
+  </div>;
+}
+// Presentation sequence (2026-12): the strongest slides large in page flow, the rest one
+// click away in a continuous two-up sequence (already open in presentation view). Every
+// slide opens the full-screen viewer, where the arrow keys step through the whole deck.
+function PresentationBlock({block}){
+  const slides=block.slides||[];
+  const present=useContext(PresentContext);
+  const [all,setAll]=useState(present);
+  const [openAt,setOpenAt]=useState(null);
+  const triggerRef=useRef(null);
+  const {featured,rest}=featuredSlides(slides.length,block.featured);
+  if(!slides.length)return null;
+  const viewer=slides.map((s,i)=>({...s,caption:s.caption||`Slide ${i+1} of ${slides.length}`}));
+  const slide=(i,large)=><figure key={i} className={`presentation-slide${large?' is-large':''}`}>
+    <button type="button" className="justified-trigger" aria-label={`View slide ${i+1} of ${slides.length} full screen${slides[i].caption?': '+slides[i].caption:''}`} onClick={e=>{triggerRef.current=e.currentTarget;setOpenAt(i);}}>
+      <Img src={mediaURL(slides[i].image)} alt={slides[i].alt||''} width={slides[i].width} height={slides[i].height} loading="lazy"/>
+    </button>
+    {slides[i].caption&&<figcaption className="justified-caption">{slides[i].caption}</figcaption>}
+  </figure>;
+  return <div className="presentation">
+    {block.video&&<Video block={block.video}/>}
+    <div className="presentation-featured">{featured.map(i=>slide(i,true))}</div>
+    {rest.length>0&&<>
+      <button type="button" className="presentation-toggle text-link" aria-expanded={all} onClick={()=>setAll(a=>!a)}>{all?'Show fewer slides':`Show all ${slides.length} slides`}<Arrow/></button>
+      {all&&<div className="presentation-rest">{rest.map(i=>slide(i,false))}</div>}
+    </>}
+    {block.caption&&<p className="gallery-caption">{block.caption}</p>}
+    {openAt!==null&&<Lightbox images={viewer} index={openAt} onClose={()=>setOpenAt(null)} onNavigate={d=>setOpenAt(c=>(c+d+slides.length)%slides.length)} restoreFocusRef={triggerRef}/>}
+  </div>;
+}
 // Optional still in a video pair (2026-12): an item with `image` instead of `file` shows the
 // still beside the film, with the same title row so both start level, and opens in the viewer.
 function PairImage({item}) {
@@ -461,7 +567,8 @@ function PairImage({item}) {
 }
 
 function groupGalleries(blocks){return blocks.reduce((result,block)=>{const previous=result[result.length-1];const layout=block.layout||'bento';const previousLayout=previous?.layout||'bento';if(block.type==='gallery'&&previous?.type==='gallery'&&layout===previousLayout&&!block.title&&!previous.title&&!block.separate&&!block.singleRow&&!previous.singleRow){previous.images=[...(previous.images||[]),...(block.images||[])];return result;}result.push({...block,images:block.images?[...block.images]:block.images});return result;},[]);}
-export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><div key={i} className={`block space-${b.spacing||'regular'} type-${b.type}`}>
+// Optional anchor (2026-12): a block with `anchor` gets that id, so a link or a legacy redirect can land on a section.
+export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><div key={i} id={b.anchor||undefined} className={`block space-${b.spacing||'regular'} type-${b.type}`}>
  {b.type==='sectionHeading'&&<>{b.eyebrow&&<p className="eyebrow section-eyebrow">{b.eyebrow}</p>}<h2 className="project-section-heading">{b.title}</h2>{b.overview&&<div className="text-block section-overview"><Text>{b.overview}</Text></div>}{b.linkHref&&b.linkLabel&&<div className="text-block section-link"><a className="text-link" href={b.linkHref}>{b.linkLabel} <Arrow/></a></div>}</>}
  {b.type==='text'&&<div className={`text-block align-${b.align||'left'}`}>{b.title&&<h2>{b.title}</h2>}<Text>{b.body}</Text></div>}
  {b.type==='image'&&(isLongFormPresentation(b.width)
@@ -472,6 +579,9 @@ export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><di
  {b.type==='split'&&<div className={`split image-${b.side||'left'}`}><Img src={mediaURL(b.image)} alt={b.alt||''} loading="lazy"/><div><h2>{b.title}</h2><Text>{b.body}</Text></div></div>}
  {b.type==='video'&&(b.width==='two-thirds'?<div className="width-two-thirds"><Video block={b}/></div>:<Video block={b}/>)}
  {b.type==='scene'&&<SceneBlock block={b}/>}
+ {b.type==='comparison'&&<Comparison block={b}/>}
+ {b.type==='ecosystem'&&<Ecosystem block={b}/>}
+ {b.type==='presentation'&&<PresentationBlock block={b}/>}
  {b.type==='guide'&&<GuideViewer block={b}/>}
  {b.type==='videoPair'&&<div className="video-pair">{(b.videos||[]).map((v,j)=>v.image?<PairImage key={j} item={v}/>:<Video key={j} block={v}/>)}</div>}
  {/* Videos in a row (2026-12): two or three films side by side instead of one full-width film each. Same items as videoPair, any count; a row of 3 drops to 2 on a tablet and 1 on a phone. */}
@@ -574,7 +684,7 @@ function ExperimentCard({e}){
   return <article className="experiment-card">
     <div className="experiment-visual">{e.cover?<Img src={mediaURL(e.cover)} alt={e.coverAlt||e.title} style={{objectPosition:e.coverPosition||'center'}}/>:<span className="experiment-format" aria-hidden="true">{e.format}</span>}</div>
     <div className="experiment-body">
-      {e.cover&&<span className="experiment-format">{e.format}</span>}
+      {e.cover&&<span className="experiment-format">{e.format}{e.status&&<span className="experiment-status"> · {e.status}</span>}</span>}
       <h3>{e.title}</h3>
       <p>{e.summary}</p>
       {e.gallery?.length>0&&<div className="experiment-gallery">{e.gallery.slice(0,4).map((im,i)=><Img key={i} src={mediaURL(im.image)} alt={im.alt||''} loading="lazy"/>)}</div>}
@@ -598,7 +708,61 @@ function ExperimentsPage(){
       : <p className="work-empty-hint">More experiments coming soon.</p>}
   </>;
 }
-function ExperimentDetail({e}){return <><header className="project-intro"><a className="eyebrow" href="/experiments">Experiments <Arrow/></a><h1>{e.title}</h1><p className="summary">{e.summary}</p>{e.format&&<dl><div><dt>Format</dt><dd>{e.format}</dd></div></dl>}</header>{e.cover&&<figure className="project-hero"><Img src={mediaURL(e.cover)} alt={e.coverAlt||e.title} loading="eager" style={{objectPosition:e.coverPosition||'center'}}/></figure>}<section className="overview"><h2>About this experiment</h2><div><Text>{e.overview}</Text></div></section>{e.gallery?.length>0&&<Blocks blocks={[{type:'gallery',title:'',columns:'2',spacing:'regular',layout:'justified',perRow:2,stackOnPhone:true,images:e.gallery.map(im=>({...im}))}]}/>}{(e.liveUrl||e.sourceUrl)&&<a className="text-link" href={safeURL(e.liveUrl||e.sourceUrl)} target="_blank" rel="noreferrer">{e.liveUrl?'Visit live project':'View source'} <Arrow/></a>}</>;}
+function ExperimentDetail({e}){return <><header className="project-intro"><a className="eyebrow" href="/experiments">Experiments <Arrow/></a><h1>{e.title}</h1><p className="summary">{e.summary}</p>{(e.format||e.status)&&<dl>{e.format&&<div><dt>Format</dt><dd>{e.format}</dd></div>}{e.status&&<div><dt>Status</dt><dd>{e.status}</dd></div>}</dl>}</header>{e.cover&&<figure className="project-hero"><Img src={mediaURL(e.cover)} alt={e.coverAlt||e.title} loading="eager" style={{objectPosition:e.coverPosition||'center'}}/></figure>}<section className="overview"><h2>About this experiment</h2><div><Text>{e.overview}</Text></div></section>{e.gallery?.length>0&&<Blocks blocks={[{type:'gallery',title:'',columns:'2',spacing:'regular',layout:'justified',perRow:2,stackOnPhone:true,images:e.gallery.map(im=>({...im}))}]}/>}{(e.liveUrl||e.sourceUrl)&&<a className="text-link" href={safeURL(e.liveUrl||e.sourceUrl)} target="_blank" rel="noreferrer">{e.liveUrl?'Visit live project':'View source'} <Arrow/></a>}</>;}
+// Hero line field (2026-12): a quiet canvas of short strokes behind the hero, adapted from
+// the legacy portfolio. Decorative only (aria-hidden, pointer-events:none), so text selection
+// and links behave normally. It draws a single static frame under reduced motion and on
+// touch-sized screens, animates only while the pointer moves or lines are still settling,
+// and pauses when the hero is off screen or the tab is hidden. Maths: heroLineField.js.
+function HeroLineField(){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const canvas=ref.current;const hero=canvas&&canvas.parentElement;
+    const ctx=canvas&&canvas.getContext&&canvas.getContext('2d');
+    if(!hero||!ctx)return;
+    const still=prefersReducedMotion()||window.matchMedia('(pointer: coarse)').matches||window.innerWidth<=560;
+    let lines=[],w=0,h=0,raf=0,onScreen=true,pointer=null;
+    const draw=()=>{
+      ctx.clearRect(0,0,w,h);ctx.lineWidth=1;let moving=false;const half=FIELD.length/2;
+      for(const l of lines){
+        const {alpha,emphasis,moving:m}=stepLine(l,pointer);if(m)moving=true;
+        // Ivory at rest, warming toward the accent near the pointer.
+        const r=Math.round(242-11*emphasis),g=Math.round(239-58*emphasis),b=Math.round(232-142*emphasis);
+        ctx.strokeStyle=`rgba(${r},${g},${b},${alpha})`;
+        const c=Math.cos(l.angle)*half,s=Math.sin(l.angle)*half;
+        ctx.beginPath();ctx.moveTo(l.x-c,l.y-s);ctx.lineTo(l.x+c,l.y+s);ctx.stroke();
+      }
+      return moving;
+    };
+    const loop=()=>{raf=0;if(draw()&&onScreen&&!document.hidden)raf=requestAnimationFrame(loop);};
+    const kick=()=>{if(!raf&&onScreen&&!document.hidden)raf=requestAnimationFrame(loop);};
+    const resize=()=>{
+      const dpr=Math.min(window.devicePixelRatio||1,2);w=hero.clientWidth;h=hero.clientHeight;
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+      lines=buildField(w,h,{spacing:still?FIELD.mobileSpacing:FIELD.spacing});draw();
+    };
+    const onMove=e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top};kick();};
+    const onLeave=()=>{pointer=null;kick();};
+    const onVisibility=()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else kick();};
+    const ro=new ResizeObserver(resize);ro.observe(hero);resize();
+    const io=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;if(!onScreen){cancelAnimationFrame(raf);raf=0;}else kick();});io.observe(hero);
+    if(!still){hero.addEventListener('pointermove',onMove,{passive:true});hero.addEventListener('pointerleave',onLeave);}
+    document.addEventListener('visibilitychange',onVisibility);
+    return()=>{cancelAnimationFrame(raf);ro.disconnect();io.disconnect();hero.removeEventListener('pointermove',onMove);hero.removeEventListener('pointerleave',onLeave);document.removeEventListener('visibilitychange',onVisibility);};
+  },[]);
+  return <canvas ref={ref} className="hero-lines" aria-hidden="true"/>;
+}
+// Recommendations (2026-12): verbatim LinkedIn excerpts from content/recommendations.json.
+// Editorial type in page flow: no cards, carousel, ratings, photos or oversized quote marks.
+function Recommendations({items,label,full}){
+  const id=useId();
+  if(!items.length)return null;
+  return <section className={`recommendations${full?' is-full':''}`} aria-labelledby={id}>
+    <p className="eyebrow" id={id}>{label}</p>
+    <div className="recommendations-list">{items.map(r=><figure key={r.name} className="recommendation"><blockquote><p>{r.quote}</p></blockquote><figcaption><span className="recommendation-name">{r.name}</span><span className="recommendation-meta">{[r.relationship,r.company].filter(Boolean).join(', ')}</span></figcaption></figure>)}</div>
+    <p className="recommendations-source">Excerpts from LinkedIn recommendations.</p>
+  </section>;
+}
 function Home({initial='Selected'}){
   const [filter,setFilter]=useState(cats.includes(initial)?initial:'Selected');
   const gridRef=useRef(null);
@@ -612,7 +776,7 @@ function Home({initial='Selected'}){
   },[]);
   const isSelected=filter==='Selected';
   const isAll=filter==='All';
-  const list=projects.filter(p=>isSelected||isAll||p.category===filter);
+  const list=projects.filter(p=>isSelected||isAll||projectMatches(p,filter));
   const visible=isSelected?list.filter(p=>p.featured):list;
   const heading=isSelected?'Selected work':isAll?'All work':filter;
   const onFilterClick=(c)=>{
@@ -630,7 +794,7 @@ function Home({initial='Selected'}){
     else {captureRects();setFilter(next);}
     toggleRef.current?.focus();
   };
-  return <div ref={ref}><section className="hero" data-reveal><h1>{settings.headline}</h1><p>{settings.intro}</p><a className="hero-link" href="#work">View selected work <Arrow/></a><div className="hero-actions-secondary"><a className="hero-link-secondary" href="/resume" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><a className="hero-link-secondary" href="/about">About my approach <Arrow/></a></div></section><section id="work" className="work" data-reveal><h2>{heading}</h2><p id="work-filters-label" className="eyebrow filters-label">Explore by capability</p><div className="filters" role="group" aria-labelledby="work-filters-label">{cats.map(c=><button key={c} aria-pressed={c===filter} className={c===filter?'active':''} onClick={()=>onFilterClick(c)}>{c}</button>)}</div><div id="work-grid" ref={gridRef} className={`project-grid columns-${settings.gridColumns||'2'} gap-${settings.gridGap||'comfortable'}`}>{visible.map(p=><Card key={p.slug} p={p}/>)}</div>{isSelected&&visible.length===0&&<p className="work-empty-hint">No featured picks yet — view all work to see everything.</p>}{(isSelected||isAll)&&<button type="button" ref={toggleRef} className="work-toggle text-link" aria-expanded={isAll} aria-controls="work-grid" onClick={onToggle}>{isAll?'Show selected work':'View all work'}<Arrow/></button>}</section></div>;
+  return <div ref={ref}><section className="hero" data-reveal><HeroLineField/><h1>{settings.headline}</h1><p>{settings.intro}</p><a className="hero-link" href="#work">View selected work <Arrow/></a><div className="hero-actions-secondary"><a className="hero-link-secondary" href="/resume" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><a className="hero-link-secondary" href="/about">About my approach <Arrow/></a></div></section><section id="work" className="work" data-reveal><h2>{heading}</h2><p id="work-filters-label" className="eyebrow filters-label">Explore by capability</p><div className="filters" role="group" aria-labelledby="work-filters-label">{cats.map(c=><button key={c} aria-pressed={c===filter} className={c===filter?'active':''} onClick={()=>onFilterClick(c)}>{c.replace(/ and /g,' & ')}</button>)}</div><div id="work-grid" ref={gridRef} className={`project-grid columns-${settings.gridColumns||'2'} gap-${settings.gridGap||'comfortable'}`}>{visible.map(p=><Card key={p.slug} p={p}/>)}</div>{isSelected&&visible.length===0&&<p className="work-empty-hint">No featured picks yet — view all work to see everything.</p>}{(isSelected||isAll)&&<button type="button" ref={toggleRef} className="work-toggle text-link" aria-expanded={isAll} aria-controls="work-grid" onClick={onToggle}>{isAll?'Show selected work':'View all work'}<Arrow/></button>}</section><Recommendations items={recommendations.filter(r=>r.homepage).slice(0,3)} label="What colleagues say"/></div>;
 }
 // Optional, CMS-editable case-study brief (2026-10) -- every field is independently
 // optional and renders no label/heading when empty, so existing project JSON without
@@ -644,7 +808,7 @@ function ProjectBrief({brief}){
   </section>;
 }
 function Project({p}){
-  const next=projects[(projects.indexOf(p)+1)%projects.length];
+  const {project:next,label:nextLabel}=nextProject(projects,p,collections);
   const collection=collections.find(c=>c.slug===p.collection);
   const related=(p.relatedSlugs||[]).map(s=>projects.find(pr=>pr.slug===s)).filter(Boolean);
   useEffect(()=>{
@@ -662,9 +826,9 @@ function Project({p}){
     window.addEventListener('scroll',onScroll,{passive:true});
     return ()=>window.removeEventListener('scroll',onScroll);
   },[p.slug]);
-  return <><header className="project-intro"><a className="eyebrow" href={'/?category='+encodeURIComponent(p.category)+'#work'}>All {p.category.toLowerCase()} <Arrow/></a>{collection&&<a className="eyebrow collection-link" href={'/'+collection.slug}>Part of the {collection.company} collection <Arrow/></a>}<h1>{p.title}</h1><p className="summary">{p.summary}</p><dl><div><dt>Company</dt><dd>{p.company}</dd></div><div><dt>Role</dt><dd>{p.role}</dd></div>{p.period&&<div><dt>Period</dt><dd>{p.period}</dd></div>}</dl></header>{p.heroScene?<div className="project-hero-scene"><SceneBlock block={p.heroScene} eager/></div>:<figure className="project-hero" style={p.coverMaxWidth&&p.coverWidth&&p.coverHeight?{maxWidth:`min(${Number(p.coverMaxWidth)}px, calc(78vh * ${p.coverWidth} / ${p.coverHeight}))`}:undefined}>{p.coverVideo?<HeroVideo p={p}/>:<Img src={mediaURL(p.cover)} alt={p.coverAlt} width={p.coverWidth} height={p.coverHeight} loading="eager"/>}{p.coverCaption&&<figcaption>{p.coverCaption}</figcaption>}</figure>}<section className="overview"><h2>The work</h2><div><Text>{p.overview}</Text></div></section><ProjectBrief brief={p.projectBrief}/>{p.outcomes?.length>0&&<section className="outcomes" aria-label="Project outcomes">{p.outcomes.map((o,i)=><div key={i}><strong>{o.value}</strong><p>{o.label}</p></div>)}</section>}<Blocks blocks={p.blocks}/>{related.length>0&&<section className="related-projects" aria-label="Related projects"><p className="eyebrow">Related work</p><div className="related-grid">{related.map(r=><Card key={r.slug} p={r} context="related"/>)}</div></section>}<nav className="project-next" aria-label="Next project"><span>Next project</span><a href={'/'+next.slug} onClick={()=>track('next_project_click',{slug:next.slug,title:next.title})}>{next.title}<Arrow/></a></nav></>;}
-function Collection({c}){const linked=(c.linkedProjects||[]).map(s=>projects.find(p=>p.slug===s)).filter(Boolean);return <><header className="project-intro collection-intro"><p className="eyebrow">Company collection</p><h1>{c.company}</h1><p className="summary">{c.scope}</p><dl>{c.role&&<div><dt>Role</dt><dd>{c.role}</dd></div>}{c.tenure&&<div><dt>Tenure</dt><dd>{c.tenure}</dd></div>}</dl></header>{c.cover&&<figure className="project-hero"><Img src={mediaURL(c.cover)} alt={c.coverAlt||c.company} loading="eager"/></figure>}<Blocks blocks={c.blocks}/>{linked.length>0&&<section className="collection-projects" aria-label="Projects in this collection"><h2>Projects</h2><div className="project-grid columns-2 gap-comfortable">{linked.map(p=><Card key={p.slug} p={p}/>)}</div></section>}{c.additionalWork?.length>0&&<section className="additional-work" aria-label="Additional work"><h2>Additional work</h2><p className="additional-work-intro">Work that doesn't yet have a standalone case study but is part of the record.</p><div className="additional-work-grid">{c.additionalWork.map((item,i)=><figure key={i} className="additional-work-item"><Img src={mediaURL(item.image)} alt={item.imageAlt||item.title||''}/><figcaption><strong>{item.title}</strong>{item.note&&<span>{item.note}</span>}</figcaption></figure>)}</div></section>}</>;}
-function About(){return <section className="simple-page about-page"><div className="about-intro"><div><p className="eyebrow">About Ayo</p><h1>The story.<br/>The system.<br/>The people using it.</h1></div>{settings.aboutPhoto&&<figure className="about-photo"><Img src={mediaURL(settings.aboutPhoto)} alt={settings.aboutPhotoAlt||''} loading="eager"/></figure>}</div><Text>{settings.about}</Text><a href="/resume" className="text-link" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a>{settings.awards?.length>0&&<section className="awards" aria-label="Awards and recognitions"><p className="eyebrow">Awards and recognitions</p>{settings.awards.map((a,i)=><div key={i}><h2>{a.title}</h2><p>{a.detail}</p></div>)}</section>}</section>;}
+  return <><header className="project-intro"><a className="eyebrow back-link" href="/#work"><span aria-hidden="true">←</span> Selected work</a><a className="eyebrow" href={'/?category='+encodeURIComponent(p.category)+'#work'}>All {p.category.toLowerCase()} <Arrow/></a>{collection&&<a className="eyebrow collection-link" href={'/'+collection.slug}>Part of the {collection.company} collection <Arrow/></a>}<h1>{p.title}</h1><p className="summary">{p.summary}</p><dl><div><dt>Company</dt><dd>{p.company}</dd></div><div><dt>Role</dt><dd>{p.role}</dd></div>{p.period&&<div><dt>Period</dt><dd>{p.period}</dd></div>}</dl></header>{p.heroScene?<div className="project-hero-scene"><SceneBlock block={p.heroScene} eager/></div>:<figure className="project-hero" style={p.coverMaxWidth&&p.coverWidth&&p.coverHeight?{maxWidth:`min(${Number(p.coverMaxWidth)}px, calc(78vh * ${p.coverWidth} / ${p.coverHeight}))`}:undefined}>{p.coverVideo?<HeroVideo p={p}/>:<Img src={mediaURL(p.cover)} alt={p.coverAlt} width={p.coverWidth} height={p.coverHeight} loading="eager"/>}{p.coverCaption&&<figcaption>{p.coverCaption}</figcaption>}</figure>}<section className="overview"><h2>The work</h2><div><Text>{p.overview}</Text></div></section><ProjectBrief brief={p.projectBrief}/>{p.outcomes?.length>0&&<section className="outcomes" aria-label="Project outcomes">{p.outcomes.map((o,i)=><div key={i}><strong>{o.value}</strong><p>{o.label}</p></div>)}</section>}<Blocks blocks={p.blocks}/>{related.length>0&&<section className="related-projects" aria-label="Related projects"><p className="eyebrow">Related work</p><div className="related-grid">{related.map(r=><Card key={r.slug} p={r} context="related"/>)}</div></section>}<nav className="project-next" aria-label="Next project"><span>{nextLabel}</span><a href={'/'+next.slug} onClick={()=>track('next_project_click',{slug:next.slug,title:next.title})}>{next.title}<Arrow/></a></nav></>;}
+function Collection({c}){const linked=(c.linkedProjects||[]).map(s=>projects.find(p=>p.slug===s)).filter(Boolean);return <><header className="project-intro collection-intro"><p className="eyebrow">Company collection</p><h1>{c.company}</h1><p className="summary">{c.scope}</p><dl>{c.role&&<div><dt>Role</dt><dd>{c.role}</dd></div>}{c.tenure&&<div><dt>Tenure</dt><dd>{c.tenure}</dd></div>}</dl></header>{c.cover&&<figure className="project-hero" style={Number(c.coverWidth)?{maxWidth:`min(100%, ${Number(c.coverWidth)}px)`}:undefined}><Img src={mediaURL(c.cover)} alt={c.coverAlt||c.company} width={c.coverWidth} height={c.coverHeight} loading="eager"/></figure>}<Blocks blocks={c.blocks}/>{linked.length>0&&<section className="collection-projects" aria-label="Projects in this collection"><h2>Projects</h2><div className="project-grid columns-2 gap-comfortable">{linked.map(p=><Card key={p.slug} p={p}/>)}</div></section>}{c.additionalWork?.length>0&&<section className="additional-work" aria-label="Additional work"><h2>Additional work</h2><p className="additional-work-intro">Work that doesn't yet have a standalone case study but is part of the record.</p><div className="additional-work-grid">{c.additionalWork.map((item,i)=><figure key={i} className="additional-work-item"><Img src={mediaURL(item.image)} alt={item.imageAlt||item.title||''}/><figcaption><strong>{item.title}</strong>{item.note&&<span>{item.note}</span>}</figcaption></figure>)}</div></section>}</>;}
+function About(){return <section className="simple-page about-page"><div className="about-intro"><div><p className="eyebrow">About Ayo</p><h1>The story.<br/>The system.<br/>The people using it.</h1></div>{settings.aboutPhoto&&<figure className="about-photo"><Img src={mediaURL(settings.aboutPhoto)} alt={settings.aboutPhotoAlt||''} loading="eager"/></figure>}</div><Text>{settings.about}</Text><a href="/resume" className="text-link" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><Recommendations items={recommendations} label="Recommendations" full/>{settings.awards?.length>0&&<section className="awards" aria-label="Awards and recognitions"><p className="eyebrow">Awards and recognitions</p>{settings.awards.map((a,i)=><div key={i}><h2>{a.title}</h2><p>{a.detail}</p></div>)}</section>}</section>;}
 function Resume(){return <section className="simple-page"><p className="eyebrow">Experience</p><h1>Brand, web,<br/>and creative direction.</h1>{settings.resume&&<a className="text-link" href={mediaURL(settings.resume)} download onClick={()=>track('resume_download',{})}>Download résumé <Arrow/></a>}<div className="experience">{[['AppOmni','Senior Visual Designer','Dec 2024–Oct 2026'],['Forge HQ','Founder, Creative Director','2020–Present'],['Meta, via TEKSystems','Creative Consultant, Keynote Storytelling (Contract)','2025'],['Secureframe','Principal Designer','2022–2024'],['Navan (TripActions)','Director of Design','2019–2022'],['MongoDB','Creative Director','2015–2019'],['DocuSign','Director of Creative Services','2012–2015']].map(([a,b,c])=><div key={a}><h2>{a}</h2><p>{b}</p><span>{c}</span></div>)}</div></section>;}
 const CONTACT_EMAIL='ayoakintilo@gmail.com';
 function ContactForm(){
@@ -694,4 +858,8 @@ function Reel(){
   const categories=[...new Set(reel.videos.map(v=>v.category))];
   return <section className="simple-page reel-page"><p className="eyebrow">Reel</p><h1>{reel.title}</h1><p className="summary">{reel.intro}</p>{categories.map(cat=><div key={cat} className="reel-category"><h2>{cat}</h2><div className="reel-grid">{reel.videos.filter(v=>v.category===cat).map((v,i)=><article key={i} className="reel-item"><Video block={v} context="reel"/><p className="reel-item-meta"><strong>{v.company}</strong></p><p className="reel-item-role">{v.role}</p><p>{v.description}</p></article>)}</div></div>)}</section>;
 }
-export function App(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');const [menu,setMenu]=useState(false);const project=projects.find(p=>p.slug===path);const collection=!project&&collections.find(c=>c.slug===path);const experiment=!project&&!collection&&experiments.find(e=>e.detailUrl==='/'+path);const title=project?.title||collection?.company||experiment?.title||({about:'About',resume:'Experience',contact:'Contact',experiments:'Experiments',reel:reel.title}[path])||'Brand systems. Clearer stories.';useEffect(()=>{document.title=title+' | Ayodeji Akintilo';},[title]);return <><a className="skip" href="#main">Skip to content</a><div className="shell"><header className="site-header"><a className="wordmark" href="/">{settings.name}</a><button className="menu-toggle" aria-expanded={menu} aria-controls="main-nav" onClick={()=>setMenu(!menu)}>{menu?'Close':'Menu'}</button><nav id="main-nav" className={menu?'open':''} aria-label="Main navigation">{[['Work','/'],['Experiments','/experiments'],['About','/about'],['Experience','/resume'],['Contact','/contact']].map(([name,url])=><a key={url} aria-current={location.pathname===url?'page':undefined} href={url}>{name}</a>)}</nav></header><main id="main">{project?<Project p={project}/>:collection?<Collection c={collection}/>:experiment?<ExperimentDetail e={experiment}/>:path==='about'?<About/>:path==='resume'?<Resume/>:path==='contact'?<Contact/>:path==='experiments'?<ExperimentsPage/>:path==='reel'?<Reel/>:!path||aliases[path]?<Home initial={categoryFromLocation()}/>:<section className="simple-page"><h1>Page not found.</h1><a href="/">Explore the work <Arrow/></a></section>}</main><footer><a href="/">{settings.name}</a><a href="/contact" onClick={()=>track('contact_click',{method:'nav'})}>Get in touch <Arrow/></a></footer></div></>;}
+// Section links (2026-12): the client render replaces the prerendered page, which loses the
+// browser's jump to a #section. Scroll to it, and keep it aligned for a few seconds while
+// galleries size themselves, until the visitor starts scrolling.
+function useHashScroll(){useEffect(()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id||typeof ResizeObserver==='undefined')return;const go=()=>document.getElementById(id)?.scrollIntoView({block:'start'});let done=false;const stop=()=>{if(done)return;done=true;ro.disconnect();['wheel','touchstart','keydown'].forEach(t=>window.removeEventListener(t,stop));clearTimeout(timer);};const ro=new ResizeObserver(()=>{if(!done)go();});ro.observe(document.body);['wheel','touchstart','keydown'].forEach(t=>window.addEventListener(t,stop,{passive:true}));const timer=setTimeout(stop,4000);requestAnimationFrame(go);return stop;},[]);}
+export function App(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');const [menu,setMenu]=useState(false);const project=projects.find(p=>p.slug===path);const collection=!project&&collections.find(c=>c.slug===path);const experiment=!project&&!collection&&experiments.find(e=>e.detailUrl==='/'+path);const title=project?.title||collection?.company||experiment?.title||({about:'About',resume:'Experience',contact:'Contact',experiments:'Experiments',reel:reel.title}[path])||'Brand systems. Clearer stories.';useEffect(()=>{document.title=title+' | Ayodeji Akintilo';},[title]);useHashScroll();const [present]=useState(readPresentMode);useEffect(()=>{document.documentElement.classList.toggle('present-view',present);},[present]);const viewURL=(v)=>location.pathname+'?view='+v;return <PresentContext.Provider value={present}><a className="skip" href="#main">Skip to content</a><div className="shell"><header className="site-header"><a className="wordmark" href="/">{settings.name}</a><button className="menu-toggle" aria-expanded={menu} aria-controls="main-nav" onClick={()=>setMenu(!menu)}>{menu?'Close':'Menu'}</button>{present&&<a className="present-exit" href={viewURL('normal')}>Exit presentation view</a>}<nav id="main-nav" className={menu?'open':''} aria-label="Main navigation">{[['Work','/'],['Experiments','/experiments'],['About','/about'],['Experience','/resume'],['Contact','/contact']].map(([name,url])=><a key={url} aria-current={isCurrentPath(location.pathname,url)?'page':undefined} href={url}>{name}</a>)}</nav></header><main id="main">{project?<Project p={project}/>:collection?<Collection c={collection}/>:experiment?<ExperimentDetail e={experiment}/>:path==='about'?<About/>:path==='resume'?<Resume/>:path==='contact'?<Contact/>:path==='experiments'?<ExperimentsPage/>:path==='reel'?<Reel/>:!path||aliases[path]?<Home initial={categoryFromLocation()}/>:<section className="simple-page"><h1>Page not found.</h1><a href="/">Explore the work <Arrow/></a></section>}</main><footer><a href="/">{settings.name}</a><a className="present-toggle" href={viewURL(present?'normal':'present')}>{present?'Exit presentation view':'Presentation view'}</a><a href="/contact" onClick={()=>track('contact_click',{method:'nav'})}>Get in touch <Arrow/></a></footer></div></PresentContext.Provider>;}

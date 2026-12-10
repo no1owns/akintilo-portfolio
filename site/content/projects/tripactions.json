@@ -2,6 +2,9 @@
   "slug": "tripactions",
   "title": "TripActions Brand System",
   "category": "Brand Systems",
+  "capabilities": [
+    "Campaigns and Partnerships"
+  ],
   "order": 2,
   "published": true,
   "company": "TripActions",

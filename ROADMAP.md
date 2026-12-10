@@ -34,12 +34,12 @@ Full plan, approved decisions, and directed-audit findings: `docs/portfolio-rest
 
 Must resolve before Phase 4 (domain migration). Ordered by severity. (Reviewed 2026-09-20 with ChatGPT — several items previously listed here were downgraded; see "Launch risks" and "Launch improvements" below.)
 
-1. **Site settings are placeholder/blank.** `siteUrl` and `resume` are still empty in `site/content/settings.json`. The prerender script intentionally suppresses indexing while `siteUrl` is blank — this is working as designed, but it means the site cannot go live as-is. (The Contact page itself is no longer blocked on this: it now has a working mailto-based form — see "Resolved this pass.")
+1. **Site settings are placeholder/blank.** `siteUrl` and `resume` are still empty in `site/content/settings.json`. The prerender script intentionally suppresses indexing while `siteUrl` is blank — this is working as designed, but it means the site cannot go live as-is. (The Contact page itself is no longer blocked on this: it now has a working mailto-based form — see "Resolved this pass.") *(Historical. As of 2026-12, `siteUrl` is `https://preview.akintilo.com`; `resume` is still blank. Launch steps: `docs/production-migration.md`.)*
 2. **Mobile layout has not been sitewide-verified in a real browser.** `site/design-qa.md` explicitly lists this as outstanding. Responsive CSS exists (breakpoints at 800px/560px) but hasn't been checked on physical devices. (The justified-grid prototype specifically has now been checked at 390×844 and 768×1024 via headless Chromium — see `docs/launch-checklist.md` — but that's one project, not the site.)
 
 ## Launch risks (not blockers — keep working, don't remove without approval)
 
-- **2 videos still depend on Adobe's Behance embed player** (`www-ccv.adobe.io`) with no located local original (Visa, Lyft). These work today. Treat as a dependency risk to resolve opportunistically, not something to launch-gate on — and do not remove or replace a working embed without Ayodeji's approval, even after a local original is found. (Down from 4 — "Designing for a Developer Platform" and "Innovation Without Limits" were resolved 2026-10-22, see "Resolved this pass.")
+- **2 videos still depend on Adobe's Behance embed player** (`www-ccv.adobe.io`) with no located local original (Visa, Lyft). These work today. Treat as a dependency risk to resolve opportunistically, not something to launch-gate on — and do not remove or replace a working embed without Ayodeji's approval, even after a local original is found. (Down from 4 — "Designing for a Developer Platform" and "Innovation Without Limits" were resolved 2026-10-22, see "Resolved this pass.") *(Resolved 2026-12: Visa plays a local MP4, and Lyft's embed was replaced by the local Rider Growth film. No Adobe media remains on the site.)*
 
 ## Deferred content (not blockers — may stay unpublished at launch)
 

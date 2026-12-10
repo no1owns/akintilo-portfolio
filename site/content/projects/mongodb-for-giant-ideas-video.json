@@ -1,7 +1,10 @@
 {
   "slug": "mongodb-for-giant-ideas-video",
   "title": "MongoDB Brand Film: For Giant Ideas",
-  "category": "Technical Storytelling",
+  "category": "Presentations and Storytelling",
+  "capabilities": [
+    "Campaigns and Partnerships"
+  ],
   "order": 21,
   "published": true,
   "company": "MongoDB",
