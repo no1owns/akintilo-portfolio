@@ -71,9 +71,46 @@
       "caption": "Three treatments for the same homepage hero."
     },
     {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "maxWidth": 1200,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/f18d80655dcf16aa.webp",
+          "width": 1920,
+          "height": 1440,
+          "alt": "Browser mockup on a rose background of a dark homepage hero: “Petabytes of data. MongoDB powers mission critical apps for mobile gaming.” beside a woman smiling at a tablet with a game scene behind her, above a curved white band with an Automate workflows with Functions code sample.",
+          "caption": "Homepage hero for mobile gaming"
+        }
+      ]
+    },
+    {
       "type": "sectionHeading",
       "title": "Across the site",
       "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "centerRows": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-web/ed0933c1bfb92429.webp",
+          "width": 1920,
+          "height": 1536,
+          "alt": "Isometric collage of MongoDB web pages: Petabytes of data heroes in white, blue and purple with code samples, The Next Generation of MongoDB homepage in green, a products menu, MongoDB Stitch, a What is MongoDB? promo, a gaming hero and a cloud regions map.",
+          "caption": "Pages across the site"
+        }
+      ]
     },
     {
       "type": "gallery",
@@ -444,11 +481,7 @@
   "coverHeight": 338,
   "coverPosition": "left",
   "featured": true,
-  "relatedSlugs": [
-    "mongodb-the-next-generation-database",
-    "mongodb-ipo-nasdaq-debut",
-    "apollo-graphql"
-  ],
+  "relatedSlugs": ["mongodb-the-next-generation-database", "mongodb-ipo-nasdaq-debut", "apollo-graphql"],
   "heroScene": {
     "variant": "monitor",
     "background": "#e4f2eb",
@@ -461,5 +494,7 @@
         "caption": "Homepage design · The Next Generation of MongoDB"
       }
     ]
-  }
+  },
+  "cardImage": "/media/mongodb/mongodb-web/ed0933c1bfb92429.webp",
+  "cardImageAlt": "Isometric collage of MongoDB web pages floating on pale grey: Petabytes of data heroes in white, blue and purple, The Next Generation of MongoDB homepage in green, a products menu, MongoDB Stitch, a gaming hero and a world map of cloud regions."
 }
