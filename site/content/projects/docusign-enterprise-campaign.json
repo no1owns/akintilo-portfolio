@@ -180,6 +180,12 @@
   "coverAlt": "Enterprise Brand Campaigns project collage",
   "coverPosition": "center",
   "featured": false,
+  "relatedSlugs": [
+    "docusign-brand-system",
+    "microsoft-docusign",
+    "docusign-for-evernote",
+    "docusign-momentum"
+  ],
   "companyFolder": "docusign",
   "collection": "docusign"
 }

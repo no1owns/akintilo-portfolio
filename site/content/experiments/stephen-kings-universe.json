@@ -6,6 +6,7 @@
   "summary": "A growing portal of interactive horror RPGs set in the Stephen King universe.",
   "overview": "A growing portal of interactive horror RPGs set in the Stephen King universe. One game live, five in development — branching narrative, turn-based combat, and an expanding universe roadmap.",
   "format": "Browser Game Portal",
+  "status": "Live tool",
   "cover": "/media/lab/stephen-kings-universe/experiment-stephen-kings-universe.webp",
   "coverAlt": "Stephen King’s Universe interactive horror game portal",
   "liveUrl": "https://games.theforgehq.com",

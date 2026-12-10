@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {validateRedirects,redirectPage} from '../scripts/redirects.mjs';
+import {validateRedirects,redirectPage,pagePath} from '../scripts/redirects.mjs';
 
 const {redirects}=JSON.parse(fs.readFileSync(new URL('../content/redirects.json',import.meta.url)));
 
@@ -23,7 +23,7 @@ test('a redirect cannot shadow a published page or repeat', ()=>{
 test('redirect pages are noindex, forward with the anchor and canonicalize without it', ()=>{
   const html=redirectPage({to:'/dream-big#for-giant-ideas',label:'the For Giant Ideas campaign'},'https://preview.akintilo.com');
   assert.match(html,/<meta name="robots" content="noindex">/);
-  assert.match(html,/<link rel="canonical" href="https:\/\/preview\.akintilo\.com\/dream-big">/);
+  assert.match(html,/<link rel="canonical" href="https:\/\/preview\.akintilo\.com\/dream-big\/">/);
   assert.match(html,/location\.replace\("\/dream-big#for-giant-ideas"\)/);
   assert.match(html,/Continue to the For Giant Ideas campaign/);
 });
@@ -35,4 +35,10 @@ test('every redirect target that names a section has a matching anchor', ()=>{
     const project=JSON.parse(fs.readFileSync(new URL(`../content/projects/${m[1]}.json`,import.meta.url)));
     assert.ok(project.blocks.some(b=>b.anchor===m[2]),`${to} has no block with anchor "${m[2]}"`);
   }
+});
+
+test('page paths end in a slash, like the prerendered folders', ()=>{
+  assert.equal(pagePath(''),'/');
+  assert.equal(pagePath('visa'),'/visa/');
+  assert.equal(pagePath('/dream-big'),'/dream-big/');
 });

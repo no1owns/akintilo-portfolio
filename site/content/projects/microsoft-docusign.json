@@ -179,6 +179,12 @@
   "coverAlt": "Enterprise Integration Campaigns project collage",
   "coverPosition": "center",
   "featured": false,
+  "relatedSlugs": [
+    "docusign-brand-system",
+    "docusign-enterprise-campaign",
+    "docusign-for-evernote",
+    "docusign-momentum"
+  ],
   "companyFolder": "docusign",
   "collection": "docusign"
 }

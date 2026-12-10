@@ -329,5 +329,10 @@ button.guide-sheet:focus-visible{outline:2px solid var(--focus);outline-offset:4
 .present-view .site-header nav,.present-view .menu-toggle{display:none}
 .present-view .hero-lines{display:none}
 .present-toggle{font-family:var(--font-mono);font-size:14px;color:var(--text-secondary)}
+/* Back to Selected Work (2026-12): first link on every case study. The eyebrow links get
+   room between them so the arrows don't run into the next label. */
+.project-intro>a.eyebrow{margin-right:32px}
+.project-intro .back-link span{margin-right:.6em}
+@media(max-width:560px){.project-intro>a.eyebrow{display:flex;margin:0 0 12px}}
 
 .preview{padding:32px;max-width:1100px;margin:auto}.preview h1{font-size:48px;line-height:1.05}.preview .summary{font-size:23px}.preview p{white-space:pre-line}.preview img{max-width:100%}.preview h2{margin-top:32px}.preview .gallery.layout-bento{display:block;columns:3;column-gap:24px}.preview .gallery.layout-bento figure{break-inside:avoid;margin:0 0 24px}.preview .gallery.layout-bento figure[data-size="wide"]{column-span:all}

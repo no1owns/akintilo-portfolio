@@ -3,7 +3,7 @@ import path from 'node:path';
 import {createServer} from 'vite';
 import {renderToString} from 'react-dom/server';
 import React from 'react';
-import {validateRedirects,redirectPage} from './redirects.mjs';
+import {validateRedirects,redirectPage,pagePath} from './redirects.mjs';
 import {PATH_ALIASES} from '../src/taxonomy.js';
 const settings=JSON.parse(fs.readFileSync('content/settings.json'));
 const reel=JSON.parse(fs.readFileSync('content/reel.json'));
@@ -34,8 +34,10 @@ try{
   const desc=pageDesc||settings.intro;
   const metaDesc=pageDesc?escape(pageDesc):(defaultDescription??escape(settings.intro));
   let meta=`<meta name="description" content="${metaDesc}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(desc)}"><meta property="og:type" content="website">`;
-  if(settings.siteUrl&&!unlistedRoutes.includes(route)){
-    const canonical=new URL('/'+route,settings.siteUrl).href;
+  // 404 and unlisted pages are noindex (2026-12). Canonical URLs end in a slash, matching how
+  // GitHub Pages serves each prerendered folder (/visa/), so search engines see one address.
+  if(settings.siteUrl&&!unlistedRoutes.includes(route)&&route!=='404'){
+    const canonical=new URL(pagePath(route),settings.siteUrl).href;
     meta+=`<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">`;
     const coverSrc=p?.socialImage||p?.cover||col?.cover||exp?.cover;
     const coverUrl=coverSrc?new URL(coverSrc,settings.siteUrl).href:null;
@@ -57,7 +59,7 @@ try{
  for(const r of redirects){
   fs.mkdirSync(path.join('dist/client',r.from),{recursive:true});fs.writeFileSync(path.join('dist/client',r.from,'index.html'),redirectPage(r,settings.siteUrl));
  }
- if(settings.siteUrl)fs.writeFileSync('dist/client/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(r=>`<url><loc>${escape(new URL('/'+r,settings.siteUrl).href)}</loc></url>`).join('')}</urlset>`);
+ if(settings.siteUrl)fs.writeFileSync('dist/client/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(r=>`<url><loc>${escape(new URL(pagePath(r),settings.siteUrl).href)}</loc></url>`).join('')}</urlset>`);
  fs.writeFileSync('dist/client/robots.txt',settings.siteUrl?'User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: '+new URL('/sitemap.xml',settings.siteUrl).href:'User-agent: *\nDisallow: /');
  console.log(`Prerendered ${routes.length+unlistedRoutes.length} routes and 404 page.`);
 }finally{await server.close();}
