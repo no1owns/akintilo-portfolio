@@ -474,6 +474,8 @@ export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><di
  {b.type==='scene'&&<SceneBlock block={b}/>}
  {b.type==='guide'&&<GuideViewer block={b}/>}
  {b.type==='videoPair'&&<div className="video-pair">{(b.videos||[]).map((v,j)=>v.image?<PairImage key={j} item={v}/>:<Video key={j} block={v}/>)}</div>}
+ {/* Videos in a row (2026-12): two or three films side by side instead of one full-width film each. Same items as videoPair, any count; a row of 3 drops to 2 on a tablet and 1 on a phone. */}
+ {b.type==='videoRow'&&<div className={`video-pair video-row columns-${Number(b.columns)===3?3:2}`}>{(b.videos||[]).map((v,j)=>v.image?<PairImage key={j} item={v}/>:<Video key={j} block={v}/>)}</div>}
  {b.type==='caseSection'&&<div className="case-section">{b.eyebrow&&<p className="eyebrow">{b.eyebrow}</p>}<h2 className="project-section-heading">{b.title}</h2><div className="text-block"><Text>{b.body}</Text></div>{b.visual&&<figure className="case-visual"><Img src={mediaURL(b.visual)} alt={b.visualAlt||''} loading="lazy"/></figure>}{b.linkHref&&b.linkLabel&&<a className="text-link" href={b.linkHref}>{b.linkLabel} <Arrow/></a>}</div>}
  {b.type==='responsibility'&&<div className="responsibility-block">
    <div className="responsibility-col"><p className="eyebrow">{b.title1}</p><ul>{(b.items1||[]).map((it,j)=><li key={j}>{typeof it==='string'?it:it.item}</li>)}</ul></div>

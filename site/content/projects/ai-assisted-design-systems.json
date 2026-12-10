@@ -30,44 +30,314 @@
       "spacing": "generous"
     },
     {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/askomni-assistant.webp",
+          "width": 1484,
+          "height": 1148,
+          "alt": "AskOmni, AppOmni's AI assistant, introducing itself (\"Hello, I'm your AppOmni assistant. I can help you explore the platform and your data.\") above two suggested questions and a \"Start a new chat\" field on a deep blue background",
+          "caption": "AskOmni, the AppOmni assistant, in a product-storytelling composition.",
+          "maxWidth": 960
+        }
+      ],
+      "singleRow": true,
+      "centerRows": true
+    },
+    {
       "type": "caseSection",
-      "eyebrow": "Component workflow",
+      "eyebrow": "Process",
+      "title": "How I work with AI",
+      "body": "I define the task, supply references, and check the output. Corrections become part of the reusable instructions.\n\nStructure the context. I supply the page goal, selected product screens, brand rules, and existing components.\n\nDefine the output. I specify what to create, which elements to reuse, and what needs to remain editable.\n\nReview and refine. I check the message and product accuracy, then test component properties and layout behavior.\n\nThe steps below walk through that loop on AppOmni work, from a single composition to components, rules, tools, and motion.",
+      "spacing": "regular"
+    },
+    {
+      "type": "caseSection",
+      "eyebrow": "Step 1 · Define",
+      "title": "Define the task and the design constraints",
+      "body": "For a product page aimed at a security buyer, the task was to explain activity over time: show an activity pattern without reproducing the full application.\n\nI selected the product screens and combined saved brand guidance with page-specific messaging and audience context. The starting instruction: \"Use the selected timeline reference and supplied brand rules. Create a marketing UI composition showing activity over time. Keep the chart recognizable and the interface labels readable.\"\n\nI set the review criteria up front: message clarity, product accuracy, brand consistency, and clear visual hierarchy.\n\nThe brief and instruction are reconstructed from my workflow to illustrate the process. They are not an original AppOmni prompt.",
+      "spacing": "regular"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/event-search-reference.webp",
+          "width": 1338,
+          "height": 800,
+          "alt": "AppOmni Event Search screen with a query for all Salesforce events and a 14-day timeline of event counts, one bar highlighted at 2,264 events",
+          "caption": "Selected reference: the Event Search timeline.",
+          "maxWidth": 1000
+        }
+      ],
+      "singleRow": true,
+      "centerRows": true
+    },
+    {
+      "type": "caseSection",
+      "eyebrow": "Step 2 · Revise",
+      "title": "Direct a revision, then check the result",
+      "body": "The first output carried too much visible content. Summary metrics, filter controls, and detail rows all competed with the timeline.\n\nI directed the simplification: \"Reduce the visible content. Remove the extra summary metrics, filter controls, and detail rows. Keep the timeline as the focal point and preserve its underlying values.\" Then I checked the revision against the same criteria.\n\nThis is a recreated comparison with example data. It demonstrates the review process, not a historical AppOmni before-and-after.",
+      "spacing": "regular"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/revision-initial-output.webp",
+          "width": 1680,
+          "height": 880,
+          "alt": "Initial output: an activity card crowded with a filter breadcrumb, three summary counts, a bar chart, and a row of table column labels",
+          "caption": "Initial: too much visible content"
+        },
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/revision-simplified-output.webp",
+          "width": 1680,
+          "height": 880,
+          "alt": "Revised output: the same bar chart under a single heading, \"Focus on the activity pattern\", with the counts, filters, and column labels removed",
+          "caption": "Revised: fewer competing elements"
+        }
+      ],
+      "perRow": 2,
+      "stackOnPhone": true
+    },
+    {
+      "type": "caseSection",
+      "eyebrow": "Step 3 · Build",
       "title": "From composition to component",
-      "body": "I began with a page section I had designed, then defined its reusable structure: what should stay fixed, what should vary, and which existing components and library styles could be reused instead of rebuilt. AI assisted with analyzing that structure and implementing the first pass; I evaluated the result against the original composition and directed the corrections.\n\nThe interface below is a recreated demonstration of this workflow, built to illustrate the process. It is not the AppOmni production environment, and the inspector-style properties panel shown did not exist natively inside AppOmni's own Figma files.",
-      "visual": "/media/appomni/ai-assisted-design-systems/component-workflow-build.jpg",
-      "visualAlt": "Recreated \"Component Workflow / Studio\" interface showing a published AppOmni section reconstructed into an editable component, with a properties panel, a proposed component structure, and a generated component specification",
+      "body": "I began with a page section I had designed, then used a skill that inspected existing components and styles to assemble it into a reusable component. I decided what should stay fixed, what should vary, and which existing components and library styles to reuse instead of rebuilding. I specified the editable text, icons, and optional elements, then reviewed the suggestions against the original composition and directed the corrections.\n\nThe interfaces below are recreated demonstrations of this workflow, built to illustrate the process. They are not the AppOmni production environment, and the inspector-style properties panel shown did not exist natively inside AppOmni's own Figma files.",
       "spacing": "regular"
     },
     {
-      "type": "image",
-      "image": "/media/appomni/ai-assisted-design-systems/component-properties-inspector.jpg",
-      "alt": "A recreated design-tool inspection view of the same AppOmni feature section, showing its layer structure, nested components, and exposed properties (viewport, theme, layout, card count) in a Design/Prototype panel",
-      "caption": "Recreated demonstration: illustrates how the section's structure and properties could be exposed for reuse, not a screenshot of AppOmni's own Figma file.",
-      "width": "full",
-      "spacing": "regular"
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/component-workflow-build.jpg",
+          "width": 1348,
+          "height": 1819,
+          "alt": "Recreated \"Component Workflow / Studio\" interface showing a published AppOmni section reconstructed into an editable component, with a properties panel, a proposed component structure, and a generated component specification",
+          "caption": "Recreated component workflow."
+        },
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/component-properties-inspector.jpg",
+          "width": 1348,
+          "height": 926,
+          "alt": "A recreated design-tool inspection view of the same AppOmni feature section, showing its layer structure, nested components, and exposed properties (viewport, theme, layout, card count) in a Design/Prototype panel",
+          "caption": "Recreated browser view of the component's structure and properties."
+        }
+      ],
+      "singleRow": true,
+      "stackOnPhone": true
     },
     {
       "type": "caseSection",
-      "eyebrow": "Variants",
+      "eyebrow": "Step 4 · Extend",
       "title": "Expanding the system",
-      "body": "Once the base component existed, the workflow extended it across the combinations a real page actually needs: desktop and mobile, light and dark, different content lengths, and different icon, label, headline, copy, and CTA combinations. Unless noted otherwise, the variants shown here are reconstructed examples built to demonstrate the approach, not screenshots pulled directly from AppOmni's own files.",
-      "visual": "/media/appomni/ai-assisted-design-systems/component-workflow-variants.jpg",
-      "visualAlt": "Recreated \"Create variants\" step showing the same AppOmni feature section recomposed across desktop and mobile, dark and light theme combinations, with icon, label, and content variations",
+      "body": "A second skill extended the same component across the combinations a real page needs. I requested desktop and mobile, light and dark variants, then tested text changes, icon swaps, optional elements, different content lengths, and resizing.\n\nUnless noted otherwise, the variants shown here are reconstructed examples built to demonstrate the approach, not screenshots pulled directly from AppOmni's own files.",
       "spacing": "regular"
     },
     {
-      "type": "image",
-      "image": "/media/appomni/ai-assisted-design-systems/component-variant-set.jpg",
-      "alt": "A component-set view in the recreated workflow grouping four variants of the same AppOmni feature section by viewport (desktop/mobile) and theme (dark/light)",
-      "caption": "Recreated demonstration of how the variant set could be organized for reuse.",
-      "width": "full",
-      "spacing": "regular"
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/component-workflow-variants.jpg",
+          "width": 1348,
+          "height": 2712,
+          "alt": "Recreated \"Create variants\" step showing the same AppOmni feature section recomposed across desktop and mobile, dark and light theme combinations, with icon, label, and content variations",
+          "caption": "Recreated variant step."
+        },
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/component-variant-set.jpg",
+          "width": 1348,
+          "height": 926,
+          "alt": "A component-set view in the recreated workflow grouping four variants of the same AppOmni feature section by viewport (desktop/mobile) and theme (dark/light)",
+          "caption": "Recreated variant set, organized for reuse."
+        }
+      ],
+      "singleRow": true,
+      "stackOnPhone": true
     },
     {
       "type": "caseSection",
-      "eyebrow": "Motion",
+      "eyebrow": "Step 5 · Encode",
+      "title": "Button rules, states, and exported tokens",
+      "body": "I structured brand and web rules into tokens, buttons, and reusable components, with AI assistance. The recreated tool makes button states and token values editable and exportable, and checks text, boundary, and focus contrast separately. Each exported value is labeled with where it came from.",
+      "spacing": "regular"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-button-lab.jpg",
+          "width": 1287,
+          "height": 936,
+          "alt": "Recreated \"Button System Lab\" showing six AppOmni button families (primary, light, dark, and their outline variants) with AA text-contrast ratios for each",
+          "caption": "Recreated Button System Lab."
+        },
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-button-tokens.png",
+          "width": 2000,
+          "height": 1460,
+          "alt": "Generated token JSON export from the Button System Lab, showing shared geometry values and primary-button state colors each labeled with an \"Observed CSS\" or \"Observed focus rule\" provenance",
+          "caption": "Exported token JSON."
+        }
+      ],
+      "perRow": 2,
+      "stackOnPhone": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/impossible-travel-composition.webp",
+          "width": 1392,
+          "height": 1064,
+          "alt": "AppOmni product composition of an \"Impossible travel activity detected\" alert: detection logic, a location-activity panel with a map path from San Francisco to Frankfurt, and a summary with guided remediation steps",
+          "caption": "The same system applied to an AppOmni UI composition. Color contrast alone does not establish WCAG compliance.",
+          "maxWidth": 1100
+        }
+      ],
+      "singleRow": true,
+      "centerRows": true
+    },
+    {
+      "type": "caseSection",
+      "eyebrow": "Step 6 · Automate",
+      "title": "From repeated task to working utility",
+      "body": "Where a production task kept repeating, I defined the task and the controls, then directed AI-assisted implementation and debugging. A dot matrix tool adjusts dot size, spacing, and pattern. A brand logo placement tool finds and places SVG logos in Figma. A WebP export tool prepares Figma assets for the web.\n\nThese are recreated tool demonstrations, built from observed design-system references.",
+      "spacing": "regular"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-dot-pattern.jpg",
+          "width": 1348,
+          "height": 926,
+          "alt": "Recreated \"Dot Pattern Studio\" generative tool showing an editable wave-arranged dot field with spacing, radius, and canvas controls, exported as SVG",
+          "caption": "Dot matrix effects"
+        },
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-svg-placement.jpg",
+          "width": 1311,
+          "height": 719,
+          "alt": "Recreated brand-logo placement tool composing four sample SVG marks (Google, Accenture, Cisco, PwC) from a small supplied logo library into a horizontal row",
+          "caption": "Brand logo placement"
+        },
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-webp-export.jpg",
+          "width": 1311,
+          "height": 719,
+          "alt": "A WebP asset-export demo showing one sample PNG reduced from 547.6 KB to 60.3 KB, an 89% size reduction on this single image",
+          "caption": "WebP export"
+        }
+      ],
+      "perRow": 3,
+      "stackOnPhone": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-dot-pattern-original.jpg",
+          "width": 1348,
+          "height": 375,
+          "alt": "The original AppOmni dot pattern as it appears on the live AppOmni Press Releases page, used as the visual reference for the recreated tool",
+          "caption": "The original AppOmni dot pattern, used as the reference for the dot matrix tool.",
+          "maxWidth": 1100
+        }
+      ],
+      "singleRow": true,
+      "centerRows": true
+    },
+    {
+      "type": "caseSection",
+      "eyebrow": "Step 7 · Explain",
+      "title": "Organizing information to explain a capability",
+      "body": "I chose the interface details and directed AI-assisted compositions and animation to explain the product. Selected details show the capability. Hierarchy and sequencing make the explanation easier to follow.",
+      "spacing": "regular"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/storyboard-connected-apps.webp",
+          "width": 1280,
+          "height": 800,
+          "alt": "AppOmni composition with status counts (5 incomplete, 10 disconnected, 0 degraded, 12 operational) above a list of connected apps and a world map of sign-in locations",
+          "caption": "Technology context"
+        },
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/storyboard-identities-overview.webp",
+          "width": 1160,
+          "height": 832,
+          "alt": "Identities Overview card with a ring chart totaling 2,886 identities and a breakdown by permission level and activity, flagged \"Risk detected\"",
+          "caption": "Analysis"
+        },
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/storyboard-investigation-triage.webp",
+          "width": 1264,
+          "height": 879,
+          "alt": "Mass Download Triage investigation card with severity, status, assignee, and counts of 9 alerts and 900 events",
+          "caption": "Insight"
+        }
+      ],
+      "perRow": 3,
+      "stackOnPhone": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/appomni/ai-assisted-design-systems/storyboard-monitored-services.webp",
+          "width": 2000,
+          "height": 1115,
+          "alt": "Monitored services status cards (Incomplete Setup, Disconnected, Degraded, Operational) above a table of monitored services and their connection status",
+          "caption": "Interface hierarchy: monitored services by status.",
+          "maxWidth": 1200
+        }
+      ],
+      "singleRow": true,
+      "centerRows": true
+    },
+    {
+      "type": "caseSection",
+      "eyebrow": "Step 8 · Motion",
       "title": "Motion as a system",
-      "body": "Motion supported the storytelling itself: progressive headline reveals, staged UI builds, a sense of depth and forward movement, deliberate attention shifts, and technical storytelling that needed to hold up on its own, without narration.\n\nThe Marlin AI animation below is original work. The motion-system interface shown afterward is a recreated demonstration inspired by that work. It is not the production editor used at AppOmni, and the original timing tokens, easing curves, and full accessibility specifications were not available.",
+      "body": "Motion supported the storytelling itself: progressive headline reveals, staged UI builds, a sense of depth and forward movement, deliberate attention shifts, and technical storytelling that needed to hold up on its own, without narration.\n\nI defined rules for type, UI, and graphic motion: timing and duration, effects and easing, typography transitions, and UI and graphic transitions. Then I directed an AI-assisted recreation that makes those rules adjustable.\n\nThe Marlin AI animation below is original work. The motion-system interface shown afterward is a recreated demonstration inspired by that work. It is not the production editor used at AppOmni, and the original timing tokens, easing curves, and full accessibility specifications were not available.",
       "spacing": "regular"
     },
     {
@@ -76,12 +346,15 @@
       "file": "/media/appomni/ai-assisted-design-systems/marlin-ai-motion.mp4",
       "poster": "/media/appomni/ai-assisted-design-systems/marlin-ai-motion-poster.webp",
       "playback": "controls",
-      "spacing": "regular"
+      "spacing": "regular",
+      "width": 512,
+      "height": 640,
+      "maxWidth": 512
     },
     {
       "type": "gallery",
       "title": "Motion System Studio",
-      "columns": "2",
+      "layout": "justified",
       "spacing": "regular",
       "images": [
         {
@@ -89,17 +362,19 @@
           "width": 936,
           "height": 936,
           "alt": "Recreated \"Motion System / Studio\" interface with sliders for base duration, sequence stagger, travel distance, and easing curve, plus a live replay and exported motion-token JSON",
-          "caption": ""
-        },
-        {
-          "image": "/media/appomni/ai-assisted-design-systems/motion-system-presentation.jpg",
-          "width": 1348,
-          "height": 926,
-          "alt": "The same recreated motion system applied to a representative dark-theme product-storytelling composition, showing staggered entrance timing for type, UI, and graphic elements",
-          "caption": ""
+          "caption": "Recreated controls. Timing and easing values are proposed, guided by the original animation.",
+          "maxWidth": 936
         }
       ],
-      "layout": "justified"
+      "singleRow": true,
+      "centerRows": true
+    },
+    {
+      "type": "caseSection",
+      "eyebrow": "Review",
+      "title": "What I tested and corrected",
+      "body": "Product UI composition. The problem was too much detail. I directed the simplification, checked clarity and product accuracy, and updated the reusable instructions.\n\nFigma components. The problem was nesting and properties. I directed structural fixes, tested the controls and resizing, and updated both skills.",
+      "spacing": "regular"
     },
     {
       "type": "responsibility",
@@ -133,61 +408,10 @@
     },
     {
       "type": "caseSection",
-      "eyebrow": "Creative Systems Toolkit",
-      "title": "Supporting tools",
-      "body": "Alongside the production workflows above, I built a set of small, focused utilities to test and extend the same design system: a button-state lab with per-state color-contrast ratios, a generative dot-pattern tool, a brand-logo placement composer, and a WebP export demo. These combine observed design-system references with clearly labeled recreated demonstrations and proposed extensions.",
+      "eyebrow": "Takeaway",
+      "title": "A repeatable review process",
+      "body": "I define instructions, supply design references, review generated outputs, and test AI-assisted prototypes. The process repeats: define the task, inspect the output, direct a correction, and update the instructions.",
       "spacing": "generous"
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "columns": "2",
-      "spacing": "regular",
-      "layout": "justified",
-      "images": [
-        {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-button-lab.jpg",
-          "width": 1287,
-          "height": 936,
-          "alt": "Recreated \"Button System Lab\" showing six AppOmni button families (primary, light, dark, and their outline variants) with AA text-contrast ratios for each",
-          "caption": ""
-        },
-        {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-button-tokens.png",
-          "width": 2000,
-          "height": 1460,
-          "alt": "Generated token JSON export from the Button System Lab, showing shared geometry values and primary-button state colors each labeled with an \"Observed CSS\" or \"Observed focus rule\" provenance",
-          "caption": ""
-        },
-        {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-dot-pattern.jpg",
-          "width": 1348,
-          "height": 926,
-          "alt": "Recreated \"Dot Pattern Studio\" generative tool showing an editable wave-arranged dot field with spacing, radius, and canvas controls, exported as SVG",
-          "caption": ""
-        },
-        {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-dot-pattern-original.jpg",
-          "width": 1348,
-          "height": 375,
-          "alt": "The original AppOmni dot pattern as it appears on the live AppOmni Press Releases page, used as the visual reference for the recreated tool",
-          "caption": ""
-        },
-        {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-svg-placement.jpg",
-          "width": 1311,
-          "height": 719,
-          "alt": "Recreated brand-logo placement tool composing four sample SVG marks (Google, Accenture, Cisco, PwC) from a small supplied logo library into a horizontal row",
-          "caption": ""
-        },
-        {
-          "image": "/media/appomni/ai-assisted-design-systems/creative-systems-webp-export.jpg",
-          "width": 1311,
-          "height": 719,
-          "alt": "A WebP asset-export demo showing one sample PNG reduced from 547.6 KB to 60.3 KB, an 89% size reduction on this single image",
-          "caption": ""
-        }
-      ]
     }
   ],
   "cover": "/media/appomni/ai-assisted-design-systems/marlin-ai-motion-frames.png",
