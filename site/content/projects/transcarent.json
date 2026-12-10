@@ -143,29 +143,27 @@
       ]
     },
     {
-      "type": "gallery",
-      "title": "",
+      "type": "comparison",
       "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
+      "slider": true,
       "stackBelow": 700,
-      "images": [
+      "items": [
         {
+          "label": "Human-first hero",
           "image": "/media/transcarent/transcarent/direction/transcarent-human-first-hero.webp",
           "width": 1320,
           "height": 1094,
-          "alt": "Human-first email hero: “Meet your healthcare advocate.” beside a woman seen from behind in an armchair, with a $0 cost-to-you tag and checked tasks for calling insurance, finding a dermatologist, refilling a prescription and disputing a bill.",
-          "caption": "Human-first hero"
+          "alt": "Human-first email hero: “Meet your healthcare advocate.” beside a woman seen from behind in an armchair, with a $0 cost-to-you tag and checked tasks for calling insurance, finding a dermatologist, refilling a prescription and disputing a bill."
         },
         {
+          "label": "Product-first hero",
           "image": "/media/transcarent/transcarent/direction/transcarent-product-first-hero.webp",
           "width": 1320,
           "height": 1094,
-          "alt": "Product-first email hero: “Paying too much for healthcare?” beside a smiling man holding a phone that shows a Care and value screen comparing typical cost with the cost through Transcarent.",
-          "caption": "Product-first hero"
+          "alt": "Product-first email hero: “Paying too much for healthcare?” beside a smiling man holding a phone that shows a Care and value screen comparing typical cost with the cost through Transcarent."
         }
-      ]
+      ],
+      "caption": "Two directions for the same email hero, proposed for review."
     },
     {
       "type": "sectionHeading",
@@ -175,92 +173,85 @@
       "spacing": "generous"
     },
     {
-      "type": "gallery",
-      "title": "",
+      "type": "ecosystem",
       "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "images": [
+      "groups": [
         {
-          "image": "/media/transcarent/transcarent/campaigns/transcarent-member-activation-email.webp",
-          "width": 1320,
-          "height": 4374,
-          "alt": "Member Activation email: “Like having a doctor in the family,” a family photo with a provider card, a what-you-get grid of specialist, speedy care and prescription modules, a three-step how-it-works row and a deep indigo footer listing services.",
-          "caption": "Member Activation",
-          "reviewedRatio": true
+          "label": "Email",
+          "images": [
+            {
+              "image": "/media/transcarent/transcarent/campaigns/transcarent-member-activation-email.webp",
+              "width": 1320,
+              "height": 4374,
+              "alt": "Member Activation email: “Like having a doctor in the family,” a family photo with a provider card, a what-you-get grid of specialist, speedy care and prescription modules, a three-step how-it-works row and a deep indigo footer listing services.",
+              "caption": "Member Activation",
+              "reviewedRatio": true
+            },
+            {
+              "image": "/media/transcarent/transcarent/campaigns/transcarent-healthcare-handled-email.webp",
+              "width": 1320,
+              "height": 4530,
+              "alt": "Healthcare Handled email: “You focus on health. We’ll handle the hassles.” with a checklist of handled tasks, a four-card services grid with photography and product UI, three numbered steps and the indigo services footer.",
+              "caption": "Healthcare Handled",
+              "reviewedRatio": true
+            },
+            {
+              "image": "/media/transcarent/transcarent/campaigns/transcarent-lower-cost-email.webp",
+              "width": 1320,
+              "height": 4536,
+              "alt": "Lower Cost email: “High quality. Less cost. Healthcare finally adds up.” with a man holding a phone showing care costs, a without-versus-with comparison for a knee replacement, three steps and the indigo services footer.",
+              "caption": "Lower Cost",
+              "reviewedRatio": true
+            }
+          ],
+          "perRow": 3
         },
         {
-          "image": "/media/transcarent/transcarent/campaigns/transcarent-healthcare-handled-email.webp",
-          "width": 1320,
-          "height": 4530,
-          "alt": "Healthcare Handled email: “You focus on health. We’ll handle the hassles.” with a checklist of handled tasks, a four-card services grid with photography and product UI, three numbered steps and the indigo services footer.",
-          "caption": "Healthcare Handled",
-          "reviewedRatio": true
+          "label": "Email details",
+          "images": [
+            {
+              "image": "/media/transcarent/transcarent/campaigns/transcarent-member-activation-benefits.webp",
+              "width": 1240,
+              "height": 1090,
+              "alt": "Member Activation benefits module: “What you get:” with cards for live conversations with top specialists alongside institution logos, speedy care with a phone screen and lower prices on prescriptions.",
+              "caption": "Benefits module, Member Activation"
+            },
+            {
+              "image": "/media/transcarent/transcarent/campaigns/transcarent-lower-cost-comparison.webp",
+              "width": 1240,
+              "height": 880,
+              "alt": "Lower Cost comparison module for a knee replacement: a white without-Transcarent card with separate bills and a cost of $X,XXX beside a dark indigo with-Transcarent card listing a top care center, one flat price and a nurse, with a cost of $0.",
+              "caption": "Cost comparison, Lower Cost"
+            }
+          ],
+          "perRow": 2
         },
         {
-          "image": "/media/transcarent/transcarent/campaigns/transcarent-lower-cost-email.webp",
-          "width": 1320,
-          "height": 4536,
-          "alt": "Lower Cost email: “High quality. Less cost. Healthcare finally adds up.” with a man holding a phone showing care costs, a without-versus-with comparison for a knee replacement, three steps and the indigo services footer.",
-          "caption": "Lower Cost",
-          "reviewedRatio": true
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "stackBelow": 600,
-      "images": [
-        {
-          "image": "/media/transcarent/transcarent/campaigns/transcarent-member-activation-benefits.webp",
-          "width": 1240,
-          "height": 1090,
-          "alt": "Member Activation benefits module: “What you get:” with cards for live conversations with top specialists alongside institution logos, speedy care with a phone screen and lower prices on prescriptions.",
-          "caption": "Benefits module, Member Activation"
-        },
-        {
-          "image": "/media/transcarent/transcarent/campaigns/transcarent-lower-cost-comparison.webp",
-          "width": 1240,
-          "height": 880,
-          "alt": "Lower Cost comparison module for a knee replacement: a white without-Transcarent card with separate bills and a cost of $X,XXX beside a dark indigo with-Transcarent card listing a top care center, one flat price and a nurse, with a cost of $0.",
-          "caption": "Cost comparison, Lower Cost"
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "images": [
-        {
-          "image": "/media/transcarent/transcarent/campaigns/transcarent-mobile-human-first.webp",
-          "width": 750,
-          "height": 1528,
-          "alt": "Mobile layout of the human-first hero, centered: “Meet your healthcare advocate.” with a full-width Get started button above the checklist image.",
-          "caption": "Mobile, human-first"
-        },
-        {
-          "image": "/media/transcarent/transcarent/campaigns/transcarent-mobile-product-first.webp",
-          "width": 750,
-          "height": 1478,
-          "alt": "Mobile layout of the product-first hero, centered: “Paying too much for healthcare?” above the phone and smiling man.",
-          "caption": "Mobile, product-first"
-        },
-        {
-          "image": "/media/transcarent/transcarent/campaigns/transcarent-mobile-how-it-works.webp",
-          "width": 746,
-          "height": 2178,
-          "alt": "Mobile how-it-works module: three stacked photos numbered 01 to 03 for creating an account, adding family and reaching a doctor, with a Get started button.",
-          "caption": "Mobile, how it works"
+          "label": "Mobile",
+          "images": [
+            {
+              "image": "/media/transcarent/transcarent/campaigns/transcarent-mobile-human-first.webp",
+              "width": 750,
+              "height": 1528,
+              "alt": "Mobile layout of the human-first hero, centered: “Meet your healthcare advocate.” with a full-width Get started button above the checklist image.",
+              "caption": "Mobile, human-first"
+            },
+            {
+              "image": "/media/transcarent/transcarent/campaigns/transcarent-mobile-product-first.webp",
+              "width": 750,
+              "height": 1478,
+              "alt": "Mobile layout of the product-first hero, centered: “Paying too much for healthcare?” above the phone and smiling man.",
+              "caption": "Mobile, product-first"
+            },
+            {
+              "image": "/media/transcarent/transcarent/campaigns/transcarent-mobile-how-it-works.webp",
+              "width": 746,
+              "height": 2178,
+              "alt": "Mobile how-it-works module: three stacked photos numbered 01 to 03 for creating an account, adding family and reaching a doctor, with a Get started button.",
+              "caption": "Mobile, how it works"
+            }
+          ],
+          "perRow": 3
         }
       ]
     },

@@ -86,11 +86,9 @@
       "spacing": "generous"
     },
     {
-      "type": "gallery",
-      "layout": "justified",
-      "title": "",
+      "type": "presentation",
       "spacing": "regular",
-      "images": [
+      "slides": [
         {
           "image": "/media/meta-connect/meta-connect-07.webp",
           "width": 1920,
