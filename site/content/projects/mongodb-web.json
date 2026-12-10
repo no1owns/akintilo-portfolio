@@ -258,13 +258,26 @@
       "spacing": "generous"
     },
     {
-      "type": "video",
-      "title": "Atlas cluster builder walkthrough",
+      "type": "videoRow",
+      "columns": "2",
       "spacing": "regular",
-      "file": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-animation.mp4",
-      "poster": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-walkthrough-poster.webp",
-      "playback": "controls",
-      "width": "two-thirds"
+      "videos": [
+        {
+          "title": "Atlas cluster builder walkthrough",
+          "file": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-animation.mp4",
+          "poster": "/media/mongodb/mongodb-web/mongodb-atlas-cluster-builder-walkthrough-poster.webp",
+          "playback": "controls",
+          "width": 600,
+          "height": 338
+        },
+        {
+          "title": "Pricing calculator",
+          "image": "/media/mongodb/mongodb-web/mongodb-atlas-pricing-calculator.webp",
+          "width": 1280,
+          "height": 1280,
+          "alt": "Pricing calculator design: AWS, Google Cloud Platform and Azure provider choices, a region menu, an instance slider set to M20 with 2 GB RAM and 10 GB storage, an estimated cost of $0.08 per hour and a Get started free button."
+        }
+      ]
     },
     {
       "type": "gallery",
@@ -323,14 +336,6 @@
       "stackBelow": 900,
       "images": [
         {
-          "image": "/media/mongodb/mongodb-web/mongodb-atlas-pricing-calculator.webp",
-          "width": 1280,
-          "height": 1280,
-          "caption": "Pricing calculator",
-          "alt": "Pricing calculator design: AWS, Google Cloud Platform and Azure provider choices, a region menu, an instance slider set to M20 with 2 GB RAM and 10 GB storage, an estimated cost of $0.08 per hour and a Get started free button.",
-          "maxWidth": 560
-        },
-        {
           "image": "/media/mongodb/mongodb-web/mongodb-atlas-signup-faq.webp",
           "width": 2200,
           "height": 1460,
@@ -372,25 +377,32 @@
           "height": 1228,
           "alt": "Stitch hero exploration on white: “MongoDB Stitch, Backend as a Service” with Get started free and Watch the intro buttons beside a pattern of code-like bars, above customer logos.",
           "caption": "Hero exploration · Backend as a Service"
-        },
-        {
-          "image": "/media/mongodb/mongodb-web/mongodb-stitch-code-builder.webp",
-          "width": 2180,
-          "height": 1444,
-          "alt": "Stitch code builder module: language tabs for C++, C#, Java, Node.js and Python, a step selector, a C++ sample for inserting documents, and a Code Snippet panel with a Copy snippet button.",
-          "caption": "Code builder module"
         }
       ],
       "featureStack": true
     },
     {
-      "type": "video",
-      "title": "Designing for a Developer Platform",
+      "type": "videoRow",
+      "columns": "2",
       "spacing": "regular",
-      "file": "/media/mongodb/mongodb-web/video-mongodb-stitch.mp4",
-      "poster": "/media/mongodb/mongodb-web/video-mongodb-stitch-poster.webp",
-      "playback": "controls",
-      "caption": "Worked with MongoDB product marketing and product management on the web, campaign, and video assets for the Stitch launch."
+      "videos": [
+        {
+          "title": "Designing for a Developer Platform",
+          "file": "/media/mongodb/mongodb-web/video-mongodb-stitch.mp4",
+          "poster": "/media/mongodb/mongodb-web/video-mongodb-stitch-poster.webp",
+          "playback": "controls",
+          "caption": "Worked with MongoDB product marketing and product management on the web, campaign, and video assets for the Stitch launch.",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "title": "Code builder module",
+          "image": "/media/mongodb/mongodb-web/mongodb-stitch-code-builder.webp",
+          "width": 2180,
+          "height": 1444,
+          "alt": "Stitch code builder module: language tabs for C++, C#, Java, Node.js and Python, a step selector, a C++ sample for inserting documents, and a Code Snippet panel with a Copy snippet button."
+        }
+      ]
     },
     {
       "type": "sectionHeading",

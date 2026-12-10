@@ -417,6 +417,8 @@
   "cover": "/media/appomni/ai-assisted-design-systems/marlin-ai-motion-frames.png",
   "coverAlt": "Three selected frames from the original Marlin AI motion piece -- \"Surface,\" \"Prioritize,\" and \"Remediate\" -- each showing a staged interface reveal",
   "coverPosition": "center",
+  "cardImage": "/media/appomni/ai-assisted-design-systems/askomni-assistant.webp",
+  "cardImageAlt": "AskOmni, AppOmni's AI assistant, introducing itself (\"Hello, I'm your AppOmni assistant. I can help you explore the platform and your data.\") above two suggested questions and a \"Start a new chat\" field on a deep blue background",
   "featured": true,
   "relatedSlugs": [
     "appomni-web",

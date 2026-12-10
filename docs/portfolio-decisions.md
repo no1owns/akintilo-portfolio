@@ -12,6 +12,8 @@ Running log of durable creative/technical decisions for the akintilo-portfolio l
 
 **`videoRow` block.** The `video` block is full-width by design, and `videoPair` takes exactly two. `videoRow` takes 2 to 6 items with the same fields as `videoPair` and `columns` 2 or 3. Rows of three show two per row at 1100px and below; all rows stack on a phone. Applied to TripActions ("Liquid in motion", 2-up), the one published page where films stacked one per row. Single films that each open their own section stay full-width. Looping/controls behavior of each film is unchanged.
 
+**Follow-up.** MongoDB Web uses `videoRow` in its two film sections: the Atlas cluster builder walkthrough beside the pricing calculator, and the Stitch film beside the code builder module, each still moved from the gallery in its own section. The AI-Assisted Design Workflows card uses the AskOmni image (`cardImage`); the page cover is unchanged.
+
 ## 2026-12-09 — Transcarent case study (branch only, not merged)
 
 **Decision:** A standalone `/transcarent/` case study, "Making Healthcare Benefits More Human", built on branch `claude/transcarent-case-study` for review. It uses the existing Communications filter, since the site has no Campaign Art Direction, Digital Design or Creative Systems filters, and adding them would change the homepage filters for every project. It is not featured, so Selected Work is unchanged.
