@@ -490,25 +490,27 @@
       "spacing": "generous"
     },
     {
-      "type": "video",
-      "title": "TripActions Liquid at Money20/20",
-      "file": "/media/navan/visa/motion-tripactions-hero.mp4",
-      "poster": "/media/navan/tripactions/motion-tripactions-money2020-poster.webp",
-      "playback": "controls",
-      "width": 1920,
-      "height": 1080,
-      "caption": "Sound plays only when you start the film.",
-      "spacing": "regular"
-    },
-    {
-      "type": "video",
-      "title": "Goodbye Expenses, Hello Liquid",
-      "file": "/media/navan/tripactions/motion-tripactions-goodbye-expenses.mp4",
-      "poster": "/media/navan/tripactions/motion-tripactions-goodbye-expenses-poster.webp",
-      "playback": "controls",
-      "width": 1920,
-      "height": 1080,
-      "maxWidth": 760,
+      "type": "videoRow",
+      "columns": "2",
+      "videos": [
+        {
+          "title": "TripActions Liquid at Money20/20",
+          "file": "/media/navan/visa/motion-tripactions-hero.mp4",
+          "poster": "/media/navan/tripactions/motion-tripactions-money2020-poster.webp",
+          "playback": "controls",
+          "caption": "Sound plays only when you start the film.",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "title": "Goodbye Expenses, Hello Liquid",
+          "file": "/media/navan/tripactions/motion-tripactions-goodbye-expenses.mp4",
+          "poster": "/media/navan/tripactions/motion-tripactions-goodbye-expenses-poster.webp",
+          "playback": "controls",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
       "spacing": "regular"
     },
     {

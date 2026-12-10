@@ -2,6 +2,16 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-10 — AI-Assisted Design Workflows as a walkthrough; videos in a row
+
+**Page (`ai-assisted-design-systems.json`).** Rebuilt from the "AI Workflow Design · Version 2" Figma deck as a step-by-step walkthrough of how I use AI: process, then Define, Revise, Build, Extend, Encode, Automate, Explain and Motion, followed by what I tested and corrected, the responsibility split, the outcome and a closing takeaway. Only the AppOmni slides are used; the personal projects in the deck (Brief Generator, Form Studio, a fan game) and the earlier Navan/MongoDB slide are left out by Ayodeji's choice. Title unchanged. Every recreated-demonstration disclaimer is kept; the reconstructed brief is written in first person.
+
+**Low-resolution imagery.** The source screenshots are 1,100 to 1,500px wide, so no image renders wider than its native pixels at desktop. Images sit in rows of two or three (`perRow`, `singleRow`) or alone with `maxWidth` at or under native width. New files from Figma: the AskOmni opener, the Event Search reference, the initial/revised panels (exported at 2x from vector frames), the impossible-travel composition and four storyboard UIs. Where Figma's original was smaller than an existing repo file (logo placement, WebP export), the repo file was kept.
+
+**Motion System Studio.** The two near-identical crops (editor and presentation view) became one image, the full editor at its native 936px, up from about 590px. `motion-system-presentation.jpg` is no longer on the page. The Marlin AI film now plays at its native 512x640 instead of in a letterboxed 16:9 box.
+
+**`videoRow` block.** The `video` block is full-width by design, and `videoPair` takes exactly two. `videoRow` takes 2 to 6 items with the same fields as `videoPair` and `columns` 2 or 3. Rows of three show two per row at 1100px and below; all rows stack on a phone. Applied to TripActions ("Liquid in motion", 2-up), the one published page where films stacked one per row. Single films that each open their own section stay full-width. Looping/controls behavior of each film is unchanged.
+
 ## 2026-12-09 — Transcarent case study (branch only, not merged)
 
 **Decision:** A standalone `/transcarent/` case study, "Making Healthcare Benefits More Human", built on branch `claude/transcarent-case-study` for review. It uses the existing Communications filter, since the site has no Campaign Art Direction, Digital Design or Creative Systems filters, and adding them would change the homepage filters for every project. It is not featured, so Selected Work is unchanged.
