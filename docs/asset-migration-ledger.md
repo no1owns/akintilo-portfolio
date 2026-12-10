@@ -429,9 +429,9 @@ Full per-file migration plan for every file under `site/public/media/`. Generate
 | `/media/aa52baa50f821254.webp` | `/media/navan/tripactions/aa52baa50f821254.webp` | TripActions | tripactions | confirmed | tripactions.json |  |
 | `/media/b9a12ff730241ab2.webp` | `/media/navan/tripactions/b9a12ff730241ab2.webp` | TripActions | tripactions | confirmed | tripactions.json |  |
 | `/media/e1e23b2a83140b7c.webp` | `/media/navan/tripactions/e1e23b2a83140b7c.webp` | TripActions | tripactions | confirmed | tripactions.json |  |
-| `/media/motion-tripactions-ad-1.mp4` | `/media/navan/tripactions/motion-tripactions-ad-1.mp4` | TripActions | tripactions | confirmed | reel.json; tripactions.json |  |
-| `/media/motion-tripactions-ad-2.mp4` | `/media/navan/tripactions/motion-tripactions-ad-2.mp4` | TripActions | tripactions | confirmed | reel.json; tripactions.json |  |
-| `/media/motion-tripactions-ad-3.mp4` | `/media/navan/tripactions/motion-tripactions-ad-3.mp4` | TripActions | tripactions | confirmed | reel.json; tripactions.json |  |
+| `/media/motion-tripactions-hello-travel.mp4` | `/media/navan/tripactions/motion-tripactions-hello-travel.mp4` | TripActions | tripactions | confirmed | reel.json; tripactions.json |  |
+| `/media/motion-tripactions-bring-it-on.mp4` | `/media/navan/tripactions/motion-tripactions-bring-it-on.mp4` | TripActions | tripactions | confirmed | reel.json; tripactions.json |  |
+| `/media/motion-tripactions-future-of-work.mp4` | `/media/navan/tripactions/motion-tripactions-future-of-work.mp4` | TripActions | tripactions | confirmed | reel.json; tripactions.json |  |
 | `/media/motion-tripactions-goodbye-expenses-poster.webp` | `/media/navan/tripactions/motion-tripactions-goodbye-expenses-poster.webp` | TripActions | tripactions | confirmed | reel.json; tripactions.json |  |
 | `/media/motion-tripactions-goodbye-expenses.mp4` | `/media/navan/tripactions/motion-tripactions-goodbye-expenses.mp4` | TripActions | tripactions | confirmed | reel.json; tripactions.json |  |
 | `/media/motion-tripactions-hello-liquid-poster.webp` | `/media/navan/tripactions/motion-tripactions-hello-liquid-poster.webp` | TripActions | tripactions | confirmed | reel.json; tripactions.json |  |
