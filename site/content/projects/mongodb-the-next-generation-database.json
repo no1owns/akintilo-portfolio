@@ -352,8 +352,108 @@
     {
       "type": "sectionHeading",
       "title": "MongoDB Atlas",
-      "overview": "The tall ad makes room for a longer pitch. The portrait pairs the message with a laptop illustration. The wide banner places the message between the Atlas logo and the button.",
+      "overview": "The landing page gave each idea about Atlas its own screen and its own illustration, set on a dark circle with the leaf at the center. An earlier round drew the same scenes in flat green. The display ads carried the message out to other sites: the tall ad makes room for a longer pitch, the portrait pairs it with a laptop illustration and the wide banner places it between the Atlas logo and the button.",
       "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-lp-hero.webp",
+          "width": 2000,
+          "height": 1181,
+          "alt": "Atlas landing page hero: “MongoDB Atlas, cloud-hosted MongoDB service on AWS, Azure and GCP” with a Get started free button, beside a dark globe with database pins sweeping in on a navy-to-green band.",
+          "caption": "Landing page hero"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 700,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-lp-always-on-green.webp",
+          "width": 2000,
+          "height": 1250,
+          "alt": "Earlier round of the “Always on and durable” section: flat green database stacks around a laptop on a light ring, with warning and check badges.",
+          "caption": "Earlier round, flat green"
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-lp-always-on.webp",
+          "width": 2000,
+          "height": 1250,
+          "alt": "Final “Always on and durable” section: the same scene redrawn in teal and grey with leaf-marked databases around a laptop, inside a dark circle.",
+          "caption": "Final illustration style"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "perRow": 3,
+      "stackOnPhone": true,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-lp-automated.webp",
+          "width": 2000,
+          "height": 1250,
+          "alt": "“Fully automated and elastic” section: a grid of teal and grey database cylinders linked to a large central database, inside a dark circle.",
+          "caption": "Fully automated and elastic"
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-lp-secure.webp",
+          "width": 2000,
+          "height": 1250,
+          "alt": "“Secure from the start” section: a teal database held inside a glowing hexagon, inside a dark circle.",
+          "caption": "Secure from the start"
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-lp-metrics.webp",
+          "width": 2000,
+          "height": 1250,
+          "alt": "“The metrics and tools you need, all in one platform” section: a central database flanked by round icons for charts, settings, alerts and performance.",
+          "caption": "Metrics and tools"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "spacing": "regular",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "stackBelow": 700,
+      "images": [
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-lp-regions.webp",
+          "width": 2000,
+          "height": 1250,
+          "alt": "“Available in a nearby region on your preferred cloud” section: a dotted map of the Americas with colored pins for AWS, Azure and Google Cloud regions.",
+          "caption": "Cloud regions"
+        },
+        {
+          "image": "/media/mongodb/mongodb-the-next-generation-database/mongodb-atlas-lp-pricing.webp",
+          "width": 2000,
+          "height": 1250,
+          "alt": "“Pay only for what you consume” pricing section: cloud provider choices, a region menu, an instance slider set to M20 at $0.08 an hour, and an M0 Free Tier card.",
+          "caption": "Pricing calculator"
+        }
+      ]
     },
     {
       "type": "gallery",
@@ -524,11 +624,7 @@
   "cardImage": "/media/mongodb/mongodb-the-next-generation-database/mongodb-next-generation-leaf-detail.webp",
   "cardImageAlt": "Detail of the Next Generation homepage illustration: a split leaf rising from glass data blocks, linked to people at desks and on their phones.",
   "featured": true,
-  "relatedSlugs": [
-    "mongodb-web",
-    "dream-big",
-    "mongodb-events"
-  ],
+  "relatedSlugs": ["mongodb-web", "dream-big", "mongodb-events"],
   "companyFolder": "mongodb",
   "collection": "mongodb",
   "coverCaption": "Mockup of the Next Generation campaign on a street wall."
