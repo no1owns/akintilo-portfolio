@@ -215,31 +215,6 @@
       "stackBelow": 600,
       "images": [
         {
-          "image": "/media/transcarent/transcarent/campaigns/transcarent-healthcare-handled-hero.webp",
-          "width": 1240,
-          "height": 920,
-          "alt": "Healthcare Handled hero detail: bold indigo headline on lavender, a $0 cost-to-you tag and a frosted card of completed tasks over a woman in an armchair.",
-          "caption": "Healthcare Handled hero"
-        },
-        {
-          "image": "/media/transcarent/transcarent/campaigns/transcarent-lower-cost-hero.webp",
-          "width": 1240,
-          "height": 920,
-          "alt": "Lower Cost hero detail: “High quality. Less cost. Healthcare finally adds up.” beside a phone showing what care could cost with Transcarent, held by a smiling man.",
-          "caption": "Lower Cost hero"
-        }
-      ]
-    },
-    {
-      "type": "gallery",
-      "title": "",
-      "spacing": "regular",
-      "layout": "justified",
-      "singleRow": true,
-      "separate": true,
-      "stackBelow": 600,
-      "images": [
-        {
           "image": "/media/transcarent/transcarent/campaigns/transcarent-member-activation-benefits.webp",
           "width": 1240,
           "height": 1090,
@@ -411,7 +386,6 @@
     },
     {
       "type": "sectionHeading",
-      "eyebrow": "Closing",
       "title": "Across channels",
       "spacing": "generous"
     },

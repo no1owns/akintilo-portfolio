@@ -1,0 +1,109 @@
+{
+  "slug": "docusign-for-evernote",
+  "title": "DocuSign for Evernote",
+  "category": "Partnerships",
+  "order": 18.5,
+  "published": true,
+  "company": "DocuSign / Evernote",
+  "role": "Director of Creative Services",
+  "summary": "Digital campaign concepts introducing DocuSign to Evernote users after the two platforms integrated.",
+  "overview": "Following DocuSign's integration with Evernote, I developed digital campaign concepts informed by research into the platform and opportunities to introduce DocuSign to its users.",
+  "outcomes": [],
+  "cover": "/media/docusign/evernote/docusign-evernote-app-center-listing.webp",
+  "coverAlt": "DocuSign Ink listed in the Evernote App Center, with the Ink app icon, a hero graphic and an overview of the integration",
+  "coverPosition": "center",
+  "featured": false,
+  "relatedSlugs": [
+    "docusign-brand-system",
+    "docusign-enterprise-campaign",
+    "microsoft-docusign"
+  ],
+  "companyFolder": "docusign",
+  "collection": "docusign",
+  "blocks": [
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Research",
+      "title": "Where DocuSign met Evernote",
+      "overview": "Before the concepts, I looked at how DocuSign Ink showed up for Evernote users: in Evernote's App Center (above), on its blog and inside the app itself.",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/docusign/evernote/docusign-evernote-blog-spotlight.webp",
+          "width": 2256,
+          "height": 1598,
+          "alt": "The Evernote Blog's “Trunk Spotlight” post on managing signed documents on the go with DocuSign Ink and Evernote",
+          "caption": "Evernote blog spotlight",
+          "maxWidth": 1100
+        }
+      ],
+      "centerRows": true
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "perRow": 3,
+      "stackOnPhone": true,
+      "separate": true,
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/docusign/evernote/docusign-evernote-ink-get-signatures.webp",
+          "width": 640,
+          "height": 1136,
+          "alt": "DocuSign Ink iPhone screen “Get Signatures” offering document sources: Camera, Photos, Google, Dropbox, Box and Evernote",
+          "caption": "Evernote as a document source in DocuSign Ink"
+        },
+        {
+          "image": "/media/docusign/evernote/docusign-evernote-ink-settings.webp",
+          "width": 640,
+          "height": 1136,
+          "alt": "DocuSign Ink settings screen listing third-party document sources, including Google Drive, Dropbox, Box and Evernote",
+          "caption": "Linking Evernote in settings"
+        },
+        {
+          "image": "/media/docusign/evernote/docusign-evernote-ink-allow-access.webp",
+          "width": 640,
+          "height": 1136,
+          "alt": "Evernote authorization screen asking to allow DocuSign Ink to create, update and list notes, with Authorize and Decline buttons",
+          "caption": "Authorizing DocuSign Ink in Evernote"
+        }
+      ],
+      "caption": "Platform research: the integration as Evernote and DocuSign Ink users saw it."
+    },
+    {
+      "type": "sectionHeading",
+      "eyebrow": "Campaign concepts",
+      "title": "Six ways to say hello",
+      "overview": "The concepts paired the Evernote and DocuSign Ink marks and spoke to Evernote users, from a simple download prompt to real estate messages such as “Close listings faster.”",
+      "spacing": "generous"
+    },
+    {
+      "type": "gallery",
+      "title": "",
+      "layout": "justified",
+      "singleRow": true,
+      "separate": true,
+      "spacing": "regular",
+      "images": [
+        {
+          "image": "/media/docusign/evernote/docusign-evernote-campaign-concepts.webp",
+          "width": 1400,
+          "height": 274,
+          "alt": "Six square digital campaign concepts labeled A to F, each pairing the Evernote elephant with the DocuSign Ink mark: a download arrow, a green Evernote notebook, a “Close listings faster” house, a “Sold, make your clients happy” house, a black-and-white split, and a green “Close listings faster” layout",
+          "caption": "Concepts A to F",
+          "reviewedRatio": true
+        }
+      ]
+    }
+  ]
+}
