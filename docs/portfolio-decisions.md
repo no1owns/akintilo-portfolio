@@ -2,6 +2,37 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-10 (fourth pass) — Consolidation batch 2: homepage experience
+
+- **Hero line field.** Ported from the legacy portfolio's canvas hero (`web-portfolio/portfolio.js`). The pure maths is in `src/heroLineField.js` (tested); the `HeroLineField` component is in `App.jsx`.
+  - Ivory strokes at low opacity warm toward the accent near the pointer. A CSS mask keeps them faintest behind the headline.
+  - It animates only while the pointer moves or lines are settling, then stops: 0 frames idle, about 7 seconds to settle after the pointer leaves.
+  - It pauses off screen and in hidden tabs.
+  - Reduced motion, touch-sized screens and widths of 560px or less get one static, sparser frame with no listeners.
+  - It is DPR-scaled with `pointer-events:none`, so text selection and links are unaffected.
+  - None of the legacy GSAP, typewriter or scroll choreography came over.
+- **Positioning.** `settings.intro`: "I work across brand, creative direction and digital design, helping teams communicate complex ideas and create experiences that connect with people." The headline and hero actions are unchanged.
+- **Recommendations.** The `Recommendations` component renders `content/recommendations.json`.
+  - The homepage shows Beverly, Greg and Mel after Selected Work; About shows all five.
+  - Editorial serif quotes with name and relationship. No cards, carousel, ratings, photos or quote-mark ornaments.
+  - Labelled as LinkedIn excerpts, with no LinkedIn request.
+- **Capability taxonomy** (`src/taxonomy.js`, tested).
+  - Six primary categories: Brand Systems, Campaigns and Partnerships, Web and Digital Experiences, Presentations and Storytelling, Events and Environments, Creative Tools and AI.
+  - Optional `capabilities` tags put a project under extra filters while its card keeps one label.
+  - Old `?category=` values map forward: Partnerships → Campaigns and Partnerships; Technical Storytelling and Communications → Presentations and Storytelling. The five legacy category paths still prerender.
+  - Mapping:
+    - Brand Systems: Secureframe, MongoDB, TripActions, DocuSign, AppOmni, Gong.
+    - Campaigns and Partnerships: DocuSign Enterprise, Microsoft, Evernote, Visa, Lufthansa, MongoDB IPO, Lyft, Transcarent.
+    - Web and Digital Experiences: MongoDB Web, Secureframe Web, AppOmni Web, TripActions onboarding, Modern Assurance.
+    - Presentations and Storytelling: Meta Connect, BetterUp, Giant Ideas film, Loft, LILT, MongoDB values and posters.
+    - Events and Environments: Apollo, AppOmni events, TRAVERSE, MongoDB events, Momentum, Dream Big, event overview.
+    - Creative Tools and AI: AI-Assisted Design Workflows, Linx.
+- **Selected Work.** Still 12 cards; Brand Systems drops from 8 to 4.
+  - Added: TripActions x Visa.
+  - Moved to All Work: Gong.
+  - Transcarent stays out until publishing permission is confirmed.
+  - Mix: 4 Brand Systems, 2 Campaigns, 2 Presentations, 2 Creative Tools and AI, 1 Web, 1 Events. A test keeps it balanced.
+
 ## 2026-12-10 (third pass) — Consolidation batch 1: content corrections and additions
 
 - **DocuSign for Evernote** (`/docusign-for-evernote`, Partnerships, DocuSign collection). The six Figma assets (file DAYrHae4PADZuAd8PWutxH, nodes 36:19–36:14) were exported from their full-resolution sources into `media/docusign/evernote/`. A perceptual-hash check found no existing copies. The App Center listing, blog spotlight and DocuSign Ink screens are captioned as platform research; the six square concepts are the original creative. The concept strip's source is only 1,400px wide, so it shows at native size.

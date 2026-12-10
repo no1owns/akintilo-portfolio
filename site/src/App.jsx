@@ -6,6 +6,9 @@ import reel from '../content/reel.json';
 import {bentoShapeFor} from './bento.js';
 import {justifiedTargetHeight, computeJustifiedRows, computeFeatureStack} from './justified.js';
 import {isLongFormPresentation, longFormAriaLabel} from './longform.js';
+import {FIELD, buildField, stepLine} from './heroLineField.js';
+import {CATEGORIES, PATH_ALIASES, normalizeCategory, projectMatches} from './taxonomy.js';
+import recommendationData from '../content/recommendations.json';
 // GA4-ready measurement (2026-11): pushes to the existing GTM dataLayer (container
 // GTM-M57JKC34, loaded site-wide in index.html). Inert on its own -- no network call,
 // no new tag -- until GTM is configured to pick these events up. SSR-safe since
@@ -21,11 +24,12 @@ const experimentFiles=import.meta.glob('../content/experiments/*.json',{eager:tr
 const experiments=Object.values(experimentFiles).filter(e=>e.published).sort((a,b)=>a.order-b.order);
 const collectionFiles=import.meta.glob('../content/collections/*.json',{eager:true,import:'default'});
 const collections=Object.values(collectionFiles).filter(c=>c.published).sort((a,b)=>(a.order||0)-(b.order||0));
-const cats=['All','Brand Systems','Partnerships','Technical Storytelling','Communications','Events and Environments'];
-const aliases={'brand-storytelling':'Brand Systems','partnership-campaigns':'Partnerships','technical-storytelling':'Technical Storytelling','communications':'Communications','events-and-environments':'Events and Environments'};
+const cats=['All',...CATEGORIES];
+const aliases=PATH_ALIASES;
+const recommendations=(recommendationData.recommendations||[]).filter(r=>r.published);
 // The homepage lands on 'Selected' (the curated featured grid, no chip pressed). 'All' is a
 // real filter showing every published project, reachable at /?category=All (2026-12).
-function categoryFromLocation(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');if(aliases[path])return aliases[path];const qp=new URLSearchParams(location.search).get('category');return cats.includes(qp)?qp:'Selected';}
+function categoryFromLocation(){const path=decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');if(aliases[path])return aliases[path];const qp=normalizeCategory(new URLSearchParams(location.search).get('category'));return qp||'Selected';}
 const workURL=(c)=>c==='Selected'?'/':'/?category='+encodeURIComponent(c)+'#work';
 export function safeURL(value){try {const u=new URL(value,location.origin);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}}
 export function mediaURL(value){if(!value)return '';return value.startsWith('/media/')?value:safeURL(value);}
@@ -600,6 +604,60 @@ function ExperimentsPage(){
   </>;
 }
 function ExperimentDetail({e}){return <><header className="project-intro"><a className="eyebrow" href="/experiments">Experiments <Arrow/></a><h1>{e.title}</h1><p className="summary">{e.summary}</p>{e.format&&<dl><div><dt>Format</dt><dd>{e.format}</dd></div></dl>}</header>{e.cover&&<figure className="project-hero"><Img src={mediaURL(e.cover)} alt={e.coverAlt||e.title} loading="eager" style={{objectPosition:e.coverPosition||'center'}}/></figure>}<section className="overview"><h2>About this experiment</h2><div><Text>{e.overview}</Text></div></section>{e.gallery?.length>0&&<Blocks blocks={[{type:'gallery',title:'',columns:'2',spacing:'regular',layout:'justified',images:e.gallery.map(im=>({...im}))}]}/>}{(e.liveUrl||e.sourceUrl)&&<a className="text-link" href={safeURL(e.liveUrl||e.sourceUrl)} target="_blank" rel="noreferrer">{e.liveUrl?'Visit live project':'View source'} <Arrow/></a>}</>;}
+// Hero line field (2026-12): a quiet canvas of short strokes behind the hero, adapted from
+// the legacy portfolio. Decorative only (aria-hidden, pointer-events:none), so text selection
+// and links behave normally. It draws a single static frame under reduced motion and on
+// touch-sized screens, animates only while the pointer moves or lines are still settling,
+// and pauses when the hero is off screen or the tab is hidden. Maths: heroLineField.js.
+function HeroLineField(){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const canvas=ref.current;const hero=canvas&&canvas.parentElement;
+    const ctx=canvas&&canvas.getContext&&canvas.getContext('2d');
+    if(!hero||!ctx)return;
+    const still=prefersReducedMotion()||window.matchMedia('(pointer: coarse)').matches||window.innerWidth<=560;
+    let lines=[],w=0,h=0,raf=0,onScreen=true,pointer=null;
+    const draw=()=>{
+      ctx.clearRect(0,0,w,h);ctx.lineWidth=1;let moving=false;const half=FIELD.length/2;
+      for(const l of lines){
+        const {alpha,emphasis,moving:m}=stepLine(l,pointer);if(m)moving=true;
+        // Ivory at rest, warming toward the accent near the pointer.
+        const r=Math.round(242-11*emphasis),g=Math.round(239-58*emphasis),b=Math.round(232-142*emphasis);
+        ctx.strokeStyle=`rgba(${r},${g},${b},${alpha})`;
+        const c=Math.cos(l.angle)*half,s=Math.sin(l.angle)*half;
+        ctx.beginPath();ctx.moveTo(l.x-c,l.y-s);ctx.lineTo(l.x+c,l.y+s);ctx.stroke();
+      }
+      return moving;
+    };
+    const loop=()=>{raf=0;if(draw()&&onScreen&&!document.hidden)raf=requestAnimationFrame(loop);};
+    const kick=()=>{if(!raf&&onScreen&&!document.hidden)raf=requestAnimationFrame(loop);};
+    const resize=()=>{
+      const dpr=Math.min(window.devicePixelRatio||1,2);w=hero.clientWidth;h=hero.clientHeight;
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+      lines=buildField(w,h,{spacing:still?FIELD.mobileSpacing:FIELD.spacing});draw();
+    };
+    const onMove=e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top};kick();};
+    const onLeave=()=>{pointer=null;kick();};
+    const onVisibility=()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else kick();};
+    const ro=new ResizeObserver(resize);ro.observe(hero);resize();
+    const io=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;if(!onScreen){cancelAnimationFrame(raf);raf=0;}else kick();});io.observe(hero);
+    if(!still){hero.addEventListener('pointermove',onMove,{passive:true});hero.addEventListener('pointerleave',onLeave);}
+    document.addEventListener('visibilitychange',onVisibility);
+    return()=>{cancelAnimationFrame(raf);ro.disconnect();io.disconnect();hero.removeEventListener('pointermove',onMove);hero.removeEventListener('pointerleave',onLeave);document.removeEventListener('visibilitychange',onVisibility);};
+  },[]);
+  return <canvas ref={ref} className="hero-lines" aria-hidden="true"/>;
+}
+// Recommendations (2026-12): verbatim LinkedIn excerpts from content/recommendations.json.
+// Editorial type in page flow: no cards, carousel, ratings, photos or oversized quote marks.
+function Recommendations({items,label,full}){
+  const id=useId();
+  if(!items.length)return null;
+  return <section className={`recommendations${full?' is-full':''}`} aria-labelledby={id}>
+    <p className="eyebrow" id={id}>{label}</p>
+    <div className="recommendations-list">{items.map(r=><figure key={r.name} className="recommendation"><blockquote><p>{r.quote}</p></blockquote><figcaption><span className="recommendation-name">{r.name}</span><span className="recommendation-meta">{[r.relationship,r.company].filter(Boolean).join(', ')}</span></figcaption></figure>)}</div>
+    <p className="recommendations-source">Excerpts from LinkedIn recommendations.</p>
+  </section>;
+}
 function Home({initial='Selected'}){
   const [filter,setFilter]=useState(cats.includes(initial)?initial:'Selected');
   const gridRef=useRef(null);
@@ -613,7 +671,7 @@ function Home({initial='Selected'}){
   },[]);
   const isSelected=filter==='Selected';
   const isAll=filter==='All';
-  const list=projects.filter(p=>isSelected||isAll||p.category===filter);
+  const list=projects.filter(p=>isSelected||isAll||projectMatches(p,filter));
   const visible=isSelected?list.filter(p=>p.featured):list;
   const heading=isSelected?'Selected work':isAll?'All work':filter;
   const onFilterClick=(c)=>{
@@ -631,7 +689,7 @@ function Home({initial='Selected'}){
     else {captureRects();setFilter(next);}
     toggleRef.current?.focus();
   };
-  return <div ref={ref}><section className="hero" data-reveal><h1>{settings.headline}</h1><p>{settings.intro}</p><a className="hero-link" href="#work">View selected work <Arrow/></a><div className="hero-actions-secondary"><a className="hero-link-secondary" href="/resume" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><a className="hero-link-secondary" href="/about">About my approach <Arrow/></a></div></section><section id="work" className="work" data-reveal><h2>{heading}</h2><p id="work-filters-label" className="eyebrow filters-label">Explore by capability</p><div className="filters" role="group" aria-labelledby="work-filters-label">{cats.map(c=><button key={c} aria-pressed={c===filter} className={c===filter?'active':''} onClick={()=>onFilterClick(c)}>{c}</button>)}</div><div id="work-grid" ref={gridRef} className={`project-grid columns-${settings.gridColumns||'2'} gap-${settings.gridGap||'comfortable'}`}>{visible.map(p=><Card key={p.slug} p={p}/>)}</div>{isSelected&&visible.length===0&&<p className="work-empty-hint">No featured picks yet — view all work to see everything.</p>}{(isSelected||isAll)&&<button type="button" ref={toggleRef} className="work-toggle text-link" aria-expanded={isAll} aria-controls="work-grid" onClick={onToggle}>{isAll?'Show selected work':'View all work'}<Arrow/></button>}</section></div>;
+  return <div ref={ref}><section className="hero" data-reveal><HeroLineField/><h1>{settings.headline}</h1><p>{settings.intro}</p><a className="hero-link" href="#work">View selected work <Arrow/></a><div className="hero-actions-secondary"><a className="hero-link-secondary" href="/resume" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><a className="hero-link-secondary" href="/about">About my approach <Arrow/></a></div></section><section id="work" className="work" data-reveal><h2>{heading}</h2><p id="work-filters-label" className="eyebrow filters-label">Explore by capability</p><div className="filters" role="group" aria-labelledby="work-filters-label">{cats.map(c=><button key={c} aria-pressed={c===filter} className={c===filter?'active':''} onClick={()=>onFilterClick(c)}>{c.replace(/ and /g,' & ')}</button>)}</div><div id="work-grid" ref={gridRef} className={`project-grid columns-${settings.gridColumns||'2'} gap-${settings.gridGap||'comfortable'}`}>{visible.map(p=><Card key={p.slug} p={p}/>)}</div>{isSelected&&visible.length===0&&<p className="work-empty-hint">No featured picks yet — view all work to see everything.</p>}{(isSelected||isAll)&&<button type="button" ref={toggleRef} className="work-toggle text-link" aria-expanded={isAll} aria-controls="work-grid" onClick={onToggle}>{isAll?'Show selected work':'View all work'}<Arrow/></button>}</section><Recommendations items={recommendations.filter(r=>r.homepage).slice(0,3)} label="What colleagues say"/></div>;
 }
 // Optional, CMS-editable case-study brief (2026-10) -- every field is independently
 // optional and renders no label/heading when empty, so existing project JSON without
@@ -665,7 +723,7 @@ function Project({p}){
   },[p.slug]);
   return <><header className="project-intro"><a className="eyebrow" href={'/?category='+encodeURIComponent(p.category)+'#work'}>All {p.category.toLowerCase()} <Arrow/></a>{collection&&<a className="eyebrow collection-link" href={'/'+collection.slug}>Part of the {collection.company} collection <Arrow/></a>}<h1>{p.title}</h1><p className="summary">{p.summary}</p><dl><div><dt>Company</dt><dd>{p.company}</dd></div><div><dt>Role</dt><dd>{p.role}</dd></div>{p.period&&<div><dt>Period</dt><dd>{p.period}</dd></div>}</dl></header>{p.heroScene?<div className="project-hero-scene"><SceneBlock block={p.heroScene} eager/></div>:<figure className="project-hero" style={p.coverMaxWidth&&p.coverWidth&&p.coverHeight?{maxWidth:`min(${Number(p.coverMaxWidth)}px, calc(78vh * ${p.coverWidth} / ${p.coverHeight}))`}:undefined}>{p.coverVideo?<HeroVideo p={p}/>:<Img src={mediaURL(p.cover)} alt={p.coverAlt} width={p.coverWidth} height={p.coverHeight} loading="eager"/>}{p.coverCaption&&<figcaption>{p.coverCaption}</figcaption>}</figure>}<section className="overview"><h2>The work</h2><div><Text>{p.overview}</Text></div></section><ProjectBrief brief={p.projectBrief}/>{p.outcomes?.length>0&&<section className="outcomes" aria-label="Project outcomes">{p.outcomes.map((o,i)=><div key={i}><strong>{o.value}</strong><p>{o.label}</p></div>)}</section>}<Blocks blocks={p.blocks}/>{related.length>0&&<section className="related-projects" aria-label="Related projects"><p className="eyebrow">Related work</p><div className="related-grid">{related.map(r=><Card key={r.slug} p={r} context="related"/>)}</div></section>}<nav className="project-next" aria-label="Next project"><span>Next project</span><a href={'/'+next.slug} onClick={()=>track('next_project_click',{slug:next.slug,title:next.title})}>{next.title}<Arrow/></a></nav></>;}
 function Collection({c}){const linked=(c.linkedProjects||[]).map(s=>projects.find(p=>p.slug===s)).filter(Boolean);return <><header className="project-intro collection-intro"><p className="eyebrow">Company collection</p><h1>{c.company}</h1><p className="summary">{c.scope}</p><dl>{c.role&&<div><dt>Role</dt><dd>{c.role}</dd></div>}{c.tenure&&<div><dt>Tenure</dt><dd>{c.tenure}</dd></div>}</dl></header>{c.cover&&<figure className="project-hero"><Img src={mediaURL(c.cover)} alt={c.coverAlt||c.company} loading="eager"/></figure>}<Blocks blocks={c.blocks}/>{linked.length>0&&<section className="collection-projects" aria-label="Projects in this collection"><h2>Projects</h2><div className="project-grid columns-2 gap-comfortable">{linked.map(p=><Card key={p.slug} p={p}/>)}</div></section>}{c.additionalWork?.length>0&&<section className="additional-work" aria-label="Additional work"><h2>Additional work</h2><p className="additional-work-intro">Work that doesn't yet have a standalone case study but is part of the record.</p><div className="additional-work-grid">{c.additionalWork.map((item,i)=><figure key={i} className="additional-work-item"><Img src={mediaURL(item.image)} alt={item.imageAlt||item.title||''}/><figcaption><strong>{item.title}</strong>{item.note&&<span>{item.note}</span>}</figcaption></figure>)}</div></section>}</>;}
-function About(){return <section className="simple-page about-page"><div className="about-intro"><div><p className="eyebrow">About Ayo</p><h1>The story.<br/>The system.<br/>The people using it.</h1></div>{settings.aboutPhoto&&<figure className="about-photo"><Img src={mediaURL(settings.aboutPhoto)} alt={settings.aboutPhotoAlt||''} loading="eager"/></figure>}</div><Text>{settings.about}</Text><a href="/resume" className="text-link" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a>{settings.awards?.length>0&&<section className="awards" aria-label="Awards and recognitions"><p className="eyebrow">Awards and recognitions</p>{settings.awards.map((a,i)=><div key={i}><h2>{a.title}</h2><p>{a.detail}</p></div>)}</section>}</section>;}
+function About(){return <section className="simple-page about-page"><div className="about-intro"><div><p className="eyebrow">About Ayo</p><h1>The story.<br/>The system.<br/>The people using it.</h1></div>{settings.aboutPhoto&&<figure className="about-photo"><Img src={mediaURL(settings.aboutPhoto)} alt={settings.aboutPhotoAlt||''} loading="eager"/></figure>}</div><Text>{settings.about}</Text><a href="/resume" className="text-link" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><Recommendations items={recommendations} label="Recommendations" full/>{settings.awards?.length>0&&<section className="awards" aria-label="Awards and recognitions"><p className="eyebrow">Awards and recognitions</p>{settings.awards.map((a,i)=><div key={i}><h2>{a.title}</h2><p>{a.detail}</p></div>)}</section>}</section>;}
 function Resume(){return <section className="simple-page"><p className="eyebrow">Experience</p><h1>Brand, web,<br/>and creative direction.</h1>{settings.resume&&<a className="text-link" href={mediaURL(settings.resume)} download onClick={()=>track('resume_download',{})}>Download résumé <Arrow/></a>}<div className="experience">{[['AppOmni','Senior Visual Designer','Dec 2024–Oct 2026'],['Forge HQ','Founder, Creative Director','2020–Present'],['Meta, via TEKSystems','Creative Consultant, Keynote Storytelling (Contract)','2025'],['Secureframe','Principal Designer','2022–2024'],['Navan (TripActions)','Director of Design','2019–2022'],['MongoDB','Creative Director','2015–2019'],['DocuSign','Director of Creative Services','2012–2015']].map(([a,b,c])=><div key={a}><h2>{a}</h2><p>{b}</p><span>{c}</span></div>)}</div></section>;}
 const CONTACT_EMAIL='ayoakintilo@gmail.com';
 function ContactForm(){

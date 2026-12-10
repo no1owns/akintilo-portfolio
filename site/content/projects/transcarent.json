@@ -1,7 +1,10 @@
 {
   "slug": "transcarent",
   "title": "Making Healthcare Benefits More Human",
-  "category": "Communications",
+  "category": "Campaigns and Partnerships",
+  "capabilities": [
+    "Web and Digital Experiences"
+  ],
   "order": 26.5,
   "published": true,
   "company": "Transcarent",

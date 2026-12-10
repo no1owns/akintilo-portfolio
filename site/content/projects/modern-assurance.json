@@ -1,7 +1,10 @@
 {
   "slug": "modern-assurance",
   "title": "Establishing Presence Online",
-  "category": "Brand Systems",
+  "category": "Web and Digital Experiences",
+  "capabilities": [
+    "Brand Systems"
+  ],
   "order": 27,
   "published": true,
   "company": "Modern Assurance",

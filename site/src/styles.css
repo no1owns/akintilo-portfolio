@@ -260,3 +260,26 @@
 .long-form-scroll:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
 .long-form-scroll img{display:block;width:100%;height:auto}
 @media(max-width:560px){.long-form-scroll{max-height:70vh}}
+/* Hero line field (2026-12): decorative canvas behind the hero copy. The mask keeps the
+   strokes faintest behind the headline so the type always leads. */
+.hero{position:relative;isolation:isolate}
+.hero>:not(.hero-lines){position:relative;z-index:1}
+.hero-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.6) 45%,#000 75%);mask-image:linear-gradient(100deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.6) 45%,#000 75%)}
+/* Recommendations (2026-12): editorial, in page flow. */
+.recommendations{margin:90px 0 10px;border-top:1px solid var(--border);padding-top:40px}
+.recommendations>.eyebrow{margin-bottom:28px}
+.recommendations-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}
+.recommendations.is-full .recommendations-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}
+.recommendation{margin:0;display:flex;flex-direction:column;gap:18px}
+.recommendation blockquote{margin:0}
+.recommendation blockquote p{font-family:var(--font-display);font-weight:400;font-size:clamp(21px,1.7vw,26px);line-height:1.32;letter-spacing:-.01em;margin:0;color:var(--text)}
+.recommendation figcaption{margin:0;font-size:15px;line-height:1.45;color:var(--text-secondary)}
+.recommendation-name{display:block;color:var(--text)}
+.recommendation-meta{display:block}
+.recommendations-source{margin:32px 0 0;font-family:var(--font-mono);font-size:12px;letter-spacing:.03em;color:var(--text-secondary)}
+.about-page .recommendations{margin-top:70px}
+@media(max-width:900px){.recommendations-list,.recommendations.is-full .recommendations-list{grid-template-columns:1fr;gap:36px}}
+@media(max-width:560px){.recommendations{margin-top:60px;padding-top:32px}}
+/* Six capability filters (2026-12): chips show "&" for "and" and sit a little closer so they
+   fit one line at desktop; cards and URLs keep the full category names. */
+.filters{column-gap:22px}
