@@ -1,0 +1,22 @@
+{
+  "redirects": [
+    {
+      "from": "brand-systems-and-web-performance",
+      "to": "/?category=Brand%20Systems#work",
+      "label": "the brand systems work",
+      "note": "Shared Security Brand page, sunset 2026-12."
+    },
+    {
+      "from": "mongodb-brand-campaign-mission-critical",
+      "to": "/dream-big#for-giant-ideas",
+      "label": "the For Giant Ideas campaign",
+      "note": "Legacy Adobe Portfolio page. Mission Critical became part of the Giant Ideas campaign."
+    },
+    {
+      "from": "mongodb-ipo-launch",
+      "to": "/mongodb-ipo-nasdaq-debut",
+      "label": "the MongoDB IPO campaign",
+      "note": "Legacy Adobe Portfolio page."
+    }
+  ]
+}

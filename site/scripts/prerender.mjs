@@ -3,6 +3,7 @@ import path from 'node:path';
 import {createServer} from 'vite';
 import {renderToString} from 'react-dom/server';
 import React from 'react';
+import {validateRedirects,redirectPage} from './redirects.mjs';
 const settings=JSON.parse(fs.readFileSync('content/settings.json'));
 const reel=JSON.parse(fs.readFileSync('content/reel.json'));
 const projects=fs.readdirSync('content/projects').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('content/projects/'+f))).filter(p=>p.published);
@@ -48,14 +49,12 @@ try{
   if(descriptions!==1)throw new Error(`${file} has ${descriptions} meta descriptions; expected exactly one.`);
   fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);
  }
- // Sunset routes (2026-12): an old URL becomes a small static page that sends visitors on,
- // so links people saved keep working. Not listed in the sitemap and marked noindex.
- const redirects={'brand-systems-and-web-performance':'/?category=Brand%20Systems#work'};
- for(const [from,to] of Object.entries(redirects)){
-  if(routes.includes(from))throw new Error(`/${from} is both a published page and a redirect.`);
-  const target=escape(to);
-  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moved | Ayodeji Akintilo</title><meta name="description" content="This page has moved."><meta name="robots" content="noindex"><link rel="canonical" href="${settings.siteUrl?escape(new URL(to,settings.siteUrl).href):target}"><meta http-equiv="refresh" content="0; url=${target}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p>This page has moved. <a href="${target}">Continue to the brand systems work</a>.</p></body></html>`;
-  fs.mkdirSync(path.join('dist/client',from),{recursive:true});fs.writeFileSync(path.join('dist/client',from,'index.html'),html);
+ // Sunset and legacy routes (2026-12): content/redirects.json, built by scripts/redirects.mjs.
+ // Not listed in the sitemap and marked noindex.
+ const {redirects}=JSON.parse(fs.readFileSync('content/redirects.json'));
+ validateRedirects(redirects,routes);
+ for(const r of redirects){
+  fs.mkdirSync(path.join('dist/client',r.from),{recursive:true});fs.writeFileSync(path.join('dist/client',r.from,'index.html'),redirectPage(r,settings.siteUrl));
  }
  if(settings.siteUrl)fs.writeFileSync('dist/client/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(r=>`<url><loc>${escape(new URL('/'+r,settings.siteUrl).href)}</loc></url>`).join('')}</urlset>`);
  fs.writeFileSync('dist/client/robots.txt',settings.siteUrl?'User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: '+new URL('/sitemap.xml',settings.siteUrl).href:'User-agent: *\nDisallow: /');

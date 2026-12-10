@@ -1,0 +1,55 @@
+{
+  "source": "LinkedIn recommendations, quoted verbatim as excerpts. Edit here; the site never calls LinkedIn.",
+  "recommendations": [
+    {
+      "name": "Beverly Nevalga",
+      "relationship": "Former direct manager",
+      "company": "AppOmni",
+      "date": "2026-11",
+      "quote": "Ayo Akintilo made AppOmni look like the company we always wanted to be.",
+      "supports": "Brand impact and creative execution",
+      "homepage": true,
+      "published": true
+    },
+    {
+      "name": "Greg Perotto",
+      "relationship": "Former direct manager",
+      "company": "DocuSign and TripActions",
+      "date": "2020-10",
+      "quote": "Ayo is an exceptionally talented designer with an unmatched work ethic. He leaps up to accountability at every opportunity.",
+      "supports": "Creative leadership and ownership",
+      "homepage": true,
+      "published": true
+    },
+    {
+      "name": "Mel Wong",
+      "relationship": "Former direct report",
+      "company": "MongoDB",
+      "date": "2018-10",
+      "quote": "Ayo was my manager at MongoDB while I was on the Brand Design team and was incredibly helpful in clearing the pathway for me and my career growth.",
+      "supports": "People leadership and development",
+      "homepage": true,
+      "published": true
+    },
+    {
+      "name": "Colm Shalvey",
+      "relationship": "Former senior colleague",
+      "company": "",
+      "date": "2022-12",
+      "quote": "In my experience, he is unique among creative partners I've worked with in terms of his ability to execute multiple different requests simultaneously while keeping a high level of quality.",
+      "supports": "Creative collaboration and delivery",
+      "homepage": false,
+      "published": true
+    },
+    {
+      "name": "Mia Feldbaum",
+      "relationship": "Client",
+      "company": "",
+      "date": "2026-11",
+      "quote": "He transformed my rough set of visual inspirations into a beautiful logo and a consistent visual story.",
+      "supports": "Independent client engagements",
+      "homepage": false,
+      "published": true
+    }
+  ]
+}
