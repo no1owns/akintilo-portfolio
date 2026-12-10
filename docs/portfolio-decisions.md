@@ -2,6 +2,20 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-10 (sixth pass) — Consolidation batch 4: self-contained site, navigation, launch prep
+
+- **External dependencies.** Content and source reference only GTM, the three public experiment tools (Creative Brief Generator, Form Studio, the game portal) and `siteUrl`. A Playwright sweep of every route found no requests to akintilo.com, work.akintilo.com, myportfolio or Adobe. Stale ROADMAP and launch-checklist lines are annotated as historical rather than deleted.
+- **Atlas cluster builder.** The local MP4 plays; nothing was re-imported.
+- **Experiments.** New `status` field (Live tool / Prototype / Concept), shown on cards and detail pages; all three current entries are live tools. The legacy lab's other entries are "in development" or "coming soon" with no working tool or artwork (Scene Generator, Brand Content Flywheel, Event Deck Generator, EPS-Agent, the design-tool and prompt ideas), so none were migrated.
+- **Navigation.**
+  - Every case study now opens with "← Selected work".
+  - "Next project" stays in the same company collection, then the same category, then overall order, and labels itself accordingly (e.g. "Next in DocuSign"). Logic is in `src/navigation.js`, tested.
+  - The DocuSign projects all relate to each other: Brand System, Enterprise, Microsoft, Evernote, Momentum.
+  - The nav's `aria-current` now works on prerendered (trailing-slash) pages.
+- **SEO.** `404.html` is now noindex. Canonicals and sitemap entries end in a slash to match GitHub Pages' folder URLs.
+- **Collection covers** can cap at their native width (`coverWidth`/`coverHeight`). The Secureframe collection cover no longer upscales past 913px.
+- **Production migration** is documented in `docs/production-migration.md`: `siteUrl` effects, legacy paths, launch order, HTTPS, Search Console and rollback. Nothing was executed.
+
 ## 2026-12-10 (fifth pass) — Consolidation batch 3: case-study components
 
 All of these are new or extended block types in `App.jsx`, with CMS types and previews in `admin/editor.js`. Layout maths is in `src/presentation.js` and tested. Every component keeps its content in normal page flow; interactive parts are additions, never the only way in.

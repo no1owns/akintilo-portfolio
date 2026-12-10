@@ -13,7 +13,7 @@ See `ROADMAP.md` → "Launch blockers" (as of the 2026-09-20 correction pass, ju
 - [x] `npm run test:sites` passes (4/4, verified 2026-09-20)
 - [x] No tracked `.DS_Store` files anywhere in the repo (fixed 2026-09-20)
 - [x] Content-reading scripts explicitly filter for `*.json` rather than reading every file in `content/projects/` (already true in `prerender.mjs`, `optimize-media.mjs`, and `App.jsx`'s `import.meta.glob`)
-- [ ] `site/content/settings.json` has real values for `siteUrl`, `email` or `contactUrl`, and `resume` (all currently blank — see `ROADMAP.md`)
+- [ ] `site/content/settings.json` has real values for `siteUrl`, `email` or `contactUrl`, and `resume` (all currently blank — see `ROADMAP.md`) *(2026-12: `siteUrl` is the preview domain until launch; see `docs/production-migration.md`.)*
 - [x] All 19 project JSON files reviewed for `[CONFIRM: ...]` placeholder text — 2 found (`linx-security.json`, `mongodb-beliefs-storyboard.json`), both correctly unpublished and not linked anywhere in the app; not a launch blocker (see `ROADMAP.md`)
 
 ## Desktop rendering
@@ -28,7 +28,7 @@ See `ROADMAP.md` → "Launch blockers" (as of the 2026-09-20 correction pass, ju
 - [x] Justified-grid final-row rebalance generalized from 1-image to any sparse trailing row (2026-10-22) — verified against the task's own worked 6-square/1229px example (only valid split is 3+3, confirmed by exhaustive search in the new unit tests) and in a real-browser pass on Security Brand Experiences. See `docs/portfolio-decisions.md`.
 - [x] Extreme-aspect-ratio screenshot fix (2026-10-22): the 1920×12516 Secureframe screenshot segmented into 8 legible pieces, each verified to load at its exact expected dimensions in a real-browser pass. `scripts/audit-gallery-ratios.mjs` added as an ongoing defensive check.
 - [x] Video blocks show controls, respect poster images, and do not autoplay with sound (verified 2026-10-22 for the 6 newly-placed case-study videos specifically — `playback:"controls"`, poster set, `autoplay=false` confirmed via direct DOM attribute checks in a real-browser pass; pre-existing project video blocks' autoplay convention is unchanged, by design)
-- [ ] Adobe-embedded videos (Visa, Lyft — 2 remaining, down from 4) load and play. `mongodb-web` and `mongodb-for-giant-ideas-video` resolved 2026-10-22 — both now use local video files, zero remaining Adobe iframes confirmed via a real-browser pass.
+- [ ] Adobe-embedded videos (Visa, Lyft — 2 remaining, down from 4) load and play. `mongodb-web` and `mongodb-for-giant-ideas-video` resolved 2026-10-22 — both now use local video files, zero remaining Adobe iframes confirmed via a real-browser pass. *(Resolved 2026-12: both are local files now; no Adobe iframes remain.)*
 
 ## Tablet rendering
 
@@ -73,7 +73,7 @@ See `ROADMAP.md` → "Launch blockers" (as of the 2026-09-20 correction pass, ju
 
 - [ ] Every changed image/video URL loads (re-check after any media migration batch)
 - [x] Poster images present for the 6 reel videos newly placed into case studies (2026-10-22) — generated from representative, non-transitional frames, verified by direct viewing; set on both the project-page block and the matching reel.json entry. Still outstanding for any pre-existing video block without one.
-- [ ] Adobe-hosted embeds (2 total, down from 4 — see "Desktop rendering") still resolve — flag immediately if `www-ccv.adobe.io` becomes unreachable, since there's no local fallback for Visa or Lyft yet
+- [ ] Adobe-hosted embeds (2 total, down from 4 — see "Desktop rendering") still resolve — flag immediately if `www-ccv.adobe.io` becomes unreachable, since there's no local fallback for Visa or Lyft yet *(Resolved 2026-12: none remain.)*
 
 ## Cross-browser
 

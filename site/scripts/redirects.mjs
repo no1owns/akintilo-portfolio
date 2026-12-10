@@ -14,9 +14,14 @@ export function validateRedirects(redirects,routes){
   }
 }
 
+// Site path for a route, with the trailing slash GitHub Pages uses for folder pages.
+export function pagePath(route){return route?'/'+route.replace(/^\/|\/$/g,'')+'/':'/';}
+
 export function redirectPage({to,label},siteUrl){
   const target=escapeHtml(to);
   // The canonical points at the successor page itself, without any #section anchor.
-  const canonical=siteUrl?escapeHtml(new URL(to.replace(/#.*$/,''),siteUrl).href):escapeHtml(to.replace(/#.*$/,''));
+  const base=to.replace(/#.*$/,'');
+  const path=/[?]/.test(base)||base==='/'?base:pagePath(base);
+  const canonical=siteUrl?escapeHtml(new URL(path,siteUrl).href):escapeHtml(path);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moved | Ayodeji Akintilo</title><meta name="description" content="This page has moved."><meta name="robots" content="noindex"><link rel="canonical" href="${canonical}"><meta http-equiv="refresh" content="0; url=${target}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p>This page has moved. <a href="${target}">Continue to ${escapeHtml(label||'the new page')}</a>.</p></body></html>`;
 }
