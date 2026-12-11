@@ -681,7 +681,7 @@ function useExpandTransition(gridRef){
 }
 function ExperimentCard({e}){
   const {primary,secondary}=experimentLinks(e);
-  const linkProps=(link)=>link.external?{target:'_blank',rel:'noopener noreferrer',aria-label:`${link.label}: ${e.title} (opens in a new tab)`}:{'aria-label':`${link.label}: ${e.title}`};
+  const linkProps=(link)=>link.external?{target:'_blank',rel:'noopener noreferrer','aria-label':`${link.label}: ${e.title} (opens in a new tab)`}:{'aria-label':`${link.label}: ${e.title}`};
   return <article className={`experiment-card${primary?' has-destination':''}`}>
     <div className="experiment-visual">{e.cover?<Img src={mediaURL(e.cover)} alt={e.coverAlt||e.title} style={{objectPosition:e.coverPosition||'center'}}/>:<span className="experiment-format" aria-hidden="true">{e.format}</span>}</div>
     <div className="experiment-body">
