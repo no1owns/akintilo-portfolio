@@ -1,5 +1,17 @@
 # Roadmap
 
+## Current priorities (2026-12-10)
+
+This section supersedes the historical backlog below. Current code and owner decisions take precedence over old snapshots.
+
+- Landed on main before this maintenance batch: Evernote and Modern Assurance project definitions, recommendation content, capability taxonomy, pointer-responsive hero, reusable presentation components, navigation improvements and legacy redirects. Prior consolidation logs report local replacements for Visa/Lyft and the Atlas animation. Verify current behavior before repeating old migration work.
+- Current maintenance batch: clickable experiment cards, regression coverage and living content/asset documentation. Review the PR build and visual behavior before merging.
+- Next experiment: wait for Ayo's working URL, then follow docs/content-management.md. No speculative record or placeholder card.
+- Before production: confirm publication rights (including Transcarent and testimonials), reconcile legacy paths, run full desktop/mobile/accessibility/media checks and approve final preview. See docs/launch-checklist.md and docs/production-migration.md. Main currently deploys preview.akintilo.com; do not change DNS without approval.
+- Ongoing: improve content and collections incrementally, keep originals and provenance, maintain stable routes, and favor continuous-scroll interview presentation. Online CMS OAuth and any separate preview hosting remain optional future work.
+
+## Historical milestones and backlog (retained for provenance)
+
 Living roadmap for replacing Adobe Portfolio with `akintilo-portfolio`. Updated as work lands — see `docs/portfolio-decisions.md` for the reasoning behind specific calls, and `docs/content-and-asset-inventory.md` for the full project-by-project audit this roadmap is drawn from.
 
 **Content accuracy policy:** never invent metrics, outcomes, dates, or attributions to make project pages look structurally consistent. A project without a verified quantified outcome stays qualitative — that's a content gap to flag, not something to paper over. See "no invented metrics" in `docs/portfolio-decisions.md`.

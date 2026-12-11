@@ -1,5 +1,19 @@
 # Launch checklist
 
+## Current release gate (2026-12-10)
+
+Use this section as the current release checklist; older checks below are retained as historical evidence, not proof of the current build.
+
+- [ ] Review the maintenance PR and its build/test results; confirm the experiment primary hit area, separate external action, keyboard focus, and no-destination case on desktop/mobile.
+- [ ] Verify all current routes, project/collection links and local media with npm run build, npm run test:sites and npm run audit:media.
+- [ ] Recheck actual rendered desktop/mobile/tablet layouts, reduced motion, lightbox, filters and continuous presentation mode.
+- [ ] Confirm public display permission for proposed client work and testimonials.
+- [ ] Reconcile all legacy URLs, verify self-contained media and no public links back to either legacy portfolio. Prior consolidation reported Adobe media removed; recheck rather than reimport.
+- [ ] Confirm final domain/SEO configuration and rollback plan in docs/production-migration.md; owner approval required before DNS or deployment changes.
+- [ ] After approved merge/cutover, verify Actions and actual deployed site. PR preview artifacts are not hosted previews.
+
+## Historical QA record
+
 This is the Phase 3 (Launch QA) checklist referenced by `ROADMAP.md`. Nothing below has been checked off yet unless noted — this document was created during the initial audit (2026-09-20), before the visual-refinement phase started. Update it in place as items are verified; don't create a second copy.
 
 ## Before any item below: real launch blockers must clear first
