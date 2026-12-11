@@ -1,3 +1,4 @@
+import {experimentLinks} from './experimentLinks.js';
 import React, {useState, useEffect, useRef, useLayoutEffect, useId, useContext, createContext} from 'react';
 import {flushSync} from 'react-dom';
 import {HiArrowLongRight} from 'react-icons/hi2';
@@ -679,17 +680,19 @@ function useExpandTransition(gridRef){
   return captureRects;
 }
 function ExperimentCard({e}){
-  const externalUrl=e.liveUrl||e.sourceUrl;
-  const externalLabel=e.liveUrl?'Visit live project':e.sourceUrl?'View source':null;
-  return <article className="experiment-card">
+  const {primary,secondary}=experimentLinks(e);
+  const linkProps=(link)=>link.external?{target:'_blank',rel:'noopener noreferrer','aria-label':`${link.label}: ${e.title} (opens in a new tab)`}:{'aria-label':`${link.label}: ${e.title}`};
+  return <article className={`experiment-card${primary?' has-destination':''}`}>
     <div className="experiment-visual">{e.cover?<Img src={mediaURL(e.cover)} alt={e.coverAlt||e.title} style={{objectPosition:e.coverPosition||'center'}}/>:<span className="experiment-format" aria-hidden="true">{e.format}</span>}</div>
     <div className="experiment-body">
-      {e.cover&&<span className="experiment-format">{e.format}{e.status&&<span className="experiment-status"> · {e.status}</span>}</span>}
+      <span className="experiment-format">{e.format}{e.status&&<span className="experiment-status"> · {e.status}</span>}</span>
       <h3>{e.title}</h3>
       <p>{e.summary}</p>
       {e.gallery?.length>0&&<div className="experiment-gallery">{e.gallery.slice(0,4).map((im,i)=><Img key={i} src={mediaURL(im.image)} alt={im.alt||''} loading="lazy"/>)}</div>}
-      {e.detailUrl&&<a className="text-link" href={e.detailUrl}>View experiment <Arrow/></a>}
-      {externalUrl&&<a className="text-link" href={safeURL(externalUrl)} target="_blank" rel="noreferrer" aria-label={`${externalLabel} — opens in a new tab`}>{externalLabel} <span aria-hidden="true">&#8599;</span></a>}
+      {primary&&<div className="experiment-actions">
+        <a className="text-link experiment-primary" href={primary.url} {...linkProps(primary)}>{primary.label} {primary.external?<span aria-hidden="true">&#8599;</span>:<Arrow/>}</a>
+        {secondary&&<a className="text-link experiment-secondary" href={secondary.url} {...linkProps(secondary)}>{secondary.label} <span aria-hidden="true">&#8599;</span></a>}
+      </div>}
     </div>
   </article>;
 }

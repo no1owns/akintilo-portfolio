@@ -2,6 +2,10 @@
 
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
+## 2026-12-10 — Maintenance and experiment navigation
+
+Owner approved completing the maintenance batch on a separate branch. Current instructions live in site/AGENTS.md, docs/content-management.md and docs/asset-management.md; historical logs remain intact. Experiment cards use a native stretched primary link: internal detail first, then live project, then source; a distinct external action remains independently accessible. Concepts without destinations are non-clickable. The new experiment will be added only when its URL and artwork are available. No changes to project selection, DNS or deployment configuration are intended. Regression checks added; PR build and visual QA must be verified separately.
+
 ## 2026-12-10 (sixth pass) — Consolidation batch 4: self-contained site, navigation, launch prep
 
 - **External dependencies.** Content and source reference only GTM, the three public experiment tools (Creative Brief Generator, Form Studio, the game portal) and `siteUrl`. A Playwright sweep of every route found no requests to akintilo.com, work.akintilo.com, myportfolio or Adobe. Stale ROADMAP and launch-checklist lines are annotated as historical rather than deleted.

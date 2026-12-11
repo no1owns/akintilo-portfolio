@@ -1,6 +1,21 @@
 # Ayo Akintilo portfolio
 
-Option 1 portfolio with original project media, responsive project pages, category filters, and a Decap content editor.
+A project-led portfolio for brand, creative direction, digital experiences and experiments. React/Vite, structured JSON content and a static GitHub Pages build.
+
+## Start here
+
+| Document | Purpose |
+| --- | --- |
+| [site/AGENTS.md](site/AGENTS.md) | Standing development and design instructions |
+| [Content management](docs/content-management.md) | Projects, collections, experiments, taxonomy and publishing |
+| [Asset management](docs/asset-management.md) | Import, provenance, curation, optimization and replacement |
+| [ROADMAP.md](ROADMAP.md) | Current priorities, followed by historical milestones |
+| [Portfolio decisions](docs/portfolio-decisions.md) | Historical decision log, newest first |
+| [Launch checklist](docs/launch-checklist.md) | Release and QA acceptance checks |
+| [Production migration](docs/production-migration.md) | Domain cutover and rollback plan |
+| [Legacy URL map](docs/legacy-url-map.md) | Compatibility routes and source history |
+
+Current code and JSON, plus the owner's latest explicit decisions, take precedence over older audit snapshots. Do not infer current inventory counts from historical reports.
 
 ## Run and edit
 
@@ -12,38 +27,38 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Visit `/admin/` and click Login for the **local** editor. The development command starts the local content server too. Local Publish saves files on this computer; it does not push GitHub or deploy a website.
+Open the URL printed by Vite. Visit /admin/ and click Login for the local Decap editor. Local Publish saves files locally; it does not push GitHub or deploy. Direct edits to the same JSON are also supported.
 
-- Site settings: edit the homepage, about copy, contact details, résumé PDF, and grid columns/spacing.
-- Projects: choose cover images, edit text, change project order and visibility.
-- Page sections: add and reorder text, images, galleries, image/text splits, and video links. Gallery columns, image placement, crop focus, and spacing are editable.
-- Media: choose an existing image or upload a new one. Add useful image descriptions.
-- Preview updates beside the fields. This is a structured block editor, not a freeform Adobe canvas.
+- Site configuration: site/content/settings.json
+- Projects: site/content/projects/*.json
+- Collections: site/content/collections/*.json
+- Experiments: site/content/experiments/*.json
+- Testimonials: site/content/recommendations.json
+- Reel: site/content/reel.json
+- Compatibility redirects: site/content/redirects.json
+- Media: site/public/media/
 
-## Build
+## Build and check
 
 ```sh
 cd site
 npm run build
 npm run test:sites
+npm run audit:media
 ```
 
-Static output is `site/dist/client`. The build generates HTML for each published project and the main pages, plus a 404 page. Existing project slugs are preserved. The Worker packaging is retained for compatibility but is not required by static hosting.
+Static output is site/dist/client. The build prerenders published routes, compatibility pages and a 404, and generates metadata and sitemap from siteUrl. The Sites worker packaging is retained for compatibility. The generated public/preview.css is copied from src/styles.css; do not hand-edit it.
 
-## Online editing and hosting
+## Deployment
 
-Online editing requires a Decap-compatible GitHub OAuth service. Set `VITE_CMS_AUTH_URL` to its HTTPS origin in the hosting build environment, then rebuild. The service must expose `/auth` and complete Decap's GitHub authentication flow. Keep its client secret on the OAuth server, never in a Vite variable or this repository. GitHub repository permissions control who can publish. No OAuth service or credentials are included in this build.
+The repository is no1owns/akintilo-portfolio. As of December 10, 2026 the configured site URL is https://preview.akintilo.com. The plan is to replace Adobe Portfolio at akintilo.com and the legacy site at work.akintilo.com; neither should be a runtime dependency. The production cutover requires owner approval.
 
-Production editing targets `no1owns/akintilo-portfolio`, branch `main`, with content under `site/content` and uploads under `site/public/media`. Configure the hosting provider to rebuild when `main` changes. Until authentication is configured, `/admin/` displays setup instructions rather than a nonworking login.
+Pushes to main trigger the live GitHub Pages deployment. Pull requests run a build and tests and attach a downloadable static preview artifact, not a hosted preview. Download and serve that artifact locally to review. Never describe a PR build as a live deployment.
 
-For a static host such as Cloudflare Pages: use `site` as the project root, `npm run build` as the build command, and `dist/client` as output. A GitHub Pages deployment needs to serve at the domain root because routes and asset paths start with `/`; the default `/akintilo-portfolio/` project URL is not configured.
+GitHub Pages must serve at the domain root. Follow docs/production-migration.md for custom domain, canonical URL, sitemap, HTTPS, legacy paths and rollback. A blank siteUrl intentionally suppresses indexing. Check current settings before release.
 
-Test a preview domain before connecting `akintilo.com`. DNS has not been changed. Set Public site URL in Site settings to the final HTTPS domain to enable indexing, canonical links, and the sitemap. It is currently blank, so builds discourage indexing. Add your contact email/link and optional résumé PDF before launch.
+Online Decap publishing requires a Decap-compatible GitHub OAuth service: set VITE_CMS_AUTH_URL to its HTTPS origin in the hosting build environment. The service must expose /auth and complete GitHub authentication. Keep secrets server-side. Without it, /admin/ displays setup instructions.
 
-## Content notes
+## Content safeguards
 
-19 projects were imported from the existing portfolio. 17 are visible. Linx Security and the MongoDB beliefs storyboard are retained as drafts pending attribution/content review. Drafts are not private: repository files and bundled content remain accessible. Do not store confidential material here.
-
-Project copy was checked against the supplied career data. Imported visuals remain the original portfolio work. Still images were optimized to WebP; animated GIFs are preserved. Some older embedded media still depend on their external provider.
-
-The `scripts/import-portfolio.py` and `scripts/curate-content.mjs` scripts document the initial migration. Do not rerun them over edited content. `images/` at repository root was already present and is preserved; active site media lives in `site/public/media`.
+Do not rerun initial migration scripts over edited content. Drafts are not private: repository and bundled content may still be accessible. Never commit confidential artwork or personal data. No invented outcomes or attribution. See the content and asset guides for routine changes.

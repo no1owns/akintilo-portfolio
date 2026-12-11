@@ -45,3 +45,38 @@ test('presentation view is a remembered URL setting with a visible exit', () => 
   assert.match(app, /'\?view='\+v/);
   assert.match(app, /Exit presentation view/);
 });
+
+test('experiment card destinations prefer internal detail, then live tool, then source', async () => {
+  const {experimentLinks}=await import('../src/experimentLinks.js');
+  const live='https://example.com/tool';
+  const source='https://example.com/source';
+  assert.deepEqual(experimentLinks({detailUrl:'/tool',liveUrl:live,sourceUrl:source}), {
+    primary:{url:'/tool',label:'View experiment',external:false},
+    secondary:{url:live,label:'Visit live project',external:true}
+  });
+  assert.deepEqual(experimentLinks({liveUrl:live,sourceUrl:source}), {
+    primary:{url:live,label:'Visit live project',external:true},secondary:null
+  });
+  assert.deepEqual(experimentLinks({sourceUrl:source}), {
+    primary:{url:source,label:'View source',external:true},secondary:null
+  });
+  assert.equal(experimentLinks({detailUrl:'/tool',sourceUrl:source}).secondary.url,source);
+  assert.deepEqual(experimentLinks({}),{primary:null,secondary:null});
+  assert.deepEqual(experimentLinks({detailUrl:'//other.com',liveUrl:'javascript:alert(1)',sourceUrl:'data:text/html,hello'}),{primary:null,secondary:null});
+  assert.equal(experimentLinks({liveUrl:'invalid',sourceUrl:source}).primary.url,source);
+});
+
+test('experiment card uses separate native anchors and a stretched primary hit area', () => {
+  const card=section('ExperimentCard');
+  assert.match(card,/experimentLinks\(e\)/);
+  assert.match(card,/primary&&/);
+  assert.match(card,/secondary&&/);
+  assert.match(card,/className="text-link experiment-primary" href=\{primary.url\}/);
+  assert.match(card,/className="text-link experiment-secondary" href=\{secondary.url\}/);
+  assert.match(card,/noopener noreferrer/);
+  assert.doesNotMatch(card,/<article[^>]*onClick/);
+  const css=fs.readFileSync(new URL('../src/styles.css',import.meta.url),'utf8');
+  assert.match(css,/\.experiment-primary::after\{[^}]*position:absolute;inset:0;z-index:1/);
+  assert.match(css,/\.experiment-secondary\{position:relative;z-index:2/);
+  assert.match(css,/\.experiment-primary:focus-visible::after\{/);
+});
