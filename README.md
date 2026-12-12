@@ -51,7 +51,7 @@ Static output is site/dist/client. The build prerenders published routes, compat
 
 ## Deployment
 
-The repository is no1owns/akintilo-portfolio. As of December 10, 2026 the configured site URL is https://preview.akintilo.com. The plan is to replace Adobe Portfolio at akintilo.com and the legacy site at work.akintilo.com; neither should be a runtime dependency. The production cutover requires owner approval.
+The repository is no1owns/akintilo-portfolio. The configured production URL is https://akintilo.com. On December 11, 2026 the owner moved the custom domain to GitHub Pages and reported successful DNS validation and access on a phone. GoDaddy temporary (302) forwarding from preview.akintilo.com is configured; HTTPS and deep-link preservation require verification. The legacy work.akintilo.com remains unchanged. No portfolio media depends on either legacy host. See the migration record for rollback and future staging.
 
 Pushes to main trigger the live GitHub Pages deployment. Pull requests run a build and tests and attach a downloadable static preview artifact, not a hosted preview. Download and serve that artifact locally to review. Never describe a PR build as a live deployment.
 

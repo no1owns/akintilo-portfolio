@@ -1,88 +1,56 @@
-# Production migration: preview.akintilo.com → akintilo.com
+# Production migration: preview.akintilo.com to akintilo.com
 
-Prepared 2026-12-10. **Nothing in this document has been executed.** akintilo.com still
-serves Adobe Portfolio and work.akintilo.com still serves the legacy GitHub portfolio. Run
-these steps only after Ayodeji approves the final migration.
+## Current status (2026-12-11)
 
-## Where things stand
+The owner approved the cutover, updated GoDaddy DNS and GitHub Pages custom domain, and reported a successful DNS check and the new portfolio loading on a phone. Some devices still showed cached Adobe 404 pages. GoDaddy temporary (302) forwarding for preview.akintilo.com was configured; end-to-end HTTPS forwarding and preservation of paths and query strings are not yet confirmed. Do not claim the migration is fully verified until the checks below pass.
 
-| Item | Today | At launch |
-|---|---|---|
-| New site host | GitHub Pages, `no1owns/akintilo-portfolio`, deployed by `.github/workflows/pages.yml` on every push to `main` | Same |
-| New site domain | `preview.akintilo.com` (set in the repo's Pages settings) | `akintilo.com` |
-| `site/content/settings.json` `siteUrl` | `https://preview.akintilo.com` | `https://akintilo.com` |
-| akintilo.com | Adobe Portfolio | GitHub Pages |
-| work.akintilo.com | Legacy GitHub portfolio (`no1owns/web-portfolio`, which has its own `CNAME`) | Redirect to akintilo.com, or retire later |
-| Analytics | GTM `GTM-M57JKC34` in `site/index.html` | Same; add akintilo.com to any GTM/GA host filters |
+Production uses no1owns/akintilo-portfolio and GitHub Actions on main. The siteUrl setting targets https://akintilo.com. The PR build generates an artifact, not a hosted staging site. No new repository is required for the current transition.
 
-## What `siteUrl` controls (`site/scripts/prerender.mjs`)
+| Host | Intended behavior |
+| --- | --- |
+| akintilo.com | Primary GitHub Pages portfolio |
+| www.akintilo.com | GitHub Pages redirect to apex |
+| preview.akintilo.com | GoDaddy temporary 302 forwarding to https://akintilo.com, pending verification |
+| work.akintilo.com | Existing legacy GitHub portfolio; unchanged |
 
-- **Canonical and `og:url`.** Every published page gets `<link rel="canonical">` pointing at
-  `siteUrl` plus the page path, with a trailing slash (`https://akintilo.com/visa/`). That
-  matches how GitHub Pages serves each prerendered folder.
-- **Open Graph and Twitter images.** These are absolute URLs built from `siteUrl`.
-- **Sitemap.** `dist/client/sitemap.xml` lists every published route: the homepage, About,
-  Experience, Contact, Experiments, each project, collection and experiment detail page, and
-  the legacy category pages. It leaves out `/reel` (unlisted), `404`, and redirect pages.
-- **robots.txt.** `Allow: /`, `Disallow: /admin/` and the sitemap URL. If `siteUrl` is ever
-  blank, robots.txt becomes `Disallow: /`, which is a deliberate safety net.
-- **Noindex.** `/reel`, `404.html` and every redirect page carry `noindex`.
+## DNS configuration
 
-Changing `siteUrl` is a one-line content change. The next deploy regenerates all of the above.
+The owner manages DNS at GoDaddy. Target apex A records: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. www CNAME points to no1owns.github.io. GoDaddy manages preview forwarding DNS; the observed forwarding A records were 15.197.225.128 and 3.33.251.168. work CNAME points to no1owns.github.io. Preserve unrelated DNS, mail and verification records. Do not modify DNS or Pages settings without owner approval.
 
-## Legacy path compatibility
+## Build and metadata
 
-See `docs/legacy-url-map.md`. In short:
+site/content/settings.json siteUrl controls canonical URLs, og:url, absolute social sharing images, sitemap and robots.txt through scripts/prerender.mjs. GitHub Actions deployment does not require a CNAME file. Keep existing routes and redirects. See legacy-url-map.md for old paths. The final production metadata must use https://akintilo.com, not preview.
 
-- Imported Adobe projects kept their slugs, so `/visa`, `/lyft`, `/dream-big`,
-  `/docusign-for-evernote`, `/modern-assurance` and the rest resolve unchanged.
-- `site/content/redirects.json` covers moved pages:
-  - `/mongodb-brand-campaign-mission-critical` → `/dream-big#for-giant-ideas`
-  - `/mongodb-ipo-launch` → `/mongodb-ipo-nasdaq-debut`
-  - `/brand-systems-and-web-performance` → Brand Systems filter
-- The five legacy category paths open the matching homepage filter.
-- **Before launch:** crawl the live Adobe site (or its sitemap) for every path it serves and
-  diff that against the new routes plus `redirects.json`. Add a redirect for anything missing.
+## Forge HQ experiments
 
-## Launch steps (in order)
+The owner completed the separate Forge HQ custom-domain migration and enabled HTTPS. The two tools are present in no1owns/ForgeHQ and the owner reported they load on another computer; some devices still returned a 404. Use https://www.theforgehq.com/projects/creative-brief-generator/ and https://www.theforgehq.com/projects/multistep-form-generator/ as live destinations. Keep source repository links and internal portfolio paths unchanged. Verify cross-network access before marking complete.
 
-1. **Freeze content** and confirm `main` is green: build, `npm run test:sites`, `npm run audit:media`.
-2. **Lower DNS TTLs** for `akintilo.com` and `www.akintilo.com` to 300 seconds, at least 24 hours ahead.
-3. **Record the current DNS records** for `akintilo.com`, `www` and `work`, including any
-   Adobe verification TXT records. These are the rollback values.
-4. **Update `siteUrl`** to `https://akintilo.com` in `site/content/settings.json`. Merge and let
-   Pages deploy. Until DNS moves, canonicals point at a host that still shows Adobe, so do
-   steps 4–6 in one session.
-5. **Set the custom domain** in the repo's Settings → Pages to `akintilo.com`. GitHub then
-   expects the apex to resolve to Pages. Optionally add `site/public/CNAME` containing
-   `akintilo.com` so the setting travels with the build.
-6. **Change DNS:**
-   - Apex `A` records to GitHub Pages (185.199.108.153, 185.199.109.153, 185.199.110.153,
-     185.199.111.153), plus `AAAA` records if wanted.
-   - `www` `CNAME` to `no1owns.github.io`.
-   - Remove the Adobe Portfolio records.
-7. **HTTPS.** Wait for GitHub to issue the certificate, then turn on "Enforce HTTPS" in the
-   Pages settings.
-8. **Verify:**
-   - `https://akintilo.com/` and `/visa/` return 200 with canonicals on akintilo.com.
-   - `/mongodb-ipo-launch/` forwards.
-   - `sitemap.xml` and `robots.txt` show akintilo.com.
-   - `http://` and `www.` redirect to `https://akintilo.com`.
-   - Social cards load in a link preview.
-9. **preview.akintilo.com.** GitHub Pages serves one custom domain per repository, so preview
-   stops pointing at this site once the domain changes. Either let it lapse, point it at a
-   separate preview build, or CNAME it to akintilo.com.
-10. **Search Console.** Add or verify the akintilo.com property, submit the new sitemap, and
-    use URL inspection on a few key pages.
-11. **work.akintilo.com.** Leave it serving until Ayodeji decides to retire it. When retired,
-    point it at akintilo.com, for example with a redirect page in `web-portfolio`.
+## Verification checklist
+
+- [ ] Production Actions build and deployment succeed.
+- [ ] Apex HTTPS loads new portfolio; www redirects correctly.
+- [ ] Canonical and og:url, sitemap.xml and robots.txt reference the apex.
+- [ ] Existing published project paths and compatibility redirects resolve; compare old Adobe paths where available.
+- [ ] preview HTTPS returns a temporary redirect and preserves case-study paths and query strings (test /visa/, /experiments/, /resume/ and a query parameter). If GoDaddy drops paths, use a path-preserving HTTPS redirect solution instead; do not silently send old deep links to the homepage.
+- [ ] Both external Forge HQ tools open on different networks and devices.
+- [ ] Legacy work site remains accessible.
+- [ ] Update Search Console, analytics host filters if needed, and resume/profile links.
+
+## Future staging
+
+Keep the temporary redirect while previously distributed resumes and links may still be used. Do not convert it to a permanent redirect or retire it automatically. When the owner approves repurposing preview.akintilo.com, establish independent staging hosting from the same source codebase, disable search indexing, and change forwarding only after staging is ready. Staging may need a separate deployment repository or hosting service. Preserve old case-study paths where possible.
 
 ## Rollback
 
-1. Restore the DNS records saved in step 3. Adobe Portfolio serves again once the low TTL expires.
-2. Remove the custom domain from the repo's Pages settings, or set it back to `preview.akintilo.com`.
-3. Set `siteUrl` back to `https://preview.akintilo.com` and redeploy, so canonicals stop
-   claiming akintilo.com.
+Original Adobe Portfolio DNS values, confirmed from the owner's Adobe settings screenshot on December 11:
 
-Adobe Portfolio stays intact throughout. Nothing in this repository changes or deletes it,
-so rollback is only a DNS and settings change.
+| Type | Host | Value |
+| --- | --- | --- |
+| A | @ | 151.101.128.119 |
+| A | @ | 151.101.192.119 |
+| A | www | 151.101.128.119 |
+| A | www | 151.101.192.119 |
+
+Retain the Adobe site and verification TXT records. To roll back with approval: remove conflicting GitHub apex A and www CNAME records, restore the four Adobe A records, remove preview forwarding, restore preview CNAME to no1owns.github.io, set Pages custom domain back to preview.akintilo.com, and revert siteUrl to https://preview.akintilo.com. Verify both hosts and HTTPS. Do not change unrelated DNS. A rollback may require propagation and certificate provisioning.
+
+The original pre-cutover plan remains available in Git history.

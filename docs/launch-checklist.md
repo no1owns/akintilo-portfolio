@@ -1,15 +1,16 @@
 # Launch checklist
 
-## Current release gate (2026-12-10)
+## Current release gate (2026-12-11)
 
 Use this section as the current release checklist; older checks below are retained as historical evidence, not proof of the current build.
 
-- [ ] Review the maintenance PR and its build/test results; confirm the experiment primary hit area, separate external action, keyboard focus, and no-destination case on desktop/mobile.
+- [x] Maintenance PR #71 merged after successful build/tests; owner reported the result looks good. Detailed interaction and accessibility checks remain separate.
 - [ ] Verify all current routes, project/collection links and local media with npm run build, npm run test:sites and npm run audit:media.
 - [ ] Recheck actual rendered desktop/mobile/tablet layouts, reduced motion, lightbox, filters and continuous presentation mode.
 - [ ] Confirm public display permission for proposed client work and testimonials.
 - [ ] Reconcile all legacy URLs, verify self-contained media and no public links back to either legacy portfolio. Prior consolidation reported Adobe media removed; recheck rather than reimport.
-- [ ] Confirm final domain/SEO configuration and rollback plan in docs/production-migration.md; owner approval required before DNS or deployment changes.
+- [x] Owner approved and configured akintilo.com as Pages custom domain and reported successful DNS check. Rollback values recorded in docs/production-migration.md.
+- [ ] Verify deployed canonical URLs, sitemap, HTTPS, www redirect and preview 302 forwarding (including path and query preservation) across networks. Verify both Forge HQ tool destinations.
 - [ ] After approved merge/cutover, verify Actions and actual deployed site. PR preview artifacts are not hosted previews.
 
 ## Historical QA record
