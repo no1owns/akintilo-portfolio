@@ -37,3 +37,5 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - Ayo approved the architectural spatial installation study: one interlocking composition with stone-like planes, dark metal, translucent glass, negative space and restrained motion. Avoid cartoon-like floating icons. The light installation contrasts with the existing dark editorial site.
 - Use actual authorized portfolio imagery, keep the biography accessible outside the interaction, and retain the career timeline and footer exploration. Presentation controls and expanded view apply only to individual project routes, not the global shell or company indexes.
 - Review desktop/mobile, WebGL fallback, reduced motion, keyboard controls and image provenance before merging.
+
+- Ayo's 2026-12-12 live review supersedes the light-gallery direction: Mind in Motion leads About, uses a dark architectural environment, integrates his actual portrait and biography, and retains the timeline below. Bottom exploration cards use one minimal black SVG arrow, never a Unicode arrow glyph. Keep the complete biography available in the installation.
