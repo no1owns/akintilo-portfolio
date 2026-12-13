@@ -19,3 +19,13 @@ export function comparisonPosition(value) {
   if (!Number.isFinite(n)) return 50;
   return Math.min(100, Math.max(0, n));
 }
+
+export function resolvePresentMode(view, saved = false) {
+  return view === 'present' ? true : view === 'normal' ? false : Boolean(saved);
+}
+
+export function presentationURL(location, view) {
+  const params = new URLSearchParams(location.search);
+  params.set('view', view === 'present' ? 'present' : 'normal');
+  return location.pathname + '?' + params.toString() + (location.hash || '');
+}

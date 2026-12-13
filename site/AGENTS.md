@@ -25,3 +25,5 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - Project and experiment cards should have native, keyboard-accessible primary links; experiment detail takes priority over live tool and source. Secondary actions remain independent. Concepts without a destination are not fake links.
 - Work on a branch and PR; main deploys the production website at akintilo.com. preview.akintilo.com is a temporary compatibility redirect, not a staging deployment. PR builds are downloadable artifacts, not hosted previews. Do not merge, change DNS or retire legacy sites without explicit approval. Verify actual build/test results and distinguish browser QA from source review.
 - Update the relevant content/asset guide for schema or workflow changes, ROADMAP for open work, and portfolio-decisions for durable decisions. Do not rewrite historical findings as if they were new.
+
+- Presentation mode must have a clear top-of-page entry and persistent exit, preserve URL filters and anchors, and show slides in original order in continuous scroll.
