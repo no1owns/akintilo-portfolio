@@ -1,5 +1,10 @@
 # Roadmap
 
+## About experience review (2026-12-12)
+
+- Review branch introduces the approved Mind in Motion study, collection-based career timeline, home/About scroll navigation, and project-only presentation mode. Do not merge until build, browser and owner review are complete. Original typeface artwork is still to be sourced; the specimen is a placeholder. The current implementation uses Three.js directly within React, not React Three Fiber.
+
+
 ## Current priorities (2026-12-11)
 
 This section supersedes the historical backlog below. Current code and owner decisions take precedence over old snapshots.
