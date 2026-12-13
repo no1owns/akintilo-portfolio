@@ -759,11 +759,21 @@ function HeroLineField(){
 // Recommendations (2026-12): verbatim LinkedIn excerpts from content/recommendations.json.
 // Editorial type in page flow: no cards, carousel, ratings, photos or oversized quote marks.
 function Recommendations({items,label,full}){
-  const id=useId();
+  const id=useId(), railId=useId(), rail=useRef(null);
+  const [position,setPosition]=useState({first:0,last:0,canPrev:false,canNext:false});
+  useEffect(()=>{
+    const el=rail.current;if(!el)return;
+    let frame=0;
+    const measure=()=>{frame=0;const cards=Array.from(el.children);const bounds=el.getBoundingClientRect();const visible=cards.map((card,i)=>({i,r:card.getBoundingClientRect()})).filter(({r})=>Math.min(r.right,bounds.right)-Math.max(r.left,bounds.left)>r.width*.5);const next={first:visible[0]?.i??0,last:visible.at(-1)?.i??0,canPrev:el.scrollLeft>2,canNext:el.scrollLeft+el.clientWidth<el.scrollWidth-2};setPosition(old=>Object.keys(next).every(k=>old[k]===next[k])?old:next)};
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure)};
+    const ro=new ResizeObserver(schedule);ro.observe(el);el.addEventListener('scroll',schedule,{passive:true});schedule();
+    return()=>{cancelAnimationFrame(frame);ro.disconnect();el.removeEventListener('scroll',schedule)};
+  },[items.length]);
+  const go=(direction)=>{const el=rail.current;if(!el)return;const cards=Array.from(el.children);const index=Math.max(0,Math.min(cards.length-1,position.first+direction));const target=cards[index];if(!target)return;const x=target.getBoundingClientRect().left-el.getBoundingClientRect().left+el.scrollLeft;el.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
   if(!items.length)return null;
   return <section className={`recommendations${full?' is-full':''}`} aria-labelledby={id}>
-    <p className="eyebrow" id={id}>{label}</p>
-    <div className="recommendations-list">{items.map(r=><figure key={r.name} className="recommendation"><blockquote><p>{r.quote}</p></blockquote><figcaption><span className="recommendation-name">{r.name}</span><span className="recommendation-meta">{[r.relationship,r.company].filter(Boolean).join(', ')}</span></figcaption></figure>)}</div>
+    <div className="recommendations-heading"><p className="eyebrow" id={id}>{label}</p>{items.length>1&&<div className="recommendations-controls"><span className="recommendations-count" aria-live="polite">{String(position.first+1).padStart(2,'0')}{position.last>position.first?'–'+String(position.last+1).padStart(2,'0'):''} / {String(items.length).padStart(2,'0')}</span><button type="button" aria-label="Previous testimonial" aria-controls={railId} disabled={!position.canPrev} onClick={()=>go(-1)}><LinkArrow direction="left"/></button><button type="button" aria-label="Next testimonial" aria-controls={railId} disabled={!position.canNext} onClick={()=>go(1)}><LinkArrow direction="right"/></button></div>}</div>
+    <div className="recommendations-list" id={railId} ref={rail} tabIndex={items.length>1?0:undefined} role="region" aria-label="Scrollable testimonials" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}}}>{items.map(r=><figure key={r.name} className="recommendation"><blockquote><span className="recommendation-mark" aria-hidden="true">“</span><p>{r.quote}</p></blockquote><figcaption><span className="recommendation-name">{r.name}</span><span className="recommendation-meta">{[r.relationship,r.company].filter(Boolean).join(', ')}</span></figcaption></figure>)}</div>
     <p className="recommendations-source">Excerpts from LinkedIn recommendations.</p>
   </section>;
 }
