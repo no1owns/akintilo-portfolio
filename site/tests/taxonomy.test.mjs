@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {CATEGORIES, LEGACY_CATEGORIES, PATH_ALIASES, normalizeCategory, projectMatches} from '../src/taxonomy.js';
+import {CATEGORIES, LEGACY_CATEGORIES, PATH_ALIASES, normalizeCategory, projectMatches, CATEGORY_LABELS, COMPANY_FILTERS, companyMatches, workSelection, workSelectionURL} from '../src/taxonomy.js';
 
 const projects = fs.readdirSync(new URL('../content/projects/', import.meta.url))
   .filter(f => f.endsWith('.json'))
@@ -39,4 +39,25 @@ test('every filter has work, and Selected Work is balanced', () => {
   for (const p of featured) counts[p.category] = (counts[p.category] || 0) + 1;
   assert.ok(Math.max(...Object.values(counts)) <= Math.ceil(featured.length / 3), JSON.stringify(counts));
   assert.ok(Object.keys(counts).length >= 5, 'at least five capabilities in Selected Work');
+});
+
+test('display labels do not change the canonical category identifiers', () => {
+  for (const c of CATEGORIES) assert.ok(CATEGORY_LABELS[c]);
+  assert.equal(workSelection(new URL('https://akintilo.com/?category=Presentations%20and%20Storytelling')).choice,'Presentations and Storytelling');
+  assert.equal(workSelection(new URL('https://akintilo.com/technical-storytelling')).choice,'Presentations and Storytelling');
+});
+test('company selections cover published projects without hiding independent work', () => {
+  for (const [id] of COMPANY_FILTERS) assert.ok(published.some(p=>companyMatches(p,id)),id);
+  for (const p of published) assert.ok(COMPANY_FILTERS.some(([id])=>companyMatches(p,id)),p.slug);
+  assert.ok(companyMatches({company:'TripActions / Visa',collection:'navan'},'navan'));
+  assert.ok(companyMatches({company:'Apollo GraphQL'},'other'));
+});
+test('filter links restore the mode and choice and preserve unrelated query parameters', () => {
+  for (const [mode,choice] of [['Capability','Selected'],['Capability','All'],['Capability','Brand Systems'],['Company','Selected'],['Company','All'],['Company','mongodb']]) {
+    const url=new URL(workSelectionURL(mode,choice,'?view=present&ref=resume&category=All'),'https://akintilo.com');
+    assert.deepEqual(workSelection(url),{mode,choice});
+    assert.equal(url.searchParams.get('view'),'present');
+    assert.equal(url.searchParams.get('ref'),'resume');
+    assert.equal(url.hash,'#work');
+  }
 });

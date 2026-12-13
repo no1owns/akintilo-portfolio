@@ -73,3 +73,7 @@ Transcarent displays Creative Director and identifies Pinwheel; proposed work mu
 - Review cards and representative case studies at desktop and mobile widths; confirm link destinations, keyboard focus, reduced motion, lightbox and expanded presentation behavior.
 - Open a branch and PR, check Actions and preview artifact. main deploys the live site. Do not merge without Ayo's approval.
 - Update ROADMAP and decision log only for durable changes or unresolved work. Never mark visual QA complete without rendered evidence.
+
+## Work navigation (2026-12-12)
+
+The homepage uses one Explore work grid with Capability and Company controls. Category labels are presentation-only; keep canonical category values in JSON. Company filters use collection identifiers, with Meta and Other clients for independent work. Selected and All are available in either mode, and filters can be shared via query parameters. Keep /reel/ unlisted while curating Film & Animation separately.

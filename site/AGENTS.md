@@ -27,3 +27,5 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - Update the relevant content/asset guide for schema or workflow changes, ROADMAP for open work, and portfolio-decisions for durable decisions. Do not rewrite historical findings as if they were new.
 
 - Presentation mode must have a clear top-of-page entry and persistent exit, preserve URL filters and anchors, and show slides in original order in continuous scroll.
+
+- Keep one Explore work grid, with Capability and Company filter modes, Selected and All in each. No counts, reset, archive section, or reel promotion. Use readable capability display labels while preserving legacy category identifiers and paths. Retain motion reflow with reduced-motion fallback.
