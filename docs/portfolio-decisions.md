@@ -1,5 +1,10 @@
 # Portfolio decisions log
 
+## 2026-12-12: About interaction direction
+
+Ayo approved an architectural spatial installation instead of floating illustrated icons, an interactive career timeline, and a Jose Ocando-inspired bottom scroll interaction. Use the existing editorial site identity and light installation contrast, actual permitted work, and accessible non-WebGL controls. Keep presentation mode limited to individual work pages. These are review-branch changes; deployment and browser QA remain pending.
+
+
 Running log of durable creative/technical decisions for the akintilo-portfolio launch. Newest first. Each entry: what was decided, why, who decided it.
 
 ## 2026-12-10 — Maintenance and experiment navigation

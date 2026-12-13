@@ -31,3 +31,9 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - Keep one Explore work grid, with Capability and Company filter modes, Selected and All in each. No counts, reset, archive section, or reel promotion. Use readable capability display labels while preserving legacy category identifiers and paths. Retain motion reflow with reduced-motion fallback.
 
 - Film & Animation (/reel/) remains unlisted, curated for direct sharing. Prioritize complementary formats and distinguish direction, collaborative concept work and hands-on production. Do not delete omitted source media or introduce a homepage link without approval.
+
+## About experience (2026-12-12)
+
+- Ayo approved the architectural spatial installation study: one interlocking composition with stone-like planes, dark metal, translucent glass, negative space and restrained motion. Avoid cartoon-like floating icons. The light installation contrasts with the existing dark editorial site.
+- Use actual authorized portfolio imagery, keep the biography accessible outside the interaction, and retain the career timeline and footer exploration. Presentation controls and expanded view apply only to individual project routes, not the global shell or company indexes.
+- Review desktop/mobile, WebGL fallback, reduced motion, keyboard controls and image provenance before merging.
