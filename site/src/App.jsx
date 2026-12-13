@@ -849,7 +849,7 @@ function Contact(){return <section className="simple-page"><p className="eyebrow
 // Always noindex regardless of settings.siteUrl and excluded from sitemap.xml (scripts/prerender.mjs).
 function Reel(){
   const categories=[...new Set(reel.videos.map(v=>v.category))];
-  return <section className="simple-page reel-page"><p className="eyebrow">Reel</p><h1>{reel.title}</h1><p className="summary">{reel.intro}</p>{categories.map(cat=><div key={cat} className="reel-category"><h2>{cat}</h2><div className="reel-grid">{reel.videos.filter(v=>v.category===cat).map((v,i)=><article key={i} className="reel-item"><Video block={v} context="reel"/><p className="reel-item-meta"><strong>{v.company}</strong></p><p className="reel-item-role">{v.role}</p><p>{v.description}</p></article>)}</div></div>)}</section>;
+  return <section className="simple-page reel-page"><a className="eyebrow back-link" href="/#work">← Explore work</a><h1>{reel.title}</h1><p className="summary">{reel.intro}</p>{categories.map(cat=><div key={cat} className="reel-category"><h2>{cat}</h2><div className="reel-grid">{reel.videos.filter(v=>v.category===cat).map(v=><article key={v.file} className="reel-item"><Video block={v} context="reel"/><p className="reel-item-meta"><strong>{v.company}</strong></p><p className="reel-item-role">{v.role}</p><p>{v.description}</p>{v.sourceSlug&&projects.some(p=>p.slug===v.sourceSlug)&&<a className="text-link reel-case-link" href={'/'+v.sourceSlug}>View case study <Arrow/></a>}</article>)}</div></div>)}</section>;
 }
 // Section links (2026-12): the client render replaces the prerendered page, which loses the
 // browser's jump to a #section. Scroll to it, and keep it aligned for a few seconds while

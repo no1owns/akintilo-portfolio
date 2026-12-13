@@ -374,3 +374,7 @@ footer .present-toggle{border:0;padding:0;color:var(--text-secondary)}
 .work-filters button.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 @media(max-width:560px){.work-filters{gap:8px}.work-filters button{font-size:12px;min-height:44px;padding:8px 12px}.filter-modes{gap:24px}}
 @media(prefers-reduced-motion:reduce){.work-filters button:hover{transform:none}}
+
+.reel-page .reel-case-link{font-size:13px;margin-top:6px;padding:3px 0;color:var(--text-secondary)}
+.reel-page .reel-case-link:hover{color:var(--text)}
+.reel-page>.back-link{display:inline-block;margin-bottom:22px}

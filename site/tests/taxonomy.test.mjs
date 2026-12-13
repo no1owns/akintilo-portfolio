@@ -61,3 +61,17 @@ test('filter links restore the mode and choice and preserve unrelated query para
     assert.equal(url.hash,'#work');
   }
 });
+
+test('Film & Animation is curated, locally hosted, and preserves valid source links', () => {
+  const reel=JSON.parse(fs.readFileSync(new URL('../content/reel.json',import.meta.url),'utf8'));
+  assert.equal(reel.title,'Film & Animation');
+  assert.equal(reel.videos.length,9);
+  assert.equal(new Set(reel.videos.map(v=>v.category)).size,3);
+  assert.equal(new Set(reel.videos.map(v=>v.file)).size,reel.videos.length);
+  for (const v of reel.videos) {
+    assert.ok(v.role && v.description && v.company);
+    assert.ok(v.file.startsWith('/media/'));
+    assert.ok(fs.existsSync(new URL('../public'+v.file,import.meta.url)),v.file);
+    if(v.sourceSlug)assert.ok(published.some(p=>p.slug===v.sourceSlug),v.sourceSlug);
+  }
+});

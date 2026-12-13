@@ -77,3 +77,9 @@ Transcarent displays Creative Director and identifies Pinwheel; proposed work mu
 ## Work navigation (2026-12-12)
 
 The homepage uses one Explore work grid with Capability and Company controls. Category labels are presentation-only; keep canonical category values in JSON. Company filters use collection identifiers, with Meta and Other clients for independent work. Selected and All are available in either mode, and filters can be shared via query parameters. Keep /reel/ unlisted while curating Film & Animation separately.
+
+## Film & Animation curation (2026-12-12)
+
+The unlisted /reel/ route retains its URL and presents nine selected pieces, grouped by product films and explainers, campaigns and brand films, and brand animation. Existing source case-study links are exposed where available. Selection is based on existing descriptions and credited contributions, not playback quality; visually review before promotion. The previous 21-entry record remains in Git history and all original media files are retained. Omitted clips can be restored selectively after visual review.
+
+Omitted titles: Inside the Card; Surface, Correlate, Prioritize, Remediate; SOC 2 Trust Service Criteria; Bring It On; Future of Work; Goodbye Expenses, Hello Liquid; Hello, Liquid; TripActions Liquid: Money 20/20 Launch; Connected Network; Visibility & Protection; Introducing Comply AI; Coffee is for Closers.

@@ -1,62 +1,42 @@
 {
-  "title": "Reel",
-  "intro": "Product launch films, explainers, ads, and brand motion work pulled from case studies across this site — all in one place.",
+  "title": "Film & Animation",
+  "intro": "A selection of product films, explainers, campaign creative and brand animation, with my contribution noted for each piece.",
   "videos": [
     {
-      "category": "Product Launch",
+      "category": "Product films & explainers",
       "title": "Introducing Marlin AI",
       "company": "AppOmni",
-      "role": "Directed and produced this video as part of building AppOmni's reusable page components and bringing them into production.",
+      "role": "Directed and produced the launch video.",
       "description": "The launch video for Marlin AI, AppOmni's AI-driven SaaS security investigation assistant that correlates, investigates, and remediates risk automatically.",
       "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-04.mp4",
       "sourceSlug": "appomni-brand-system",
       "playback": "controls"
     },
     {
-      "category": "Product Launch",
+      "category": "Product films & explainers",
       "title": "BusinessToGo",
       "company": "TripActions × Lufthansa Group",
-      "role": "Developed this Lufthansa partnership launch asset and helped align approval across both brands.",
+      "role": "Developed the partnership launch asset and helped align approvals across both brands.",
       "description": "The launch video for BusinessToGo, a TripActions travel-booking product built in partnership with Lufthansa Group — booking, itinerary management, and loyalty points in one flow.",
       "file": "/media/navan/lufthansa/motion-lufthansa-hero.mp4",
       "sourceSlug": "lufthansa",
       "playback": "controls"
     },
     {
-      "category": "Product Launch",
+      "category": "Product films & explainers",
       "title": "Comply AI for Remediation",
       "company": "Secureframe",
-      "role": "Directed and produced this video as part of leading Secureframe's website overhaul and brand system.",
+      "role": "Directed and produced the product explainer.",
       "description": "A product explainer demonstrating Comply AI: detecting a misconfigured AWS resource and generating a Terraform fix automatically, no manual work required.",
       "file": "/media/secureframe/brand-systems-and-web-performance/motion-secureframe-01.mp4",
       "sourceSlug": "secureframe-brand-system",
       "playback": "controls"
     },
     {
-      "category": "Product Launch",
-      "title": "More time for the work that needs you.",
-      "company": "Byron",
-      "role": "Designed the intro animation sequence for Byron's product launch.",
-      "description": "An intro clip for Byron Workspace, an AI-powered tax and accounting prep tool — a stack of documents (K-1, W-2, Trial balance) organizes itself under the line \"AI agents handle the prep. Reviewers stay in control.\"",
-      "file": "/media/byron/additional-work/motion-byron-intro-scene.mp4",
-      "playback": "controls"
-    },
-    {
-      "category": "Explainers",
-      "title": "Inside the Card",
-      "company": "TripActions",
-      "role": "Contributed ideation and concept direction for this TripActions piece.",
-      "description": "A quick feature highlight of the TripActions corporate card — animated chip graphics call out \"Powerful Spend Controls\" and \"Automated Reconciliation\" before landing on the card itself and TripActions' \"Let's go\" tagline.",
-      "file": "/media/navan/tripactions/motion-tripactions-inside-the-card.mp4",
-      "playback": "controls",
-      "sourceSlug": "tripactions",
-      "poster": "/media/navan/tripactions/motion-tripactions-inside-the-card-poster.webp"
-    },
-    {
-      "category": "Explainers",
+      "category": "Product films & explainers",
       "title": "Designing for a Developer Platform",
       "company": "MongoDB",
-      "role": "Worked with MongoDB product marketing and product management on the web, campaign, and video assets for the Stitch launch.",
+      "role": "Partnered with product marketing and product management on the Stitch launch assets, including video.",
       "description": "Helping developers understand and explore a growing product platform.",
       "file": "/media/mongodb/mongodb-web/video-mongodb-stitch.mp4",
       "sourceSlug": "mongodb-web",
@@ -64,158 +44,54 @@
       "poster": "/media/mongodb/mongodb-web/video-mongodb-stitch-poster.webp"
     },
     {
-      "category": "Explainers",
-      "title": "Surface, Correlate, Prioritize, Remediate",
-      "company": "AppOmni",
-      "role": "Directed and produced this video as part of building AppOmni's reusable page components and bringing them into production.",
-      "description": "A four-step AppOmni explainer on Salesforce security posture — surfacing public data exposure, correlating access paths, prioritizing risk by severity, and remediating down to the individual record, with options to export or share findings via email, Slack, or MS Teams.",
-      "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-depth.mp4",
-      "playback": "controls",
-      "sourceSlug": "appomni-brand-system",
-      "poster": "/media/appomni/brand-systems-and-web-performance/motion-appomni-depth-poster.webp"
-    },
-    {
-      "category": "Ads & Commercials",
-      "title": "Save Hours on Compliance",
-      "company": "Secureframe",
-      "role": "Directed and produced this video as part of leading Secureframe's website overhaul and brand system.",
-      "description": "A paid social ad promoting time saved on security compliance work, with a demo-booking call to action.",
-      "file": "/media/secureframe/brand-systems-and-web-performance/motion-secureframe-08.mp4",
-      "sourceSlug": "secureframe-brand-system",
-      "playback": "controls"
-    },
-    {
-      "category": "Ads & Commercials",
-      "title": "SOC 2 Trust Service Criteria",
-      "company": "Secureframe",
-      "role": "Directed and produced this video as part of leading Secureframe's website overhaul and brand system.",
-      "description": "An explainer walking through SOC 2's Trust Service Criteria — Security, Confidentiality, and Privacy.",
-      "file": "/media/secureframe/brand-systems-and-web-performance/motion-secureframe-09.mp4",
-      "sourceSlug": "secureframe-brand-system",
-      "playback": "controls"
-    },
-    {
-      "category": "Ads & Commercials",
+      "category": "Campaigns & brand films",
       "title": "Hello Travel",
       "company": "TripActions",
-      "role": "Contributed ideation and concept direction for this TripActions piece, and created the animation.",
+      "role": "Contributed concept direction and created the animation.",
       "description": "An animated brand ad built around a plane-window reveal — \"Hello World, Hello Travel\" — closing on TripActions' \"Let's go\" tagline.",
       "file": "/media/navan/tripactions/motion-tripactions-hello-travel.mp4",
       "sourceSlug": "tripactions",
       "playback": "controls"
     },
     {
-      "category": "Ads & Commercials",
-      "title": "Bring It On",
-      "company": "TripActions",
-      "role": "Contributed ideation and concept direction for this TripActions piece.",
-      "description": "A confident brand ad addressing increased scrutiny on business travel expenses — \"Bring it on.\"",
-      "file": "/media/navan/tripactions/motion-tripactions-bring-it-on.mp4",
-      "sourceSlug": "tripactions",
-      "playback": "controls"
-    },
-    {
-      "category": "Ads & Commercials",
-      "title": "Future of Work",
-      "company": "TripActions",
-      "role": "Contributed ideation and concept direction for this TripActions piece.",
-      "description": "A brand ad on remote work and staying connected — \"Get ready for the future of work.\"",
-      "file": "/media/navan/tripactions/motion-tripactions-future-of-work.mp4",
-      "sourceSlug": "tripactions",
-      "playback": "controls"
-    },
-    {
-      "category": "Ads & Commercials",
-      "title": "Goodbye Expenses, Hello Liquid",
-      "company": "TripActions",
-      "role": "Contributed ideation and concept direction for this TripActions piece.",
-      "description": "A brand ad for the TripActions Liquid card — scrolling real-time expense line items dissolve into \"Goodbye, Expenses\" and \"Hello, Liquid,\" closing on the card and TripActions' \"Let's go\" tagline.",
-      "file": "/media/navan/tripactions/motion-tripactions-goodbye-expenses.mp4",
-      "playback": "controls",
-      "sourceSlug": "tripactions",
-      "poster": "/media/navan/tripactions/motion-tripactions-goodbye-expenses-poster.webp"
-    },
-    {
-      "category": "Ads & Commercials",
-      "title": "Hello, Liquid",
-      "company": "TripActions",
-      "role": "Contributed ideation and concept direction for this TripActions piece.",
-      "description": "A black-background variant of the TripActions Liquid card ad — scrolling expense line items and a red bracket wipe lead into \"Hello, Liquid\" and the card reveal, closing on TripActions' \"Let's go\" tagline.",
-      "file": "/media/navan/tripactions/motion-tripactions-hello-liquid.mp4",
-      "playback": "controls",
-      "sourceSlug": "tripactions",
-      "poster": "/media/navan/tripactions/motion-tripactions-hello-liquid-poster.webp"
-    },
-    {
-      "category": "Ads & Commercials",
-      "title": "TripActions Liquid: Money 20/20 Launch",
-      "company": "TripActions",
-      "role": "Contributed ideation and concept direction for this TripActions piece.",
-      "description": "The Money 20/20 launch video for the TripActions Liquid corporate card — in-app expense tracking, manual transactions, and a “Reimbursements Reimagined” teaser, closing with a booth invitation to Money 20/20.",
-      "file": "/media/navan/tripactions/motion-tripactions-travel-expense-hero.mp4",
-      "sourceSlug": "tripactions",
-      "playback": "controls"
-    },
-    {
-      "category": "Brand & Campaign Work",
-      "title": "AI Agent Security",
-      "company": "AppOmni",
-      "role": "Directed and produced this video as part of building AppOmni's reusable page components and bringing them into production.",
-      "description": "A short animated brand piece built around AppOmni's AI-agent-security concept — one agent figure watching over another.",
-      "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-01.mp4",
-      "sourceSlug": "appomni-brand-system",
-      "playback": "controls"
-    },
-    {
-      "category": "Brand & Campaign Work",
-      "title": "Connected Network",
-      "company": "AppOmni",
-      "role": "Directed and produced this video as part of building AppOmni's reusable page components and bringing them into production.",
-      "description": "An abstract network-node motion graphic representing connected systems and data, used as brand and background animation.",
-      "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-02.mp4",
-      "sourceSlug": "appomni-brand-system",
-      "playback": "controls"
-    },
-    {
-      "category": "Brand & Campaign Work",
-      "title": "Visibility & Protection",
-      "company": "AppOmni",
-      "role": "Directed and produced this video as part of building AppOmni's reusable page components and bringing them into production.",
-      "description": "A shield-and-eye motion graphic symbolizing AppOmni's visibility into, and protection against, SaaS security threats.",
-      "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-03.mp4",
-      "sourceSlug": "appomni-brand-system",
-      "playback": "controls"
-    },
-    {
-      "category": "Brand & Campaign Work",
-      "title": "Introducing Comply AI",
+      "category": "Campaigns & brand films",
+      "title": "Save Hours on Compliance",
       "company": "Secureframe",
-      "role": "Directed and produced this video as part of leading Secureframe's website overhaul and brand system.",
-      "description": "The title-card animation introducing Comply AI, Secureframe's AI-powered remediation product.",
-      "file": "/media/secureframe/brand-systems-and-web-performance/motion-secureframe-06.mp4",
+      "role": "Directed and produced the paid social ad.",
+      "description": "A paid social ad promoting time saved on security compliance work, with a demo-booking call to action.",
+      "file": "/media/secureframe/brand-systems-and-web-performance/motion-secureframe-08.mp4",
       "sourceSlug": "secureframe-brand-system",
       "playback": "controls"
     },
     {
-      "category": "Brand & Campaign Work",
-      "title": "Coffee is for Closers",
-      "company": "DocuSign",
-      "role": "Led creative for this DocuSign demand-generation campaign, part of a scope spanning social, events, and corporate communications.",
-      "description": "An iPad walkthrough of \"Coffee is for Closers,\" a DocuSign enterprise communications campaign.",
-      "file": "/media/docusign/docusign-enterprise-campaign/motion-docusign.mp4",
-      "sourceSlug": "docusign-enterprise-campaign",
-      "playback": "controls"
-    },
-    {
-      "category": "Brand & Campaign Work",
+      "category": "Campaigns & brand films",
       "title": "Innovation Without Limits",
       "company": "MongoDB",
-      "role": "Connected this video storytelling to MongoDB's product launches and campaigns, in partnership with product marketing and product management.",
+      "role": "Connected video storytelling to product launches and campaigns with product marketing and product management.",
       "description": "Product and brand storytelling for a developer audience.",
       "file": "/media/mongodb/mongodb-for-giant-ideas-video/movie-mongodb-event-opener.mp4",
       "sourceSlug": "mongodb-for-giant-ideas-video",
       "playback": "controls",
       "poster": "/media/mongodb/mongodb-for-giant-ideas-video/movie-mongodb-event-opener-poster.webp"
+    },
+    {
+      "category": "Brand animation",
+      "title": "More time for the work that needs you.",
+      "company": "Byron",
+      "role": "Designed the intro animation sequence.",
+      "description": "An intro clip for Byron Workspace, an AI-powered tax and accounting prep tool — a stack of documents (K-1, W-2, Trial balance) organizes itself under the line \"AI agents handle the prep. Reviewers stay in control.\"",
+      "file": "/media/byron/additional-work/motion-byron-intro-scene.mp4",
+      "playback": "controls"
+    },
+    {
+      "category": "Brand animation",
+      "title": "AI Agent Security",
+      "company": "AppOmni",
+      "role": "Directed and produced the animated brand piece.",
+      "description": "A short animated brand piece built around AppOmni's AI-agent-security concept — one agent figure watching over another.",
+      "file": "/media/appomni/brand-systems-and-web-performance/motion-appomni-01.mp4",
+      "sourceSlug": "appomni-brand-system",
+      "playback": "controls"
     }
   ]
 }
