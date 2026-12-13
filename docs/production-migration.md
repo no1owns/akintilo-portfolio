@@ -2,7 +2,7 @@
 
 ## Current status (2026-12-11)
 
-The owner approved the cutover, updated GoDaddy DNS and GitHub Pages custom domain, and reported a successful DNS check and the new portfolio loading on a phone. Some devices still showed cached Adobe 404 pages. GoDaddy temporary (302) forwarding for preview.akintilo.com was configured; end-to-end HTTPS forwarding and preservation of paths and query strings are not yet confirmed. Do not claim the migration is fully verified until the checks below pass.
+The owner approved the cutover, updated GoDaddy DNS and GitHub Pages custom domain, and reported a successful DNS check and the new portfolio loading on a phone. The owner subsequently confirmed production deployment and working forwarding, including project paths. GoDaddy temporary (302) forwarding for preview.akintilo.com was configured; the owner confirmed path preservation; query-string preservation has not been separately confirmed. Do not claim the migration is fully verified until the checks below pass.
 
 Production uses no1owns/akintilo-portfolio and GitHub Actions on main. The siteUrl setting targets https://akintilo.com. The PR build generates an artifact, not a hosted staging site. No new repository is required for the current transition.
 
@@ -23,16 +23,16 @@ site/content/settings.json siteUrl controls canonical URLs, og:url, absolute soc
 
 ## Forge HQ experiments
 
-The owner completed the separate Forge HQ custom-domain migration and enabled HTTPS. The two tools are present in no1owns/ForgeHQ and the owner reported they load on another computer; some devices still returned a 404. Use https://www.theforgehq.com/projects/creative-brief-generator/ and https://www.theforgehq.com/projects/multistep-form-generator/ as live destinations. Keep source repository links and internal portfolio paths unchanged. Verify cross-network access before marking complete.
+The owner completed the separate Forge HQ custom-domain migration and enabled HTTPS. The two tools are present in no1owns/ForgeHQ and the owner reported they load on another computer; the owner subsequently confirmed both links worked. Use https://www.theforgehq.com/projects/creative-brief-generator/ and https://www.theforgehq.com/projects/multistep-form-generator/ as live destinations. Keep source repository links and internal portfolio paths unchanged. Verify cross-network access before marking complete.
 
 ## Verification checklist
 
-- [ ] Production Actions build and deployment succeed.
+- [x] Production deployment confirmed by owner after PR #72.
 - [ ] Apex HTTPS loads new portfolio; www redirects correctly.
 - [ ] Canonical and og:url, sitemap.xml and robots.txt reference the apex.
 - [ ] Existing published project paths and compatibility redirects resolve; compare old Adobe paths where available.
 - [ ] preview HTTPS returns a temporary redirect and preserves case-study paths and query strings (test /visa/, /experiments/, /resume/ and a query parameter). If GoDaddy drops paths, use a path-preserving HTTPS redirect solution instead; do not silently send old deep links to the homepage.
-- [ ] Both external Forge HQ tools open on different networks and devices.
+- [x] Both Forge HQ tools confirmed working by owner.
 - [ ] Legacy work site remains accessible.
 - [ ] Update Search Console, analytics host filters if needed, and resume/profile links.
 

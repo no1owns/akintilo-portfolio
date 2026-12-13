@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {featuredSlides, comparisonPosition} from '../src/presentation.js';
+import {featuredSlides, comparisonPosition, presentationURL, resolvePresentMode} from '../src/presentation.js';
 
 const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
 const section = (name) => { const i = app.indexOf(`function ${name}`); assert.ok(i > -1, name); return app.slice(i, app.indexOf('\n}\n', i)); };
@@ -42,7 +42,9 @@ test('the image viewer opens once per click instead of re-running on every rende
 
 test('presentation view is a remembered URL setting with a visible exit', () => {
   assert.match(app, /function readPresentMode\(\)/);
-  assert.match(app, /'\?view='\+v/);
+  assert.match(app, /presentationURL\(location,v\)/);
+  assert.match(app, /Presentation view active/);
+  assert.match(app, /Enter presentation view/);
   assert.match(app, /Exit presentation view/);
 });
 
@@ -79,4 +81,29 @@ test('experiment card uses separate native anchors and a stretched primary hit a
   assert.match(css,/\.experiment-primary::after\{[^}]*position:absolute;inset:0;z-index:1/);
   assert.match(css,/\.experiment-secondary\{position:relative;z-index:2/);
   assert.match(css,/\.experiment-primary:focus-visible::after\{/);
+});
+
+test('presentation URLs retain filters, other parameters and anchor targets', () => {
+  const url = new URL('https://akintilo.com/?category=Brand%20Systems&ref=resume#work');
+  const next = new URL(presentationURL(url, 'present'), url);
+  assert.equal(next.searchParams.get('category'), 'Brand Systems');
+  assert.equal(next.searchParams.get('ref'), 'resume');
+  assert.equal(next.searchParams.get('view'), 'present');
+  assert.equal(next.hash, '#work');
+  assert.equal(new URL(presentationURL(next, 'normal'), next).searchParams.get('view'), 'normal');
+  assert.equal(resolvePresentMode('present', false), true);
+  assert.equal(resolvePresentMode('normal', true), false);
+  assert.equal(resolvePresentMode(null, true), true);
+  assert.equal(resolvePresentMode(null, false), false);
+});
+test('content avoids migrated hosting URLs', () => {
+  const root = new URL('../content/', import.meta.url);
+  const walk = (dir) => fs.readdirSync(dir, {withFileTypes:true}).flatMap(entry => {
+    const url = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir);
+    return entry.isDirectory() ? walk(url) : entry.name.endsWith('.json') ? [url] : [];
+  });
+  for (const url of walk(root)) {
+    const data = fs.readFileSync(url,'utf8');
+    assert.doesNotMatch(data, /https?:\/\/(?:no1owns\.github\.io\/ForgeHQ(?:\/|["'])|preview\.akintilo\.com|work\.akintilo\.com|[^/" ]+\.myportfolio\.com)/i, url.pathname);
+  }
 });

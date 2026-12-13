@@ -40,3 +40,41 @@ export function normalizeCategory(value) {
 export function projectMatches(project, category) {
   return project.category === category || (project.capabilities || []).includes(category);
 }
+
+export const CATEGORY_LABELS = {
+  'Brand Systems':'Brand & Identity',
+  'Campaigns and Partnerships':'Campaigns & Partnerships',
+  'Web and Digital Experiences':'Web & Digital Design',
+  'Presentations and Storytelling':'Presentations & Motion',
+  'Events and Environments':'Events & Environments',
+  'Creative Tools and AI':'AI & Creative Tools',
+};
+export const COMPANY_FILTERS = [
+  ['appomni','AppOmni'], ['mongodb','MongoDB'], ['docusign','DocuSign'],
+  ['navan','TripActions'], ['secureframe','Secureframe'], ['meta','Meta'], ['other','Other clients'],
+];
+export function companyMatches(project, company) {
+  if (company === 'meta') return project.company === 'Meta';
+  if (company === 'other') return !COMPANY_FILTERS.slice(0,5).some(([id]) => id === project.collection) && project.company !== 'Meta';
+  return project.collection === company;
+}
+export function workSelection(location) {
+  const query = new URLSearchParams(location.search);
+  const path = decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');
+  if (PATH_ALIASES[path]) return {mode:'Capability', choice:PATH_ALIASES[path]};
+  const company = query.get('company');
+  if (COMPANY_FILTERS.some(([id]) => id === company)) return {mode:'Company', choice:company};
+  const choice = normalizeCategory(query.get('category')) || 'Selected';
+  return {mode:query.get('filter') === 'company' && (choice === 'Selected' || choice === 'All') ? 'Company' : 'Capability', choice};
+}
+export function workSelectionURL(mode, choice, search = '') {
+  const query = new URLSearchParams(search);
+  query.delete('category'); query.delete('company'); query.delete('filter');
+  if (mode === 'Company') {
+    query.set('filter','company');
+    if (choice === 'All') query.set('category','All');
+    else if (choice !== 'Selected') query.set('company',choice);
+  } else if (choice !== 'Selected') query.set('category',choice);
+  const params=query.toString();
+  return '/' + (params?'?'+params:'') + '#work';
+}
