@@ -378,3 +378,6 @@ footer .present-toggle{border:0;padding:0;color:var(--text-secondary)}
 .reel-page .reel-case-link{font-size:13px;margin-top:6px;padding:3px 0;color:var(--text-secondary)}
 .reel-page .reel-case-link:hover{color:var(--text)}
 .reel-page>.back-link{display:inline-block;margin-bottom:22px}
+
+/* Link arrows are vector icons, never platform-dependent emoji glyphs. */
+.link-arrow{display:inline-block;flex:0 0 1em;width:1em;height:1em;vertical-align:-.125em;margin-left:.55em}.back-link .link-arrow{margin-left:0;margin-right:.4em}.career-scrub .link-arrow{margin:0}.experiment-primary,.experiment-secondary{align-items:center}
