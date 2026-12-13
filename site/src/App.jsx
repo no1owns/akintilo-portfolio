@@ -763,7 +763,7 @@ function Recommendations({items,label,full}){
   if(!items.length)return null;
   return <section className={`recommendations${full?' is-full':''}`} aria-labelledby={id}>
     <p className="eyebrow" id={id}>{label}</p>
-    <div className="recommendations-list">{items.map(r=><figure key={r.name} className="recommendation"><blockquote><p>{r.quote}</p></blockquote><figcaption><span className="recommendation-name">{r.name}</span><span className="recommendation-meta">{[r.relationship,r.company].filter(Boolean).join(', ')}</span></figcaption></figure>)}</div>
+    <div className="recommendations-list">{items.map(r=><figure key={r.name} className="recommendation"><blockquote><span className="recommendation-mark" aria-hidden="true">“</span><p>{r.quote}</p></blockquote><figcaption><span className="recommendation-name">{r.name}</span><span className="recommendation-meta">{[r.relationship,r.company].filter(Boolean).join(', ')}</span></figcaption></figure>)}</div>
     <p className="recommendations-source">Excerpts from LinkedIn recommendations.</p>
   </section>;
 }
