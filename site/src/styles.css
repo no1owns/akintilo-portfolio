@@ -400,3 +400,123 @@ footer .present-toggle{border:0;padding:0;color:var(--text-secondary)}
 @media(min-width:901px){.recommendations-list .recommendation{flex-basis:calc((100% - 40px)/2.35)}.recommendations.is-full .recommendations-list .recommendation{flex-basis:calc((100% - 20px)/2.12)}}
 @media(max-width:560px){.recommendations-heading{gap:10px}.recommendations-controls{gap:5px}.recommendations-count{margin-right:3px;font-size:10px}.recommendations-list,.recommendations.is-full .recommendations-list{gap:12px}.recommendations-list .recommendation,.recommendations.is-full .recommendations-list .recommendation{flex-basis:88%}}
 @media(prefers-reduced-motion:reduce){.recommendations-list{scroll-behavior:auto}}
+
+/* AppOmni hero recreation (2026-12, "appomniHeroDemo" block) -- a live recreation of the
+   AppOmni homepage hero's staged "SOC investigation builds itself" reveal, standing in
+   for a static screenshot. Default (unscoped) rules below are the FINISHED state, so the
+   prerendered page and a reduced-motion visit both show the completed investigation with
+   no JS or animation at all. The `.is-live` rules that follow invert that -- hidden until
+   its stage, the finding card shown first and faded out once the detail card takes over
+   -- and only apply once AppomniHeroDemo (App.jsx) has added that class itself, which it
+   never does when prefers-reduced-motion is set. See that component for the stage timers. */
+.aohero{position:relative;overflow:hidden;background:#0B1643;color:#fff;border-radius:10px;padding:clamp(28px,4vw,56px)}
+.aohero-grid{position:absolute;inset:0;z-index:0;opacity:.5;pointer-events:none;background-image:radial-gradient(circle,rgba(120,180,255,.35) 1px,transparent 1.6px);background-size:26px 26px;animation:aohero-grid-drift 18s linear infinite}
+@keyframes aohero-grid-drift{from{background-position:0 0}to{background-position:260px 130px}}
+.aohero-glow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aohero-glow i{position:absolute;display:block;border-radius:50%}
+.aohero-glow i:nth-child(1){left:34%;top:-38%;width:86%;height:180%;background:radial-gradient(closest-side,rgba(0,55,133,.4),rgba(0,55,133,0) 72%)}
+.aohero-glow i:nth-child(2){left:-33%;top:-46%;width:170%;height:190%;background:radial-gradient(closest-side,rgba(0,199,243,.1),rgba(0,199,243,0) 70%);mix-blend-mode:screen}
+.aohero-glow i:nth-child(3){left:-6%;top:-30%;width:118%;height:250%;background:radial-gradient(closest-side,rgba(255,255,255,.05),rgba(255,255,255,0) 68%);mix-blend-mode:soft-light}
+.aohero-inner{position:relative;z-index:1;display:flex;align-items:center;gap:clamp(32px,5vw,80px)}
+.aohero-copy{flex:0 0 min(40%,420px);min-width:0}
+.aohero-copy h2{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px}
+.aohero-copy em{font-family:Georgia,serif;font-style:italic}
+.aohero-copy p{font-size:15px;line-height:1.6;color:#C7D0E6;margin:0 0 24px;max-width:46ch}
+.aohero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.aohero-btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:100px;font-size:14px;font-weight:600;background:#2468E8;color:#fff}
+.aohero-btn.is-outline{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}
+/* .aohero-module is a fluid viewport onto a FIXED 756x552 design (.aohero-stage,
+   positioned in real pixels below, one-to-one with AppOmni's own production hero) --
+   `aspect-ratio` sizes the viewport, `scale(100cqw/756px)` shrinks the stage to match it
+   exactly, so the whole card stack scales as one unit like a miniature, text included,
+   the same technique the real hero's own resize script uses. This -- not a reflowed,
+   per-element clamp()/cqw sizing -- is what keeps every panel inside the box at every
+   width: reflowed text has a minimum readable size and ignores the container's actual
+   aspect ratio, so at phone widths it no longer fits a box this short and spills out. */
+.aohero-module{flex:1 1 0;min-width:0;container-type:inline-size;position:relative;aspect-ratio:756/552;overflow:hidden}
+.aohero-stage{position:absolute;top:0;left:0;width:756px;height:552px;transform:scale(calc(100cqw / 756px));transform-origin:top left}
+.aohero-panel{position:absolute;box-sizing:border-box;background:#fff;color:#191919;border:1px solid #E5E7EB;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:11px;font-size:13.5px;box-shadow:0 10px 24px -14px rgba(0,30,90,.4)}
+.aohero-finding,.aohero-p1{left:52px;top:0;width:384px;z-index:2}
+.aohero-finding{z-index:4;opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1)}
+.aohero-finding-title{margin:0;font-size:15px;font-weight:600;line-height:1.4}
+.aohero-caret{display:none;width:2px;height:.92em;margin-left:2px;vertical-align:-2px;background:#2953FA;animation:aohero-caret 900ms steps(1) infinite}
+@keyframes aohero-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+.aohero-finding-top{display:flex;align-items:center;gap:8px}
+.aohero-sevpill{display:inline-flex;align-items:center;height:29.4px;padding:0 15px;border-radius:100px;color:#fff;font-size:13.5px;font-weight:600;background:#EB0000}
+.aohero-obs{font-size:11px;color:#9CA3AF;margin-left:auto;white-space:nowrap}
+.aohero-p1-h{font-size:13px;font-weight:600;color:#252A31}
+.aohero-p1-row{display:flex;gap:10px;align-items:flex-start}
+.aohero-badge{display:inline-flex;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:700;color:#fff;background:#EB0000;white-space:nowrap;transition:opacity .4s ease}
+.aohero-alert-title{flex:1;font-size:13.5px;font-weight:600;color:#252A31;line-height:1.35;transition:opacity .4s ease .08s,transform .4s ease .08s}
+.aohero-tabs{display:flex;gap:12px;align-items:center;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.aohero-tabs span{font-size:12px;color:#6B7280;padding-bottom:8px;flex:0 0 auto}
+.aohero-tabs .is-active{font-weight:600;color:#2468E8;border-bottom:2px solid #2468E8;margin-bottom:-1px}
+.aohero-logic{background:#F8FAFC;border:1px solid #E5E7EB;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.aohero-logic-h{font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:.06em}
+.aohero-logic-sub{font-size:12px;color:#6B7280;line-height:1.4}
+.aohero-cond{font-size:12.5px;line-height:1.5;transition:opacity .4s ease,transform .4s ease}
+.aohero-cond b{color:#EB0000;font-weight:600}
+.aohero-cond-more{font-size:11.5px;color:#6B7280;transition:opacity .4s ease}
+.aohero-p2{left:376px;top:80px;width:380px;z-index:2;box-shadow:-14px 10px 26px rgba(0,55,133,.16)}
+.aohero-p2-h{display:flex;gap:8px;align-items:baseline}
+.aohero-p2-h b{font-size:12px;font-weight:600;color:#252A31}
+.aohero-p2-h span{font-size:12px;color:#667085}
+.aohero-metrics-wrap{overflow:hidden;transition:max-height .7s cubic-bezier(.4,0,.2,1)}
+.aohero-metrics{display:flex;align-items:stretch;gap:12px;border-bottom:1px solid #E5E7EB;padding-bottom:12px}
+.aohero-metric{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;transition:opacity .42s cubic-bezier(.4,0,.2,1),transform .42s cubic-bezier(.4,0,.2,1)}
+.aohero-metric strong{font-size:13px;line-height:16px;font-weight:600;color:#252A31;display:block}
+.aohero-metric small{font-size:11px;line-height:14px;color:#667085;display:block}
+.aohero-metric-div{width:1px;background:#E5E7EB;flex:0 0 1px}
+.aohero-map-wrap{overflow:hidden;transition:max-height .7s cubic-bezier(.4,0,.2,1)}
+.aohero-map{position:relative;border:1px solid #E5E7EB;border-radius:6px;height:248px;overflow:hidden;background:#FBFCFE}
+.aohero-map svg{position:absolute;inset:0;width:100%;height:100%}
+.aohero-route{stroke:#2468E8;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:5 8;vector-effect:non-scaling-stroke}
+.aohero-dot{fill:#2468E8}
+.aohero-ring{fill:none;stroke:#2468E8;stroke-width:2;vector-effect:non-scaling-stroke;opacity:.7;transform-origin:282px 96px;animation:aohero-ring 2.4s ease-out 1.8s infinite}
+.aohero-travel{fill:#2468E8}
+@keyframes aohero-ring{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(3.2)}}
+.aohero-tip{position:absolute;background:#fff;border:1px solid #E5E7EB;border-radius:6px;padding:5px 8px;display:flex;align-items:center;gap:6px;font-size:11px}
+.aohero-tip span{font-weight:600;color:#252A31;white-space:nowrap}
+.aohero-tip b{color:#252A31;font-weight:600;white-space:nowrap}
+.aohero-tip--a{left:14.5%;top:34%}
+.aohero-tip--b{right:calc(27.7% + 12px);bottom:calc(78.7% + 10px)}
+.aohero-p3{left:22px;top:276px;width:382px;z-index:3;box-shadow:-10px -12px 28px rgba(0,55,133,.2),12px 8px 22px rgba(0,55,133,.14)}
+.aohero-p3-label{font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:.07em}
+.aohero-summary{font-size:14.5px;color:#252A31;line-height:1.45;margin:4px 0 8px}
+.aohero-steps{display:flex;flex-direction:column;gap:11px}
+.aohero-step{display:flex;gap:10px;align-items:flex-start;transition:opacity .42s cubic-bezier(.4,0,.2,1),transform .42s cubic-bezier(.4,0,.2,1)}
+.aohero-step-n{flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:#EBF3FE;color:#2468E8;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.aohero-step span:last-child{font-size:14px;line-height:1.5}
+.aohero figcaption{position:relative;z-index:1;margin-top:20px;color:#ABB3C9}
+.aohero figcaption a{color:#fff;border-color:rgba(255,255,255,.4)}
+/* Staged reveal, only while AppomniHeroDemo has added .is-live (never under reduced motion). */
+.aohero.is-live .aohero-finding{opacity:1;pointer-events:auto}
+.aohero.is-live .aohero-finding.is-replaced{opacity:0;transform:scale(.97);pointer-events:none}
+.aohero.is-live .aohero-panel.aohero-p1,.aohero.is-live .aohero-panel.aohero-p2,.aohero.is-live .aohero-panel.aohero-p3{opacity:0;transform:translateY(10px);transition:opacity .56s cubic-bezier(.4,0,.2,1),transform .56s cubic-bezier(.4,0,.2,1)}
+.aohero.is-live .aohero-panel.is-active{opacity:1;transform:none}
+.aohero.is-live .aohero-caret{display:inline-block}
+.aohero.is-live .aohero-finding-top{opacity:0;transition:opacity .5s ease}
+.aohero.is-live .aohero-finding-top.is-active{opacity:1}
+.aohero.is-live .aohero-badge,.aohero.is-live .aohero-alert-title{opacity:0}
+.aohero.is-live .aohero-badge.is-active,.aohero.is-live .aohero-alert-title.is-active{opacity:1;transform:none}
+.aohero.is-live .aohero-cond{opacity:0;transform:translateY(4px)}
+.aohero.is-live .aohero-cond.is-active{opacity:1;transform:none}
+.aohero.is-live .aohero-cond-more{opacity:0}
+.aohero.is-live .aohero-cond-more.is-active{opacity:1}
+.aohero.is-live .aohero-metrics-wrap{max-height:0}
+.aohero.is-live .aohero-metrics-wrap.is-active{max-height:96px}
+.aohero.is-live .aohero-metric{opacity:0;transform:translateY(4px)}
+.aohero.is-live .aohero-metric.is-active{opacity:1;transform:none}
+.aohero.is-live .aohero-map-wrap{max-height:0}
+.aohero.is-live .aohero-map-wrap.is-active{max-height:260px}
+.aohero.is-live .aohero-route{stroke-dashoffset:110;opacity:0;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1) .64s,opacity .12s linear .64s}
+.aohero.is-live .aohero-route.is-active{stroke-dashoffset:0;opacity:1}
+.aohero.is-live .aohero-dot{opacity:0;transition:opacity .3s ease}
+.aohero.is-live .aohero-dot.is-active{opacity:1}
+.aohero.is-live .aohero-tip{opacity:0;transition:opacity .4s ease}
+.aohero.is-live .aohero-tip.is-active{opacity:1}
+.aohero.is-live .aohero-step{opacity:0;transform:translateX(-6px)}
+.aohero.is-live .aohero-step.is-active{opacity:1;transform:none}
+@media(max-width:900px){.aohero-inner{flex-direction:column;align-items:stretch}.aohero-copy{flex-basis:auto}.aohero-module{flex:none;width:100%}}
+@media(max-width:560px){.aohero{border-radius:6px}.aohero-copy p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.aohero-grid{animation:none}.aohero-ring{animation:none}.aohero-caret{animation:none}}
