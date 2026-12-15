@@ -1,0 +1,14 @@
+{
+  "slug": "the-last-drop",
+  "title": "The Last Drop",
+  "published": true,
+  "order": -1,
+  "summary": "An interactive planetary water story exploring freshwater access, hidden systems of consumption, and possible futures.",
+  "overview": "An exploration of how interactive storytelling and a responsive planetary visualization can make water systems easier to understand. The experience follows five chapters, from Earth's water distribution to the infrastructure behind food and AI, illustrative future scenarios, and a comparison with ancient Mars. Visitors can rotate the planet, switch between water categories and consumption pathways, and explore possible futures. The AI pathway is conceptual, not a water-use calculator, and the future scenarios are illustrative rather than forecasts.",
+  "format": "Interactive Experience",
+  "status": "Prototype",
+  "liveUrl": "https://theforgehq.com/projects/the-last-drop/",
+  "sourceUrl": "https://github.com/no1owns/ForgeHQ/tree/main/projects/the-last-drop",
+  "detailUrl": "/the-last-drop",
+  "gallery": []
+}
