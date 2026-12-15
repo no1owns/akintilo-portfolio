@@ -10,6 +10,7 @@ import {bentoShapeFor} from './bento.js';
 import {justifiedTargetHeight, computeJustifiedRows, computeFeatureStack} from './justified.js';
 import {isLongFormPresentation, longFormAriaLabel} from './longform.js';
 import {FIELD, buildField, stepLine} from './heroLineField.js';
+import {HERO_STAGE_COUNT, HERO_STAGE_TIMELINE, HERO_FINDING_TITLE, typedLength} from './appomniHeroDemo.js';
 import {CATEGORIES, PATH_ALIASES, CATEGORY_LABELS, COMPANY_FILTERS, companyMatches, workSelection, workSelectionURL, projectMatches} from './taxonomy.js';
 import recommendationData from '../content/recommendations.json';
 import {comparisonPosition, featuredSlides, presentationURL, resolvePresentMode} from './presentation.js';
@@ -568,6 +569,138 @@ function PairImage({item}) {
   );
 }
 
+// AppOmni hero recreation (2026-12, opt-in "appomniHeroDemo" block): the AppOmni Web
+// Design case study replaces a static screenshot of the homepage hero with a live
+// recreation of it, so a reviewer can watch the same staged "SOC investigation builds
+// itself" reveal the real site plays on load. Stage timing and the typed finding title
+// live in appomniHeroDemo.js so they're directly testable; this component only owns the
+// timers, the IntersectionObserver replay trigger, and the ambient grid.
+//
+// SSR/no-JS/reduced-motion safe by construction: every element's DEFAULT (unscoped) CSS
+// rule is its FINISHED state -- fully built out, no .is-live ancestor needed -- so the
+// prerendered HTML and a reduced-motion visit both show the completed investigation
+// without any JS running. The staged, hidden-until-its-turn behaviour only exists under
+// `.aohero.is-live`, a class this component adds itself once mounted, and only when
+// prefers-reduced-motion is not set. See the "AppOmni hero recreation" rules in
+// styles.css for both halves of that gating.
+function AppomniHeroDemo({block}) {
+  const rootRef = useRef(null);
+  const [live, setLive] = useState(false);
+  const [stage, setStage] = useState(0);
+  const [typed, setTyped] = useState(0);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || prefersReducedMotion()) return;
+    setLive(true);
+    let timers = [];
+    const clearAll = () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; };
+    const playOnce = () => {
+      clearAll();
+      setStage(0); setTyped(0);
+      HERO_STAGE_TIMELINE.forEach(([delay, s]) => {
+        timers.push(setTimeout(() => {
+          setStage((current) => Math.max(current, s));
+          if (s === 1) {
+            let tick = 0;
+            const typeTimer = setInterval(() => {
+              tick++;
+              const len = typedLength(tick * 48);
+              setTyped(len);
+              if (len >= HERO_FINDING_TITLE.length) clearInterval(typeTimer);
+            }, 48);
+            timers.push(typeTimer);
+          }
+        }, delay));
+      });
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) playOnce();
+      else { clearAll(); setStage(0); setTyped(0); }
+    }, {threshold: 0.4});
+    io.observe(root);
+    return () => { io.disconnect(); clearAll(); };
+  }, []);
+  const on = (n) => stage >= n;
+  const route = 'M 40,122 Q 160,34 282,96';
+  return (
+    <figure ref={rootRef} className={`aohero${live ? ' is-live' : ''}`}>
+      <div className="aohero-grid" aria-hidden="true" />
+      <div className="aohero-glow" aria-hidden="true"><i /><i /><i /></div>
+      <div className="aohero-inner">
+        <div className="aohero-copy">
+          <h2>Prevent <em>SaaS and</em><br />
+          <em>AI Security</em> Breaches</h2>
+          <p>SaaS and AI apps unlock productivity but introduce new risks. Misconfigured apps, shadow access, and unsafe AI actions often go undetected. Gain complete visibility, granular control, and enterprise-grade governance without slowing innovation.</p>
+          <div className="aohero-actions"><span className="aohero-btn">Explore the Platform</span><span className="aohero-btn is-outline">Get a Demo</span></div>
+        </div>
+        <div className="aohero-module" aria-hidden="true">
+         <div className="aohero-stage">
+          <div className={`aohero-panel aohero-finding${on(4) ? ' is-replaced' : ''}`}>
+            <p className="aohero-finding-title">
+              <span>{live ? HERO_FINDING_TITLE.slice(0, typed) : HERO_FINDING_TITLE}</span>
+              {live && typed < HERO_FINDING_TITLE.length && <i className="aohero-caret" />}
+            </p>
+            <div className={`aohero-finding-top${on(2) ? ' is-active' : ''}`}><span className="aohero-sevpill">High</span><span className="aohero-obs">Observed by Marlin AI</span></div>
+          </div>
+          <div className={`aohero-panel aohero-p1${on(4) ? ' is-active' : ''}`}>
+            <div className="aohero-p1-h">Alert Detail</div>
+            <div className="aohero-p1-row"><span className={`aohero-badge${on(5) ? ' is-active' : ''}`}>High</span><span className={`aohero-alert-title${on(5) ? ' is-active' : ''}`}>Impossible travel activity detected</span></div>
+            <div className="aohero-tabs"><span className="is-active">Details</span><span>Events</span><span>Rule Details</span></div>
+            <div className="aohero-logic">
+              <div className="aohero-logic-h">Detection Logic</div>
+              <div className="aohero-logic-sub">All of the following conditions occur in 720 min:</div>
+              <div className={`aohero-cond${on(6) ? ' is-active' : ''}`}>location <b>does not equal</b> previous</div>
+              <div className={`aohero-cond${on(7) ? ' is-active' : ''}`}>impliedVelocity <b>is greater than</b> 600 mph</div>
+              <div className={`aohero-cond-more${on(8) ? ' is-active' : ''}`}>+ 2 more conditions</div>
+            </div>
+          </div>
+          <div className={`aohero-panel aohero-p2${on(7) ? ' is-active' : ''}`}>
+            <div className="aohero-p2-h"><b>Location activity</b><span>2 locations, 41 min</span></div>
+            <div className={`aohero-metrics-wrap${on(10) ? ' is-active' : ''}`}>
+              <div className="aohero-metrics">
+                <div className={`aohero-metric${on(10) ? ' is-active' : ''}`}><strong>5,690 mi</strong><small>Between<br />locations</small></div>
+                <div className="aohero-metric-div" />
+                <div className={`aohero-metric${on(10) ? ' is-active' : ''}`}><strong>41 min</strong><small>Between<br />sign-ins</small></div>
+                <div className="aohero-metric-div" />
+                <div className={`aohero-metric${on(10) ? ' is-active' : ''}`}><strong>8,327 mph</strong><small>Implied<br />velocity</small></div>
+              </div>
+            </div>
+            <div className={`aohero-map-wrap${on(8) ? ' is-active' : ''}`}>
+              <div className="aohero-map">
+                <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+                  <path className={`aohero-route${on(8) ? ' is-active' : ''}`} d={route} fill="none" />
+                  <circle className={`aohero-dot${on(8) ? ' is-active' : ''}`} cx="40" cy="122" r="5" />
+                  <circle className={`aohero-dot${on(8) ? ' is-active' : ''}`} cx="282" cy="96" r="5" />
+                  <circle className="aohero-ring" cx="282" cy="96" r="5" />
+                  {live && on(8) && <circle className="aohero-travel" r="4"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path={route} /></circle>}
+                </svg>
+                <div className={`aohero-tip aohero-tip--a${on(8) ? ' is-active' : ''}`}><span>San Francisco, US</span><b>02:14</b></div>
+                <div className={`aohero-tip aohero-tip--b${on(8) ? ' is-active' : ''}`}><span>Frankfurt, DE</span><b>02:55</b></div>
+              </div>
+            </div>
+          </div>
+          <div className={`aohero-panel aohero-p3${on(12) ? ' is-active' : ''}`}>
+            <div className="aohero-p3-label">Summary</div>
+            <p className="aohero-summary">One identity signing in from two continents 41&nbsp;minutes&nbsp;apart.</p>
+            <div className="aohero-p3-label">Guided remediation</div>
+            <div className="aohero-steps">
+              <div className={`aohero-step${on(13) ? ' is-active' : ''}`}><span className="aohero-step-n">1</span><span>Suspend active sessions for this&nbsp;identity</span></div>
+              <div className={`aohero-step${on(13) ? ' is-active' : ''}`}><span className="aohero-step-n">2</span><span>Require re-authentication with&nbsp;MFA</span></div>
+              <div className={`aohero-step${on(13) ? ' is-active' : ''}`}><span className="aohero-step-n">3</span><span>Review sign-in events across the 720 min&nbsp;window</span></div>
+            </div>
+          </div>
+         </div>
+        </div>
+      </div>
+      {(block.caption || block.fallbackImage) && (
+        <figcaption>
+          {block.caption}
+          {block.fallbackImage && <> — <a className="text-link" href={mediaURL(block.fallbackImage)} target="_blank" rel="noreferrer">View static screenshot</a></>}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 function groupGalleries(blocks){return blocks.reduce((result,block)=>{const previous=result[result.length-1];const layout=block.layout||'bento';const previousLayout=previous?.layout||'bento';if(block.type==='gallery'&&previous?.type==='gallery'&&layout===previousLayout&&!block.title&&!previous.title&&!block.separate&&!block.singleRow&&!previous.singleRow){previous.images=[...(previous.images||[]),...(block.images||[])];return result;}result.push({...block,images:block.images?[...block.images]:block.images});return result;},[]);}
 // Optional anchor (2026-12): a block with `anchor` gets that id, so a link or a legacy redirect can land on a section.
 export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><div key={i} id={b.anchor||undefined} className={`block space-${b.spacing||'regular'} type-${b.type}`}>
@@ -584,6 +717,7 @@ export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><di
  {b.type==='comparison'&&<Comparison block={b}/>}
  {b.type==='ecosystem'&&<Ecosystem block={b}/>}
  {b.type==='presentation'&&<PresentationBlock block={b}/>}
+ {b.type==='appomniHeroDemo'&&<AppomniHeroDemo block={b}/>}
  {b.type==='guide'&&<GuideViewer block={b}/>}
  {b.type==='videoPair'&&<div className="video-pair">{(b.videos||[]).map((v,j)=>v.image?<PairImage key={j} item={v}/>:<Video key={j} block={v}/>)}</div>}
  {/* Videos in a row (2026-12): two or three films side by side instead of one full-width film each. Same items as videoPair, any count; a row of 3 drops to 2 on a tablet and 1 on a phone. */}
