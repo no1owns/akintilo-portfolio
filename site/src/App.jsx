@@ -621,7 +621,7 @@ function AppomniHeroDemo({block}) {
     return () => { io.disconnect(); clearAll(); };
   }, []);
   const on = (n) => stage >= n;
-  const route = 'M 40,122 Q 160,34 282,96';
+  const route = 'M 170,150 Q 330,58 505,116';
   return (
     <figure ref={rootRef} className={`aohero${live ? ' is-live' : ''}`}>
       <div className="aohero-grid" aria-hidden="true" />
@@ -667,12 +667,22 @@ function AppomniHeroDemo({block}) {
             </div>
             <div className={`aohero-map-wrap${on(8) ? ' is-active' : ''}`}>
               <div className="aohero-map">
-                <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+                <svg viewBox="100 30 560 403" preserveAspectRatio="xMidYMid slice">
+                  <defs><pattern id="aohero-dt" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6.5" cy="6.5" r="2.3" fill="#C9D5E6" /></pattern></defs>
+                  <g fill="url(#aohero-dt)">
+                    <path d="M130,95 C160,72 210,64 255,72 C290,78 315,92 312,112 C308,132 288,140 278,158 C268,178 258,200 246,222 C238,238 226,244 218,232 C208,216 200,192 186,172 C170,150 146,130 130,112 Z" />
+                    <path d="M250,250 C268,240 288,244 296,262 C304,282 300,308 292,330 C284,354 274,378 262,392 C252,404 244,398 244,382 C244,360 248,336 246,312 C244,290 242,266 250,250 Z" />
+                    <path d="M470,100 C492,92 516,94 530,102 C542,110 540,124 530,132 C518,142 500,146 486,142 C472,138 462,126 464,114 C465,106 467,102 470,100 Z" />
+                    <path d="M476,168 C510,160 552,164 574,180 C590,192 588,214 578,236 C568,258 556,282 546,306 C538,326 528,342 516,340 C504,338 498,322 494,304 C490,282 484,258 478,234 C472,210 468,184 476,168 Z" />
+                    <path d="M540,80 C590,66 660,62 720,72 C776,82 816,98 824,120 C830,138 812,150 790,156 C764,164 736,172 712,186 C690,198 670,210 650,206 C630,202 614,186 596,170 C578,154 556,132 544,110 C538,98 536,86 540,80 Z" />
+                    <path d="M640,190 C654,188 666,196 668,210 C670,226 662,240 652,244 C642,248 634,238 632,224 C630,208 632,194 640,190 Z" />
+                    <path d="M762,306 C790,296 826,298 846,310 C862,320 862,340 850,352 C836,366 810,372 788,366 C768,360 756,344 756,328 C756,316 758,310 762,306 Z" />
+                  </g>
                   <path className={`aohero-route${on(8) ? ' is-active' : ''}`} d={route} fill="none" />
-                  <circle className={`aohero-dot${on(8) ? ' is-active' : ''}`} cx="40" cy="122" r="5" />
-                  <circle className={`aohero-dot${on(8) ? ' is-active' : ''}`} cx="282" cy="96" r="5" />
-                  <circle className="aohero-ring" cx="282" cy="96" r="5" />
-                  {live && on(8) && <circle className="aohero-travel" r="4"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path={route} /></circle>}
+                  <circle className={`aohero-dot${on(8) ? ' is-active' : ''}`} cx="170" cy="150" r="10" />
+                  <circle className={`aohero-dot${on(8) ? ' is-active' : ''}`} cx="505" cy="116" r="10" />
+                  <circle className="aohero-ring" cx="505" cy="116" r="10" />
+                  {live && on(8) && <circle className="aohero-travel" r="8"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path={route} /></circle>}
                 </svg>
                 <div className={`aohero-tip aohero-tip--a${on(8) ? ' is-active' : ''}`}><span>San Francisco, US</span><b>02:14</b></div>
                 <div className={`aohero-tip aohero-tip--b${on(8) ? ' is-active' : ''}`}><span>Frankfurt, DE</span><b>02:55</b></div>
