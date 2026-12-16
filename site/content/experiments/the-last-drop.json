@@ -10,5 +10,7 @@
   "liveUrl": "https://theforgehq.com/projects/the-last-drop/",
   "sourceUrl": "https://github.com/no1owns/ForgeHQ/tree/main/projects/the-last-drop",
   "detailUrl": "/the-last-drop",
-  "gallery": []
+  "gallery": [],
+  "cover": "/media/lab/the-last-drop/cover.webp",
+  "coverAlt": "Concept artwork depicting Earth in deep space with cyan orbital lines and an illuminated water droplet."
 }
