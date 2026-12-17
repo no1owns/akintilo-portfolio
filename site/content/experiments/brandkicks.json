@@ -1,0 +1,16 @@
+{
+  "slug": "brandkicks",
+  "title": "BrandKicks",
+  "published": true,
+  "order": -2,
+  "summary": "A 3D footwear branding tool for exploring how brand palettes translate into sneaker colorways.",
+  "overview": "Originally explored as Colorway Studio, BrandKicks lets visitors apply brand-inspired palettes or custom colors to a generic 3D performance sneaker. Three creative treatments offer different approaches to color placement, and camera controls let visitors inspect the model from multiple angles. The studio feature creates a render-based mockup from the current colorway. The lifestyle low-top is an inspection-only preview. Brand references are illustrative concepts, not official collaborations or endorsed merchandise. The generic sneaker model is sourced from Innerscene under CC0.",
+  "format": "Interactive 3D Tool",
+  "status": "Prototype",
+  "liveUrl": "https://theforgehq.com/projects/colorway-studio/",
+  "sourceUrl": "https://github.com/no1owns/ForgeHQ/tree/main/projects/colorway-studio",
+  "detailUrl": "/brandkicks",
+  "cover": "/media/lab/brandkicks/studio-colorway-cover.png",
+  "coverAlt": "A pair of generic 3D sneakers with orange uppers, turquoise heels and green accents, rendered in the BrandKicks studio.",
+  "gallery": []
+}
