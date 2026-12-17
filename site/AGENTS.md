@@ -39,3 +39,5 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - Review desktop/mobile, WebGL fallback, reduced motion, keyboard controls and image provenance before merging.
 
 - Ayo's 2026-12-12 live review supersedes the light-gallery direction: Mind in Motion leads About, uses a dark architectural environment, integrates his actual portrait and biography, and retains the timeline below. Bottom exploration cards use one minimal black SVG arrow, never a Unicode arrow glyph. Keep the complete biography available in the installation.
+
+- 2026-12-17: Home and About share the three-card bottom exploration rail (Selected work, Experience, Experiments). Remove the Play / Just for fun card; visitors scroll horizontally using native touch or trackpad gestures, scrollbar, keyboard, or previous/next buttons. Do not tie horizontal movement to vertical page scrolling or reserve a sticky spacer.

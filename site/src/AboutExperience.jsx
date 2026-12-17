@@ -1,5 +1,5 @@
 import LinkArrow from './LinkArrow.jsx';
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useRef,useState,useId} from 'react';
 import './about-experience.css';
 
 const topics=[
@@ -40,9 +40,32 @@ export function CareerTimeline({chapters}){
  const c=chapters[active]||chapters[0];
  return <section className="career-study" aria-labelledby="career-heading"><p className="eyebrow">Selected career chapters</p><h2 id="career-heading">The journey so far.</h2><div className="career-chapter" key={c.slug}><div className="career-copy"><span className="career-year" aria-hidden="true">{c.tenure.match(/\d{4}/)?.[0]}</span><p className="eyebrow">{c.tenure}</p><h3>{c.company}</h3><p className="career-role">{c.role}</p><p>{c.scope}</p><a className="text-link" href={'/'+c.slug}>Explore the work <LinkArrow/></a></div>{c.cover&&<figure><img src={c.cover} alt={c.coverAlt||c.company} loading="lazy"/></figure>}</div><div className="career-rail" ref={rail} role="group" aria-label="Career chapters">{chapters.map((item,i)=><button key={item.slug} aria-pressed={active===i} onClick={()=>setActive(i)}><span>{item.tenure}</span>{item.company}</button>)}</div><div className="career-scrub"><button aria-label="Previous chapter" disabled={!active} onClick={()=>setActive(i=>i-1)}><LinkArrow direction="left"/></button><input aria-label="Career timeline" type="range" min="0" max={chapters.length-1} step="1" value={active} onChange={e=>setActive(Number(e.target.value))}/><button aria-label="Next chapter" disabled={active===chapters.length-1} onClick={()=>setActive(i=>i+1)}><LinkArrow direction="right"/></button></div><p className="eyebrow" aria-live="polite">Chapter {active+1} of {chapters.length}</p></section>
 }
-const exploreItems=[['Selected work','Things I’ve made.','/','work'],['Experience','Where I’ve been.','/resume','experience'],['Experiments','What I’m exploring.','/experiments','lab'],['Play','Just for fun.','https://games.theforgehq.com/','play']];
+const exploreItems=[['Selected work','Things I’ve made.','/','work'],['Experience','Where I’ve been.','/resume','experience'],['Experiments','What I’m exploring.','/experiments','lab']];
 export function ExploreScroll({home=false}){
- const section=useRef(null),track=useRef(null),[progress,setProgress]=useState(0);
- useEffect(()=>{const el=section.current,row=track.current;if(!el||!row)return;const mq=matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');let frame=0;const update=()=>{frame=0;if(!mq.matches){el.style.removeProperty('--travel');row.style.removeProperty('transform');return}const travel=Math.max(0,row.scrollWidth-el.clientWidth);el.style.setProperty('--travel',travel+'px');const distance=Math.max(0,Math.min(travel,-el.getBoundingClientRect().top));row.style.transform='translateX('+(-distance)+'px)';setProgress(travel?distance/travel:0)};const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};const ro=new ResizeObserver(schedule);ro.observe(el);ro.observe(row);window.addEventListener('scroll',schedule,{passive:true});mq.addEventListener('change',schedule);schedule();return()=>{cancelAnimationFrame(frame);ro.disconnect();window.removeEventListener('scroll',schedule);mq.removeEventListener('change',schedule)}},[]);
- return <section className="explore-scroll" ref={section} aria-labelledby="explore-next-title"><div className="explore-sticky"><p className="eyebrow">Keep exploring</p><h2 id="explore-next-title">There's always more to explore.</h2><div className="explore-window"><div className="explore-track" ref={track}>{exploreItems.map(([label,title,url,kind],i)=><a key={kind} className={'explore-panel '+kind} href={home&&kind==='work'?'#work':url} onFocus={e=>{if(!matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)').matches)return;const el=section.current,row=track.current;const offset=Math.min(e.currentTarget.offsetLeft,Math.max(0,row.scrollWidth-el.clientWidth));window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+offset,behavior:'instant'})}}><span className="explore-label">0{i+1} / {label}</span><svg viewBox="0 0 300 120" aria-hidden="true">{kind==='work'?Array.from({length:9},(_,j)=><rect key={j} x={72+j*10} y={17+j*2} width="90" height="76" fill="none" stroke="currentColor" transform={'rotate('+(j*5-20)+' 150 60)'}/>):kind==='experience'?Array.from({length:7},(_,j)=><circle key={j} cx={55+j*29} cy={60+Math.sin(j)*25} r={8+j*2} stroke="currentColor" fill="none"/>):kind==='lab'?Array.from({length:60},(_,j)=><circle key={j} cx={72+j%10*17} cy={15+Math.floor(j/10)*17} r={2+Math.abs(Math.sin(j*.4))*4} fill="currentColor"/>):<><rect x="84" y="20" width="132" height="82" rx="4" stroke="currentColor" fill="none"/><path d="M115 42V80M96 61H134" stroke="currentColor" strokeWidth="5"/><circle cx="179" cy="49" r="6" fill="currentColor"/><circle cx="195" cy="68" r="6" fill="currentColor"/></>}</svg><strong>{title}</strong><LinkArrow className="explore-arrow"/></a>)}</div></div><div className="explore-progress" aria-hidden="true"><span style={{width:((.25+progress*.75)*100)+'%'}}/></div></div></section>
+ const rail=useRef(null),track=useRef(null),id=useId(),[position,setPosition]=useState({canPrev:false,canNext:false});
+ useEffect(()=>{
+  const el=rail.current,row=track.current;if(!el||!row)return;
+  let frame=0;
+  const measure=()=>{frame=0;const next={canPrev:el.scrollLeft>2,canNext:el.scrollLeft+el.clientWidth<el.scrollWidth-2};setPosition(old=>old.canPrev===next.canPrev&&old.canNext===next.canNext?old:next)};
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure)};
+  const ro=new ResizeObserver(schedule);ro.observe(el);ro.observe(row);el.addEventListener('scroll',schedule,{passive:true});schedule();
+  return()=>{cancelAnimationFrame(frame);ro.disconnect();el.removeEventListener('scroll',schedule)};
+ },[]);
+ const go=direction=>{
+  const el=rail.current,row=track.current;if(!el||!row)return;
+  const max=Math.max(0,el.scrollWidth-el.clientWidth),bounds=el.getBoundingClientRect();
+  const stops=[0,...Array.from(row.children,card=>Math.min(max,Math.max(0,card.getBoundingClientRect().left-bounds.left+el.scrollLeft))),max].sort((a,b)=>a-b);
+  const target=direction>0?stops.find(x=>x>el.scrollLeft+2):stops.filter(x=>x<el.scrollLeft-2).at(-1);
+  if(target!==undefined)el.scrollTo({left:target,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ };
+ return <section className="explore-scroll" aria-labelledby={id+'-title'}>
+  <div className="explore-content">
+   <div className="explore-heading"><div><p className="eyebrow">Keep exploring</p><h2 id={id+'-title'}>There's always more to explore.</h2></div>
+    <div className="explore-controls"><button type="button" aria-label="Previous exploration card" aria-controls={id+'-rail'} disabled={!position.canPrev} onClick={()=>go(-1)}><LinkArrow direction="left"/></button><button type="button" aria-label="Next exploration card" aria-controls={id+'-rail'} disabled={!position.canNext} onClick={()=>go(1)}><LinkArrow direction="right"/></button></div>
+   </div>
+   <div className="explore-window" id={id+'-rail'} ref={rail} tabIndex={0} role="region" aria-label="Scrollable exploration cards" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}}}>
+    <div className="explore-track" ref={track}>{exploreItems.map(([label,title,url,kind],i)=><a key={kind} className={'explore-panel '+kind} href={home&&kind==='work'?'#work':url}><span className="explore-label">0{i+1} / {label}</span><svg viewBox="0 0 300 120" aria-hidden="true">{kind==='work'?Array.from({length:9},(_,j)=><rect key={j} x={72+j*10} y={17+j*2} width="90" height="76" fill="none" stroke="currentColor" transform={'rotate('+(j*5-20)+' 150 60)'}/>):kind==='experience'?Array.from({length:7},(_,j)=><circle key={j} cx={55+j*29} cy={60+Math.sin(j)*25} r={8+j*2} stroke="currentColor" fill="none"/>):Array.from({length:60},(_,j)=><circle key={j} cx={72+j%10*17} cy={15+Math.floor(j/10)*17} r={2+Math.abs(Math.sin(j*.4))*4} fill="currentColor"/>)}</svg><strong>{title}</strong><LinkArrow className="explore-arrow"/></a>)}</div>
+   </div>
+  </div>
+ </section>
 }
