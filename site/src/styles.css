@@ -344,8 +344,10 @@ footer .present-toggle{border:0;padding:0;color:var(--text-secondary)}
 @media(max-width:560px){.presentation-toolbar{justify-content:flex-end;gap:10px;align-items:center}.presentation-mode-hint{display:none}.present-view .presentation-sequence{gap:28px}}
 /* Back to Selected Work (2026-12): first link on every case study. The eyebrow links get
    room between them so the arrows don't run into the next label. */
-.project-intro>a.eyebrow{margin-right:32px}
-.project-intro .back-link span{margin-right:.6em}
+/* Align inline-flex links to the same line box, regardless of SVG baseline.
+   Equal icon sizes and line heights also keep collection links on the same row. */
+.project-intro>a.eyebrow{display:inline-flex;align-items:center;vertical-align:middle;gap:.65em;line-height:1.4;margin:0 32px 0 0}
+.project-intro>a.eyebrow :is(.arrow,.link-arrow){flex:0 0 1.25em;width:1.25em;height:1.25em;margin:0;vertical-align:middle}
 @media(max-width:560px){.project-intro>a.eyebrow{display:flex;margin:0 0 12px}}
 
 /* Experiment cards: one semantic primary link stretches across the card. A second
