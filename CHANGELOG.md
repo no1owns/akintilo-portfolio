@@ -6,7 +6,7 @@ A concise release and handoff record for Ayo Akintilo's portfolio at [akintilo.c
 
 ## Unreleased
 
-- **Contact Wordplay monochrome refinement:** Ayo requested black letterforms on white negative-space cutouts instead of the original burgundy and cream. Updated artwork, interaction states and instruction copy. No game rules or form changes. Pending preview and deployment approval.
+- **Contact Wordplay monochrome refinement:** Ayo requested black letterforms on white negative-space cutouts instead of the original burgundy and cream. Updated artwork, interaction states and instruction copy; added subtle stationary grayscale ink grain on a white paper field so the revealed letters read clearly against the dark page. No game rules or form changes. Pending preview and deployment approval.
 - **Mobile review outstanding:** Ayo reported a missing Work section on iPhone after the freeform hero release. The fix in #90 is deployed; confirmation on the affected device remains pending. Do not treat desktop or responsive emulation as iPhone confirmation.
 
 ## 2026-12-17
