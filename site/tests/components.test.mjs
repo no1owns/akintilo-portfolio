@@ -107,3 +107,9 @@ test('content avoids migrated hosting URLs', () => {
     assert.doesNotMatch(data, /https?:\/\/(?:no1owns\.github\.io\/ForgeHQ(?:\/|["'])|preview\.akintilo\.com|work\.akintilo\.com|[^/" ]+\.myportfolio\.com)/i, url.pathname);
   }
 });
+
+
+test('primary Work content stays visible without a scroll reveal',()=>{
+ assert.match(app,/<section id="work" className="work">/);
+ assert.doesNotMatch(app,/<section id="work"[^>]*data-reveal/);
+});
