@@ -1,0 +1,31 @@
+/* Contact remains a form first; the word puzzle sits in its own unobtrusive column. */
+.simple-page.contact-page{max-width:none}
+.contact-page-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(35px,7vw,110px);align-items:start}
+.contact-page .contact-form{margin-top:0}
+.contact-page .contact-copy{min-width:0}
+.letter-puzzle{min-width:0;padding:0;max-width:620px;align-self:start}
+.letter-puzzle-heading h2{font:440 clamp(32px,4vw,54px)/1.05 var(--font-display);margin:0 0 10px}
+.letter-puzzle-heading p{font-size:16px;line-height:1.5;color:var(--text-secondary);margin:0 0 22px}
+.letter-board-scroll{overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--text-secondary) var(--surface);background:#EEE5D7;max-width:100%;padding:0;display:flex;align-items:center;justify-content:flex-start}
+.letter-board{display:block;min-width:min(var(--word-width),100%);width:100%;height:auto;flex:0 0 auto;}
+
+.letter-field{fill:#722c3b}
+.letter-cutout{cursor:pointer;touch-action:manipulation;outline:none}
+.letter-cutout-shape{fill:#EEE5D7;stroke:#dfd2c4;stroke-width:.5;transform-box:view-box;transition:transform .24s cubic-bezier(.22,.72,.27,1)}
+.letter-cutout:hover .letter-cutout-shape,.letter-cutout.is-selected .letter-cutout-shape{fill:#f8efe2;stroke:#9b7569;stroke-width:1.5}
+.letter-cutout:focus-visible .letter-cutout-shape{stroke:#DDA34A;stroke-width:3}
+.letter-pivot{fill:#722c3b;opacity:.55;pointer-events:none}
+.letter-board.is-solved .letter-cutout-shape{stroke:none;fill:#EEE5D7}
+.letter-board.is-solved .letter-cutout{cursor:default}
+.letter-puzzle-actions{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:12px}
+.letter-puzzle-actions>div,.letter-select-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.letter-progress{font:11px var(--font-mono);color:var(--text-secondary)}
+.letter-puzzle button{font:13px var(--font-mono);min-height:44px;background:transparent;color:var(--text);border:1px solid transparent;padding:6px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.letter-puzzle button:hover{border-color:var(--border)}
+.letter-puzzle button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.letter-puzzle button .link-arrow{width:18px;height:18px;margin:0}
+.letter-select-controls{margin-top:3px}
+.letter-status{color:var(--text-secondary);font-size:15px;min-height:1.5em;margin:6px 0 0}
+@media(max-width:850px){.contact-page-layout{grid-template-columns:1fr;gap:46px}.letter-puzzle{max-width:550px}.contact-page .contact-form{max-width:550px}.letter-puzzle-heading h2{font-size:36px}}
+@media(max-width:480px){.letter-board-scroll .letter-board.long-word{min-width:480px}}
+@media(prefers-reduced-motion:reduce){.letter-cutout-shape{transition:none}}

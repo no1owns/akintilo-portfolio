@@ -32,6 +32,8 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 
 - Film & Animation (/reel/) remains unlisted, curated for direct sharing. Prioritize complementary formats and distinguish direction, collaborative concept work and hands-on production. Do not delete omitted source media or introduce a homepage link without approval.
 
+- Contact: Ayo approved an original negative-space word puzzle based on rotating rectangles at fixed pivots. The surrounding colored field forms the letters; cutouts define negative space. Keep the contact form primary, provide an independent touch and keyboard-operable puzzle, and never require gameplay to contact Ayo.
+
 ## About experience (2026-12-12)
 
 - Ayo approved the architectural spatial installation study: one interlocking composition with stone-like planes, dark metal, translucent glass, negative space and restrained motion. Avoid cartoon-like floating icons. The light installation contrasts with the existing dark editorial site.
