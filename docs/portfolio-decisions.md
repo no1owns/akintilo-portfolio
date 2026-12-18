@@ -1,5 +1,9 @@
 # Portfolio decisions log
 
+## 2026-12-17: Interactive Experience timeline
+
+The Experience page keeps the complete existing role list, preceded by a year-level career map. The visitor can scrub or step between years and choose company duration tracks to jump to their documented ranges. Concurrent roles stay separate; all original period labels and verified portfolio destinations remain available. The map does not infer missing months.
+
 ## 2026-12-17: Freeform hero refinement
 
 Initial live review found the playable heroes too boxy. Remove visual panel framing and rigid dot grids while maintaining the responsive, clipped simulation region; use organically curved Flow paths and asymmetric Form & Fit arrangements, with the controls placed below the artwork.

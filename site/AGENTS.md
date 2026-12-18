@@ -45,3 +45,5 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - 2026-12-17: Ayo chose Flow for Experiments and Form & Fit for Work/home. Keep the original page copy and dark editorial identity; simulations belong in a separate bounded field, with optional play, touch and keyboard support and reduced-motion alternatives. Add restrained motion only to the illustrations in the three Keep Exploring cards; keep labels and arrows still.
 
 - Ayo's review of the deployed games: the visual treatment is too boxy; make the fields feel like freeform artworks integrated with the editorial page, without visible enclosing panels or rigid grids. Preserve invisible canvas bounds and clearly separate text.
+
+- Experience (/resume) adds a user-controlled year scrubber and duration tracks. Keep all published roles, titles and exact date labels visible below the interaction, distinguish overlapping roles, use year-level ranges rather than invented precise dates, and link only verified existing work destinations.
