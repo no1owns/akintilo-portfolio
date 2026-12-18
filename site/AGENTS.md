@@ -52,3 +52,5 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - Experience (/resume) adds a user-controlled year scrubber and duration tracks. Keep all published roles, titles and exact date labels visible below the interaction, distinguish overlapping roles, use year-level ranges rather than invented precise dates, and link only verified existing work destinations.
 
 - 2026-12-17: Main Work grid must always remain visible, including mobile Safari and slow or unsupported observers. Never attach a scroll-reveal opacity gate to the whole work section.
+
+- Contact Wordplay: Ayo prefers a strictly black-and-white puzzle palette, with black positive letterforms and white rotating cutouts. Keep active/focus states distinguishable without reintroducing color to the puzzle artwork. Black ink should retain subtle grayscale print grain on a white paper field for contrast against the dark portfolio; the white cutouts remain clean and the texture never moves with the rotations.
