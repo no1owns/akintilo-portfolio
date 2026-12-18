@@ -1,0 +1,34 @@
+/* The content grid and the playable field are independent; no canvas can overlap text. */
+.hero.hero-with-game,.project-intro.experiments-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:clamp(25px,5vw,88px);padding-block:clamp(42px,6vw,100px) 42px;border-bottom:1px solid var(--border)}
+.hero-with-game .hero-copy,.experiments-hero .hero-copy{min-width:0}
+.hero.hero-with-game .hero-copy h1,.experiments-hero .hero-copy h1{font-size:clamp(49px,5.9vw,108px);line-height:.97;white-space:normal;overflow-wrap:normal;margin:0 0 25px;letter-spacing:-.035em}
+.hero.hero-with-game .hero-copy h1{white-space:pre-line}
+.hero-with-game .hero-copy p,.experiments-hero .hero-copy .summary{font-size:clamp(18px,1.75vw,25px);line-height:1.42;max-width:36ch}
+.experiments-hero .hero-copy .eyebrow{margin:0 0 18px}
+.microgame{min-width:0;max-width:100%;border:1px solid var(--border);padding:clamp(12px,1.5vw,22px);background:#141412;align-self:center;isolation:isolate;color:var(--text)}
+.microgame-top{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;padding-bottom:9px}
+.microgame-name{font:13px var(--font-mono);letter-spacing:.075em;text-transform:uppercase}
+.microgame-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.microgame button{font:13px var(--font-mono);cursor:pointer;color:var(--text);border:1px solid var(--border);background:#1b1b18;min-height:44px;padding:8px 11px}
+.microgame button:hover:not(:disabled){border-color:var(--text-secondary);background:#282824}
+.microgame button:focus-visible,.microgame input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.microgame button:disabled{opacity:.45;cursor:default}
+.microgame-field{position:relative;overflow:hidden;background:#0e0e0d;border:1px solid #302f2a}
+.microgame-field>svg{width:100%;display:block;height:auto}
+.flow-handle{cursor:ns-resize;touch-action:none}
+.flow-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:13px}
+.flow-controls label{font:11px var(--font-mono);color:var(--text-secondary);display:grid;gap:3px}
+.flow-controls input{width:100%;height:32px;accent-color:#c8bbd0;cursor:pointer;margin:0}
+.hero .microgame .microgame-status,.microgame .microgame-status{font:13px/1.5 var(--font-sans);color:var(--text-secondary);margin:12px 0 0;min-height:2.9em;letter-spacing:normal;max-width:none}
+.form-target{position:absolute;min-height:0!important;padding:0!important;border:1px solid transparent!important;background:transparent!important}
+.form-target:hover:not(:disabled),.form-target:focus-visible{background:#e5dfd112!important;border-color:#e5dfd1!important}
+.form-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px}
+.form-pieces{display:flex;gap:5px;min-width:0}
+.form-pieces button{width:clamp(43px,4vw,57px);padding:5px;flex:0 1 auto}
+.form-pieces button[aria-pressed=true]{border-color:#e5dfd1}
+.form-pieces svg{display:block;width:100%;height:auto}
+.experiments-hero+.experiment-grid{margin-top:36px}
+@media(max-width:900px){.hero.hero-with-game,.project-intro.experiments-hero{grid-template-columns:1fr;gap:26px;padding-block:40px 32px}.microgame{width:100%;max-width:620px}.hero.hero-with-game .hero-copy h1,.experiments-hero .hero-copy h1{font-size:clamp(49px,8vw,76px)}}
+@media(max-width:420px){.microgame{padding:10px}.microgame button{font-size:11px;padding-inline:7px}.microgame-name{font-size:11px}.hero.hero-with-game .hero-copy h1,.experiments-hero .hero-copy h1{font-size:clamp(40px,11vw,52px)}.form-pieces button{width:43px}.form-rotate{white-space:nowrap}}
+
+@media(max-width:360px){.form-controls{flex-wrap:wrap}.microgame-top{flex-wrap:wrap}.microgame-actions{justify-content:flex-start}}

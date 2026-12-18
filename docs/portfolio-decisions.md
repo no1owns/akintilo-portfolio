@@ -1,5 +1,9 @@
 # Portfolio decisions log
 
+## 2026-12-17: Playable editorial heroes and exploration rail
+
+Ayo selected Flow for Experiments and Form & Fit for the home Work page. Each original microgame occupies a bounded, responsive field separate from text, with optional play, reset, accessible alternatives, and reduced-motion support. Keep project navigation and case studies independent of gameplay. The shared Keep Exploring rail has three cards, native horizontal scroll controls, and short, viewport-triggered geometric illustration animation; no Play card or vertical scroll lock.
+
 ## 2026-12-12: About interaction direction
 
 Ayo approved an architectural spatial installation instead of floating illustrated icons, an interactive career timeline, and a Jose Ocando-inspired bottom scroll interaction. Use the existing editorial site identity and light installation contrast, actual permitted work, and accessible non-WebGL controls. Keep presentation mode limited to individual work pages. These are review-branch changes; deployment and browser QA remain pending.
