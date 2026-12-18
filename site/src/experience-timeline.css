@@ -1,0 +1,53 @@
+/* A year scrubber and open timeline, not a card carousel. */
+.simple-page.experience-page{max-width:none}
+.experience-page>h1{max-width:950px}
+.career-map{margin:clamp(36px,5vw,74px) 0 0;padding:30px 0 46px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.career-map-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.career-map-heading h2,.experience-complete>h2{font:440 clamp(32px,4vw,52px)/1.05 var(--font-display);margin:0}
+.career-map-heading p,.career-map-note{color:var(--text-secondary);font-size:14px;margin:0}
+.career-map-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,6vw,84px);align-items:start}
+.career-map-controls{min-width:0}
+.career-map-year-controls{display:flex;gap:12px;align-items:center;margin-bottom:35px}
+.career-map-year-controls button{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
+.career-map-year-controls button:disabled{opacity:.3;cursor:default}
+.career-map-year-controls button:not(:disabled):hover{border-color:var(--text-secondary)}
+.career-map-year-controls .link-arrow{width:20px;height:20px;margin:0}
+.career-map-slider{flex:1;min-width:0}
+.career-map-slider input{display:block;width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:ew-resize}
+.career-map-chart{--name-width:clamp(82px,11vw,142px);min-width:0}
+.career-map-axis,.career-map-row{display:grid;grid-template-columns:var(--name-width) minmax(0,1fr);align-items:center;gap:10px}
+.career-map-axis>div{height:24px;position:relative}
+.career-map-axis>div span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font:10px var(--font-mono);color:var(--text-secondary)}
+.career-map-row{box-sizing:border-box;min-height:44px;width:100%;padding:0;text-align:left;background:none;border:0;border-bottom:1px solid #24231f;color:var(--text-secondary);cursor:pointer}
+.career-map-row.is-active,.career-map-row:hover{color:var(--text)}
+.career-map-company{font-size:clamp(12px,1.2vw,16px);line-height:1.2;overflow-wrap:anywhere}
+.career-map-track{position:relative;height:44px;display:flex;align-items:center}
+.career-map-band{position:absolute;display:block;height:9px;border-radius:9px;background:#5d5d53;transition:background-color .22s,height .22s}
+.career-map-row.is-active .career-map-band{background:#b7c5b5;height:14px}
+.career-map-row:hover .career-map-band{background:#d0d5c7}
+.career-map-cursor{position:absolute;left:var(--career-cursor);top:0;bottom:0;width:1px;background:var(--accent);opacity:.9;pointer-events:none}
+.career-map-note{font-size:12px;margin-top:18px}
+.career-map-feature{min-width:0;padding-top:0}
+.career-map-feature .career-map-year{font:440 clamp(76px,10vw,156px)/.86 var(--font-display);letter-spacing:-.05em;color:var(--text);margin:3px 0 28px}
+.career-map-role{padding:18px 0;border-top:1px solid var(--border)}
+.career-map-role h3{font:440 clamp(25px,3vw,42px)/1.03 var(--font-display);margin:6px 0 9px}
+.career-map-role p{font-size:17px;line-height:1.4;margin:0;color:var(--text-secondary)}
+.career-map-role .career-map-period{font:12px var(--font-mono);color:var(--text-secondary)}
+.career-map-link{font-size:14px;margin-top:14px}
+.career-map button:focus-visible,.career-map input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.experience-complete{margin-top:50px}
+.experience-complete>h2{margin-bottom:18px}
+.experience-complete>div{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.experience-complete h3{font:440 27px/1.1 var(--font-display);margin:0 0 6px}
+.experience-complete>div>a{flex:none;font-size:14px}
+@media(max-width:800px){.career-map-layout{grid-template-columns:1fr;gap:30px}.career-map-feature{order:-1}.career-map-feature .career-map-year{font-size:86px;margin-bottom:18px}.career-map-role{padding:14px 0}.career-map-year-controls{margin-bottom:30px}.career-map-chart{--name-width:90px}.career-map-heading{margin-bottom:20px}.experience-complete>div{align-items:flex-start;flex-direction:column}.career-map-axis>div span:nth-child(even):not(:last-child){display:none}}
+@media(min-width:801px) and (max-width:1190px){.career-map-axis>div span:nth-child(even):not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){.career-map-band{transition:none}}
+
+@media(max-width:800px){
+ .career-map-controls{display:contents}
+ .career-map-year-controls{order:0;margin-bottom:0}
+ .career-map-feature{order:1}
+ .career-map-chart{order:2}
+ .career-map-note{order:3;margin-top:-15px}
+}
