@@ -6,12 +6,17 @@ A concise release and handoff record for Ayo Akintilo's portfolio at [akintilo.c
 
 ## Unreleased
 
-- Repository handoff: root changelog, README and agent update protocol from [PR #92](https://github.com/no1owns/akintilo-portfolio/pull/92) are included with the Contact release. No site changes from the documentation itself.
-
-- **[PR #91](https://github.com/no1owns/akintilo-portfolio/pull/91) — Contact Wordplay:** Original negative-space lettering game with rotating cutouts that reveal HI and HELLO; the contact form remains the primary action. Model tests and PR preview build passed ([Actions run](https://github.com/no1owns/akintilo-portfolio/actions/runs/50215179546)). Owner approved the next production deployment. This entry is pre-release; see the linked PR for final deployment evidence and reconcile on the next approved change. Rendered and touch QA pending; capture owner feedback before further iteration.
+- **Contact Wordplay monochrome refinement:** Ayo requested black letterforms on white negative-space cutouts instead of the original burgundy and cream. Updated artwork, interaction states and instruction copy. No game rules or form changes. Pending preview and deployment approval.
 - **Mobile review outstanding:** Ayo reported a missing Work section on iPhone after the freeform hero release. The fix in #90 is deployed; confirmation on the affected device remains pending. Do not treat desktop or responsive emulation as iPhone confirmation.
 
 ## 2026-12-17
+
+### Contact Wordplay and repository handoff
+**Deployed:** [PR #91](https://github.com/no1owns/akintilo-portfolio/pull/91) · [production workflow succeeded](https://github.com/no1owns/akintilo-portfolio/actions/runs/50217478050) · merge commit `2e6b8c34`.
+
+- Optional negative-space puzzle: anchored rectangles rotate by 45 degrees to reveal HI and HELLO; the contact form remains independent and primary.
+- Combined build and tests passed. Live desktop keyboard play completed both words and the rendered letterforms were inspected; actual mobile touch QA remains pending.
+- Incorporated the requested root changelog and README/agent update protocol from #92, which was closed as superseded by #91. This documentation has no site functionality changes.
 
 ### Mobile Work visibility hotfix
 **Deployed:** [PR #90](https://github.com/no1owns/akintilo-portfolio/pull/90) · [production workflow succeeded](https://github.com/no1owns/akintilo-portfolio/actions/runs/50215228282) · merge commit `08f5a766`.

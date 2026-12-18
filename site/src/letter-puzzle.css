@@ -6,16 +6,16 @@
 .letter-puzzle{min-width:0;padding:0;max-width:620px;align-self:start}
 .letter-puzzle-heading h2{font:440 clamp(32px,4vw,54px)/1.05 var(--font-display);margin:0 0 10px}
 .letter-puzzle-heading p{font-size:16px;line-height:1.5;color:var(--text-secondary);margin:0 0 22px}
-.letter-board-scroll{overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--text-secondary) var(--surface);background:#EEE5D7;max-width:100%;padding:0;display:flex;align-items:center;justify-content:flex-start}
+.letter-board-scroll{overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--text-secondary) var(--surface);background:#fff;max-width:100%;padding:0;display:flex;align-items:center;justify-content:flex-start}
 .letter-board{display:block;min-width:min(var(--word-width),100%);width:100%;height:auto;flex:0 0 auto;}
 
-.letter-field{fill:#722c3b}
+.letter-field{fill:#000}
 .letter-cutout{cursor:pointer;touch-action:manipulation;outline:none}
-.letter-cutout-shape{fill:#EEE5D7;stroke:#dfd2c4;stroke-width:.5;transform-box:view-box;transition:transform .24s cubic-bezier(.22,.72,.27,1)}
-.letter-cutout:hover .letter-cutout-shape,.letter-cutout.is-selected .letter-cutout-shape{fill:#f8efe2;stroke:#9b7569;stroke-width:1.5}
-.letter-cutout:focus-visible .letter-cutout-shape{stroke:#DDA34A;stroke-width:3}
-.letter-pivot{fill:#722c3b;opacity:.55;pointer-events:none}
-.letter-board.is-solved .letter-cutout-shape{stroke:none;fill:#EEE5D7}
+.letter-cutout-shape{fill:#fff;stroke:#d6d6d6;stroke-width:.5;transform-box:view-box;transition:transform .24s cubic-bezier(.22,.72,.27,1)}
+.letter-cutout:hover .letter-cutout-shape,.letter-cutout.is-selected .letter-cutout-shape{fill:#f3f3f3;stroke:#777;stroke-width:1.5}
+.letter-cutout:focus-visible .letter-cutout-shape{stroke:#555;stroke-width:3}
+.letter-pivot{fill:#000;opacity:.55;pointer-events:none}
+.letter-board.is-solved .letter-cutout-shape{stroke:none;fill:#fff}
 .letter-board.is-solved .letter-cutout{cursor:default}
 .letter-puzzle-actions{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:12px}
 .letter-puzzle-actions>div,.letter-select-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}

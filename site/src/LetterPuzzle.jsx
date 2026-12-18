@@ -27,7 +27,7 @@ export default function LetterPuzzle(){
   if(r.left<b.left||r.right>b.right)el.scrollLeft+=(r.left+r.right-b.left-b.right)/2;
  },[selected]);
  return <section className="letter-puzzle" aria-labelledby={uid+'-title'}>
-  <div className="letter-puzzle-heading"><h2 id={uid+'-title'}>Wordplay.</h2><p>Tap the rectangles to rotate them. Find the word in the red space.</p></div>
+  <div className="letter-puzzle-heading"><h2 id={uid+'-title'}>Wordplay.</h2><p>Tap the rectangles to rotate them. Find the word in the black space.</p></div>
   <div className="letter-board-scroll" ref={board}>
    <svg className={'letter-board'+(puzzle.word.length>3?' long-word':'')+(solved?' is-solved':'')} viewBox={'0 0 '+puzzle.width+' '+puzzle.height} style={{'--word-width':puzzle.width+'px'}} role="group" aria-label="Rotating negative-space word puzzle">
     <defs><clipPath id={clip}><rect {...puzzle.field}/></clipPath></defs>
