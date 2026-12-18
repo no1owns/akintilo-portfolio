@@ -1,4 +1,5 @@
 import LinkArrow from './LinkArrow.jsx';
+import LetterPuzzle from './LetterPuzzle.jsx';
 import ExperienceTimeline from './ExperienceTimeline.jsx';
 import {FlowGame,FormFitGame} from './HeroGames.jsx';
 import {MindInMotion,CareerTimeline,ExploreScroll} from './AboutExperience.jsx';
@@ -1003,7 +1004,7 @@ function ContactForm(){
     <p className="form-hint">Opens your email app with this filled in, addressed to me.</p>
   </form>;
 }
-function Contact(){return <section className="simple-page"><p className="eyebrow">Contact</p><h1>Have something<br/>in mind?</h1><ContactForm/>{settings.contactUrl&&<a className="text-link" href={safeURL(settings.contactUrl)} onClick={()=>track('contact_click',{method:'external'})}>Or get in touch <Arrow/></a>}</section>;}
+function Contact(){return <section className="simple-page contact-page"><p className="eyebrow">Contact</p><h1>Have something<br/>in mind?</h1><div className="contact-page-layout"><div className="contact-copy"><ContactForm/>{settings.contactUrl&&<a className="text-link" href={safeURL(settings.contactUrl)} onClick={()=>track('contact_click',{method:'external'})}>Or get in touch <Arrow/></a>}</div><LetterPuzzle/></div></section>;}
 // Unlisted page (not in main nav) for sharing a direct link -- see docs/portfolio-decisions.md.
 // Always noindex regardless of settings.siteUrl and excluded from sitemap.xml (scripts/prerender.mjs).
 function Reel(){

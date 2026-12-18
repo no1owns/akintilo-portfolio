@@ -9,6 +9,7 @@ A project-led portfolio for brand, creative direction, digital experiences and e
 | [site/AGENTS.md](site/AGENTS.md) | Standing development and design instructions |
 | [Content management](docs/content-management.md) | Projects, collections, experiments, taxonomy and publishing |
 | [Asset management](docs/asset-management.md) | Import, provenance, curation, optimization and replacement |
+| [CHANGELOG.md](CHANGELOG.md) | Dated releases, deployment evidence, pending PRs and QA handoff |
 | [ROADMAP.md](ROADMAP.md) | Current priorities, followed by historical milestones |
 | [Portfolio decisions](docs/portfolio-decisions.md) | Historical decision log, newest first |
 | [Launch checklist](docs/launch-checklist.md) | Release and QA acceptance checks |
@@ -53,7 +54,7 @@ Static output is site/dist/client. The build prerenders published routes, compat
 
 The repository is no1owns/akintilo-portfolio. The configured production URL is https://akintilo.com. On December 11, 2026 the owner moved the custom domain to GitHub Pages and reported successful DNS validation and access on a phone. GoDaddy temporary (302) forwarding from preview.akintilo.com is configured; HTTPS and deep-link preservation require verification. The legacy work.akintilo.com remains unchanged. No portfolio media depends on either legacy host. See the migration record for rollback and future staging.
 
-Pushes to main trigger the live GitHub Pages deployment. Pull requests run a build and tests and attach a downloadable static preview artifact, not a hosted preview. Download and serve that artifact locally to review. Never describe a PR build as a live deployment.
+Pushes to main trigger the live GitHub Pages deployment. Pull requests run a build and tests and attach a downloadable static preview artifact, not a hosted preview. Download and serve that artifact locally to review. Never describe a PR build as a live deployment. Maintain [CHANGELOG.md](CHANGELOG.md) in each user-visible change and reconcile deployment evidence following its update protocol.
 
 GitHub Pages must serve at the domain root. Follow docs/production-migration.md for custom domain, canonical URL, sitemap, HTTPS, legacy paths and rollback. A blank siteUrl intentionally suppresses indexing. Check current settings before release.
 

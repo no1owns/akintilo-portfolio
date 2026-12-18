@@ -1,5 +1,9 @@
 # Portfolio decisions log
 
+## 2026-12-17: Contact negative-space word puzzle
+
+Ayo chose Contact for an original rotating-rectangle type puzzle: the colored field itself becomes the letters, while cutouts rotate in place to define their negative space. Start with HI and HELLO; retain the form as the primary action, with independent controls and responsive layout.
+
 ## 2026-12-17: Interactive Experience timeline
 
 The Experience page keeps the complete existing role list, preceded by a year-level career map. The visitor can scrub or step between years and choose company duration tracks to jump to their documented ranges. Concurrent roles stay separate; all original period labels and verified portfolio destinations remain available. The map does not infer missing months.
