@@ -1,4 +1,5 @@
 import LinkArrow from './LinkArrow.jsx';
+import {FlowGame,FormFitGame} from './HeroGames.jsx';
 import {MindInMotion,CareerTimeline,ExploreScroll} from './AboutExperience.jsx';
 import {experimentLinks} from './experimentLinks.js';
 import React, {useState, useEffect, useRef, useLayoutEffect, useId, useContext, createContext} from 'react';
@@ -846,10 +847,11 @@ function ExperimentCard({e}){
 // (not a homepage section) so it reads as its own destination, equal footing with Work.
 function ExperimentsPage(){
   return <>
-    <header className="project-intro">
-      <p className="eyebrow">Experiments</p>
-      <h1>Things I build<br/>when no one's<br/>watching.</h1>
-      <p className="summary">AI-assisted tools, games, and workflows outside client work — some live, some in progress.</p>
+    <header className="project-intro experiments-hero">
+      <div className="hero-copy"><p className="eyebrow">Experiments</p>
+      <h1>Things I build when no one's watching.</h1>
+      <p className="summary">AI-assisted tools, games, and workflows outside client work — some live, some in progress.</p></div>
+      <FlowGame/>
     </header>
     {experiments.length>0
       ? <div className="experiment-grid">{experiments.map(e=><ExperimentCard key={e.slug} e={e}/>)}</div>
@@ -943,7 +945,7 @@ function Home(){
     else if(typeof document.startViewTransition==='function'){document.startViewTransition(()=>{flushSync(()=>setSelection(next));});}
     else {captureRects();setSelection(next);}
   };
-  return <div ref={ref}><section className="hero" data-reveal><HeroLineField/><h1>{settings.headline}</h1><p>{settings.intro}</p><a className="hero-link" href="#work">Explore work <Arrow/></a><div className="hero-actions-secondary"><a className="hero-link-secondary" href="/resume" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><a className="hero-link-secondary" href="/about">About my approach <Arrow/></a></div></section><section id="work" className="work" data-reveal><h2>Explore work</h2><div className="filter-modes" role="group" aria-label="Browse work by">{['Capability','Company'].map(m=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>select(m,['Selected','All'].includes(choice)?choice:'Selected')}>{m}</button>)}</div><div className="filters work-filters" role="group" aria-label={mode==='Company'?'Filter by company':'Filter by capability'}>{options.map(([id,label])=><button type="button" key={id} aria-pressed={id===choice} className={id===choice?'active':''} aria-controls="work-grid" onClick={()=>select(mode,id)}>{label}</button>)}</div><div id="work-grid" ref={gridRef} className={`project-grid columns-${settings.gridColumns||'2'} gap-${settings.gridGap||'comfortable'}`}>{visible.map(p=><Card key={p.slug} p={p}/>)}</div>{!visible.length&&<p className="work-empty-hint">No projects in this selection.</p>}</section><Recommendations items={recommendations.filter(r=>r.homepage).slice(0,3)} label="What colleagues say"/><ExploreScroll home/></div>;
+  return <div ref={ref}><section className="hero hero-with-game" data-reveal><div className="hero-copy"><h1>{settings.headline}</h1><p>{settings.intro}</p><a className="hero-link" href="#work">Explore work <Arrow/></a><div className="hero-actions-secondary"><a className="hero-link-secondary" href="/resume" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><a className="hero-link-secondary" href="/about">About my approach <Arrow/></a></div></div><FormFitGame/></section><section id="work" className="work" data-reveal><h2>Explore work</h2><div className="filter-modes" role="group" aria-label="Browse work by">{['Capability','Company'].map(m=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>select(m,['Selected','All'].includes(choice)?choice:'Selected')}>{m}</button>)}</div><div className="filters work-filters" role="group" aria-label={mode==='Company'?'Filter by company':'Filter by capability'}>{options.map(([id,label])=><button type="button" key={id} aria-pressed={id===choice} className={id===choice?'active':''} aria-controls="work-grid" onClick={()=>select(mode,id)}>{label}</button>)}</div><div id="work-grid" ref={gridRef} className={`project-grid columns-${settings.gridColumns||'2'} gap-${settings.gridGap||'comfortable'}`}>{visible.map(p=><Card key={p.slug} p={p}/>)}</div>{!visible.length&&<p className="work-empty-hint">No projects in this selection.</p>}</section><Recommendations items={recommendations.filter(r=>r.homepage).slice(0,3)} label="What colleagues say"/><ExploreScroll home/></div>;
 }
 // Optional, CMS-editable case-study brief (2026-10) -- every field is independently
 // optional and renders no label/heading when empty, so existing project JSON without

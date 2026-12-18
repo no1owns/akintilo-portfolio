@@ -48,3 +48,21 @@
  .mind-reset{right:12px;font-size:12px}
  .mind-controls button{font-size:12px;padding-inline:8px}
 }
+
+/* Brief, viewport-triggered illustration movement; no motion on the text or arrow. */
+.explore-illustration{overflow:hidden}
+.explore-illustration rect,.explore-illustration circle{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .explore-panel.is-visible.work .explore-illustration rect{animation:explore-work 2.9s ease-in-out 1 both;animation-delay:calc(var(--i)*65ms)}
+ .explore-panel.is-visible.experience .explore-illustration circle{animation:explore-experience 3.1s ease-in-out 1 both;animation-delay:calc(var(--i)*110ms)}
+ .explore-panel.is-visible.lab .explore-illustration circle{animation:explore-lab 2.7s ease-in-out 1 both;animation-delay:calc(var(--i)*70ms)}
+ .explore-panel:hover.work .explore-illustration rect,.explore-panel:focus-visible.work .explore-illustration rect{animation:explore-work-hover 2.4s ease-in-out 1 both;animation-delay:calc(var(--i)*50ms)}
+ .explore-panel:hover.experience .explore-illustration circle,.explore-panel:focus-visible.experience .explore-illustration circle{animation:explore-experience-hover 2.4s ease-in-out 1 both;animation-delay:calc(var(--i)*90ms)}
+ .explore-panel:hover.lab .explore-illustration circle,.explore-panel:focus-visible.lab .explore-illustration circle{animation:explore-lab-hover 2.1s ease-in-out 1 both;animation-delay:calc(var(--i)*45ms)}
+ @keyframes explore-work{0%,100%{scale:1;translate:0}50%{scale:.83;translate:0 -5px}}
+ @keyframes explore-work-hover{0%,100%{scale:1;translate:0}50%{scale:.78;translate:0 7px}}
+ @keyframes explore-experience{0%,100%{scale:1;translate:0}50%{scale:1.12;translate:0 -7px}}
+ @keyframes explore-experience-hover{0%,100%{scale:1;translate:0}50%{scale:.8;translate:0 10px}}
+ @keyframes explore-lab{0%,100%{scale:1}50%{scale:.3}}
+ @keyframes explore-lab-hover{0%,100%{scale:1}50%{scale:1.35}}
+}

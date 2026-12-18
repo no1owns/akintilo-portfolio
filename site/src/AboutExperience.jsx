@@ -49,7 +49,9 @@ export function ExploreScroll({home=false}){
   const measure=()=>{frame=0;const next={canPrev:el.scrollLeft>2,canNext:el.scrollLeft+el.clientWidth<el.scrollWidth-2};setPosition(old=>old.canPrev===next.canPrev&&old.canNext===next.canNext?old:next)};
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure)};
   const ro=new ResizeObserver(schedule);ro.observe(el);ro.observe(row);el.addEventListener('scroll',schedule,{passive:true});schedule();
-  return()=>{cancelAnimationFrame(frame);ro.disconnect();el.removeEventListener('scroll',schedule)};
+  const motion=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('is-visible',entry.isIntersecting)),{threshold:.25}):null;
+  Array.from(row.children).forEach(card=>motion?.observe(card));
+  return()=>{cancelAnimationFrame(frame);ro.disconnect();motion?.disconnect();el.removeEventListener('scroll',schedule)};
  },[]);
  const go=direction=>{
   const el=rail.current,row=track.current;if(!el||!row)return;
@@ -64,7 +66,7 @@ export function ExploreScroll({home=false}){
     <div className="explore-controls"><button type="button" aria-label="Previous exploration card" aria-controls={id+'-rail'} disabled={!position.canPrev} onClick={()=>go(-1)}><LinkArrow direction="left"/></button><button type="button" aria-label="Next exploration card" aria-controls={id+'-rail'} disabled={!position.canNext} onClick={()=>go(1)}><LinkArrow direction="right"/></button></div>
    </div>
    <div className="explore-window" id={id+'-rail'} ref={rail} tabIndex={0} role="region" aria-label="Scrollable exploration cards" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}}}>
-    <div className="explore-track" ref={track}>{exploreItems.map(([label,title,url,kind],i)=><a key={kind} className={'explore-panel '+kind} href={home&&kind==='work'?'#work':url}><span className="explore-label">0{i+1} / {label}</span><svg viewBox="0 0 300 120" aria-hidden="true">{kind==='work'?Array.from({length:9},(_,j)=><rect key={j} x={72+j*10} y={17+j*2} width="90" height="76" fill="none" stroke="currentColor" transform={'rotate('+(j*5-20)+' 150 60)'}/>):kind==='experience'?Array.from({length:7},(_,j)=><circle key={j} cx={55+j*29} cy={60+Math.sin(j)*25} r={8+j*2} stroke="currentColor" fill="none"/>):Array.from({length:60},(_,j)=><circle key={j} cx={72+j%10*17} cy={15+Math.floor(j/10)*17} r={2+Math.abs(Math.sin(j*.4))*4} fill="currentColor"/>)}</svg><strong>{title}</strong><LinkArrow className="explore-arrow"/></a>)}</div>
+    <div className="explore-track" ref={track}>{exploreItems.map(([label,title,url,kind],i)=><a key={kind} className={'explore-panel '+kind} href={home&&kind==='work'?'#work':url}><span className="explore-label">0{i+1} / {label}</span><svg className="explore-illustration" viewBox="0 0 300 120" aria-hidden="true">{kind==='work'?Array.from({length:9},(_,j)=><rect key={j} style={{'--i':j}} x={72+j*10} y={17+j*2} width="90" height="76" fill="none" stroke="currentColor" transform={'rotate('+(j*5-20)+' 150 60)'}/>):kind==='experience'?Array.from({length:7},(_,j)=><circle key={j} style={{'--i':j}} cx={55+j*29} cy={60+Math.sin(j)*25} r={8+j*2} stroke="currentColor" fill="none"/>):Array.from({length:60},(_,j)=><circle key={j} style={{'--i':j%10+Math.floor(j/10)}} cx={72+j%10*17} cy={15+Math.floor(j/10)*17} r={2+Math.abs(Math.sin(j*.4))*4} fill="currentColor"/>)}</svg><strong>{title}</strong><LinkArrow className="explore-arrow"/></a>)}</div>
    </div>
   </div>
  </section>
