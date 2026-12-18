@@ -1,6 +1,6 @@
 # Portfolio development instructions
 
-The current portfolio is the primary source of truth. Read the root [README](../README.md), [content guide](../docs/content-management.md), [asset guide](../docs/asset-management.md), and the current section of [ROADMAP](../ROADMAP.md) before changing content or presentation. Historical audits describe earlier snapshots and do not supersede current code or Ayo's explicit decisions.
+The current portfolio is the primary source of truth. Read the root [README](../README.md), [CHANGELOG](../CHANGELOG.md), [content guide](../docs/content-management.md), [asset guide](../docs/asset-management.md), and the current section of [ROADMAP](../ROADMAP.md) before changing content or presentation. Historical audits describe earlier snapshots and do not supersede current code or Ayo's explicit decisions.
 
 Run the local server yourself and open the preview in the browser available to this environment. Do not give the user server-start instructions when you can run it.
 
@@ -23,6 +23,7 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - All published creative media must be locally hosted in this repository, with no runtime dependency on the retired Adobe Portfolio or work.akintilo.com. External links to actual independent tools are intentional exceptions, not portfolio hosting dependencies.
 - Use original, permitted artwork; retain asset provenance, meaningful alt text and actual dimensions. Avoid duplicate images and unintentional crops. Do not commit confidential material, secrets, or private client data even as unpublished content.
 - Project and experiment cards should have native, keyboard-accessible primary links; experiment detail takes priority over live tool and source. Secondary actions remain independent. Concepts without a destination are not fake links.
+- For every user-visible change, fix or durable workflow update, update [CHANGELOG.md](../CHANGELOG.md) under Unreleased in the same PR. Record the scope, approval, checks, outstanding device QA and PR reference; after successful deployment record the dated release and Actions evidence using the changelog update protocol. Never report a build, merge or responsive emulation as a verified live device test.
 - Work on a branch and PR; main deploys the production website at akintilo.com. preview.akintilo.com is a temporary compatibility redirect, not a staging deployment. PR builds are downloadable artifacts, not hosted previews. Do not merge, change DNS or retire legacy sites without explicit approval. Verify actual build/test results and distinguish browser QA from source review.
 - Update the relevant content/asset guide for schema or workflow changes, ROADMAP for open work, and portfolio-decisions for durable decisions. Do not rewrite historical findings as if they were new.
 
@@ -49,3 +50,5 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - Ayo's review of the deployed games: the visual treatment is too boxy; make the fields feel like freeform artworks integrated with the editorial page, without visible enclosing panels or rigid grids. Preserve invisible canvas bounds and clearly separate text.
 
 - Experience (/resume) adds a user-controlled year scrubber and duration tracks. Keep all published roles, titles and exact date labels visible below the interaction, distinguish overlapping roles, use year-level ranges rather than invented precise dates, and link only verified existing work destinations.
+
+- 2026-12-17: Main Work grid must always remain visible, including mobile Safari and slow or unsupported observers. Never attach a scroll-reveal opacity gate to the whole work section.

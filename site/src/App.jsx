@@ -749,7 +749,7 @@ function useReveal(){
   const ref=useRef(null);
   useEffect(()=>{
     const root=ref.current;
-    if(!root||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!root||typeof IntersectionObserver==='undefined'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const targets=Array.from(root.querySelectorAll('[data-reveal]'));
     if(!targets.length)return;
     const vh=window.innerHeight;
@@ -757,7 +757,7 @@ function useReveal(){
     targets.forEach(el=>{if(el.getBoundingClientRect().top<vh)el.classList.add('is-visible');else pending.push(el);});
     root.classList.add('js-enhanced');
     if(!pending.length)return;
-    const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:0.15});
+    const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:0});
     pending.forEach(el=>observer.observe(el));
     return()=>observer.disconnect();
   },[]);
@@ -947,7 +947,7 @@ function Home(){
     else if(typeof document.startViewTransition==='function'){document.startViewTransition(()=>{flushSync(()=>setSelection(next));});}
     else {captureRects();setSelection(next);}
   };
-  return <div ref={ref}><section className="hero hero-with-game" data-reveal><div className="hero-copy"><h1>{settings.headline}</h1><p>{settings.intro}</p><a className="hero-link" href="#work">Explore work <Arrow/></a><div className="hero-actions-secondary"><a className="hero-link-secondary" href="/resume" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><a className="hero-link-secondary" href="/about">About my approach <Arrow/></a></div></div><FormFitGame/></section><section id="work" className="work" data-reveal><h2>Explore work</h2><div className="filter-modes" role="group" aria-label="Browse work by">{['Capability','Company'].map(m=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>select(m,['Selected','All'].includes(choice)?choice:'Selected')}>{m}</button>)}</div><div className="filters work-filters" role="group" aria-label={mode==='Company'?'Filter by company':'Filter by capability'}>{options.map(([id,label])=><button type="button" key={id} aria-pressed={id===choice} className={id===choice?'active':''} aria-controls="work-grid" onClick={()=>select(mode,id)}>{label}</button>)}</div><div id="work-grid" ref={gridRef} className={`project-grid columns-${settings.gridColumns||'2'} gap-${settings.gridGap||'comfortable'}`}>{visible.map(p=><Card key={p.slug} p={p}/>)}</div>{!visible.length&&<p className="work-empty-hint">No projects in this selection.</p>}</section><Recommendations items={recommendations.filter(r=>r.homepage).slice(0,3)} label="What colleagues say"/><ExploreScroll home/></div>;
+  return <div ref={ref}><section className="hero hero-with-game" data-reveal><div className="hero-copy"><h1>{settings.headline}</h1><p>{settings.intro}</p><a className="hero-link" href="#work">Explore work <Arrow/></a><div className="hero-actions-secondary"><a className="hero-link-secondary" href="/resume" onClick={()=>track('experience_click',{destination:'/resume'})}>View experience <Arrow/></a><a className="hero-link-secondary" href="/about">About my approach <Arrow/></a></div></div><FormFitGame/></section><section id="work" className="work"><h2>Explore work</h2><div className="filter-modes" role="group" aria-label="Browse work by">{['Capability','Company'].map(m=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>select(m,['Selected','All'].includes(choice)?choice:'Selected')}>{m}</button>)}</div><div className="filters work-filters" role="group" aria-label={mode==='Company'?'Filter by company':'Filter by capability'}>{options.map(([id,label])=><button type="button" key={id} aria-pressed={id===choice} className={id===choice?'active':''} aria-controls="work-grid" onClick={()=>select(mode,id)}>{label}</button>)}</div><div id="work-grid" ref={gridRef} className={`project-grid columns-${settings.gridColumns||'2'} gap-${settings.gridGap||'comfortable'}`}>{visible.map(p=><Card key={p.slug} p={p}/>)}</div>{!visible.length&&<p className="work-empty-hint">No projects in this selection.</p>}</section><Recommendations items={recommendations.filter(r=>r.homepage).slice(0,3)} label="What colleagues say"/><ExploreScroll home/></div>;
 }
 // Optional, CMS-editable case-study brief (2026-10) -- every field is independently
 // optional and renders no label/heading when empty, so existing project JSON without
