@@ -1,5 +1,9 @@
 # Portfolio decisions log
 
+## 2026-12-17: Freeform hero refinement
+
+Initial live review found the playable heroes too boxy. Remove visual panel framing and rigid dot grids while maintaining the responsive, clipped simulation region; use organically curved Flow paths and asymmetric Form & Fit arrangements, with the controls placed below the artwork.
+
 ## 2026-12-17: Playable editorial heroes and exploration rail
 
 Ayo selected Flow for Experiments and Form & Fit for the home Work page. Each original microgame occupies a bounded, responsive field separate from text, with optional play, reset, accessible alternatives, and reduced-motion support. Keep project navigation and case studies independent of gameplay. The shared Keep Exploring rail has three cards, native horizontal scroll controls, and short, viewport-triggered geometric illustration animation; no Play card or vertical scroll lock.
