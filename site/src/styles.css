@@ -522,3 +522,6 @@ footer .present-toggle{border:0;padding:0;color:var(--text-secondary)}
 @media(max-width:900px){.aohero-inner{flex-direction:column;align-items:stretch}.aohero-copy{flex-basis:auto}.aohero-module{flex:none;width:100%}}
 @media(max-width:560px){.aohero{border-radius:6px}.aohero-copy p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.aohero-grid{animation:none}.aohero-ring{animation:none}.aohero-caret{animation:none}}
+
+/* Primary portfolio content must not depend on a scroll-observer reveal. */
+#work.work{opacity:1;visibility:visible;transform:none}

@@ -47,3 +47,5 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - Ayo's review of the deployed games: the visual treatment is too boxy; make the fields feel like freeform artworks integrated with the editorial page, without visible enclosing panels or rigid grids. Preserve invisible canvas bounds and clearly separate text.
 
 - Experience (/resume) adds a user-controlled year scrubber and duration tracks. Keep all published roles, titles and exact date labels visible below the interaction, distinguish overlapping roles, use year-level ranges rather than invented precise dates, and link only verified existing work destinations.
+
+- 2026-12-17: Main Work grid must always remain visible, including mobile Safari and slow or unsupported observers. Never attach a scroll-reveal opacity gate to the whole work section.
