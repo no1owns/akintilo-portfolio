@@ -314,6 +314,31 @@ button.guide-sheet:focus-visible{outline:2px solid var(--focus);outline-offset:4
 /* Campaign ecosystem (2026-12). */
 .ecosystem{display:grid;gap:44px}
 .ecosystem-label{margin:0 0 14px}
+/* Lyft "Portfolio Composer" layouts (2026-12, Lyft-only). Shared frame chrome mirrors
+   .scene-browser's white-card treatment; each variant only differs in how frames are
+   positioned/cropped -- see LyftComposition in App.jsx. */
+.lyft-comp{margin:0}
+.lyft-comp-frame{display:block;width:100%;height:100%;padding:0;margin:0;border:0;background:#fff;border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:0 1px 2px rgba(22,34,48,.08),0 22px 44px -22px rgba(22,34,48,.4)}
+.lyft-comp-frame:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.lyft-comp-frame .img-media,.lyft-comp-frame .img-fallback{width:100%;height:100%;display:block}
+.lyft-comp-overlap{position:relative;padding:0 48px 64px 0}
+.lyft-comp-overlap .is-desktop{aspect-ratio:8/5}
+.lyft-comp-overlap .is-mobile{position:absolute;right:0;bottom:0;width:38%;aspect-ratio:9/18;border-radius:18px}
+@media(max-width:640px){.lyft-comp-overlap{padding:0;display:grid;gap:16px}.lyft-comp-overlap .is-mobile{position:static;width:55%;margin-inline:auto}}
+.lyft-comp-sequence{position:relative;border-radius:10px;overflow:hidden;padding:clamp(28px,5vw,56px)}
+.lyft-comp-sequence-bg{position:absolute;inset:-5%;z-index:0}
+.lyft-comp-sequence-bg .img-media,.lyft-comp-sequence-bg .img-fallback{width:100%;height:100%;object-fit:cover;filter:blur(40px) saturate(1.1);transform:scale(1.1)}
+.lyft-comp-sequence::after{content:"";position:absolute;inset:0;z-index:0;background:rgba(80,61,245,.45)}
+.lyft-comp-sequence-frames{position:relative;z-index:1;display:flex;gap:20px;justify-content:center}
+.lyft-comp-frame.is-sequence{flex:1 1 0;max-width:240px;aspect-ratio:9/17;border-radius:16px}
+@media(max-width:640px){.lyft-comp-sequence-frames{gap:10px}.lyft-comp-frame.is-sequence{border-radius:10px}}
+.lyft-comp-angled{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.lyft-comp-frame.is-angled{height:auto;background:none;box-shadow:none;border-radius:0;cursor:zoom-in}
+.lyft-comp-frame.is-angled .img-media{width:100%;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 1px 2px rgba(22,34,48,.08),0 22px 44px -22px rgba(22,34,48,.4)}
+.lyft-comp-angled>:nth-child(2n){margin-top:48px}
+@media(max-width:640px){.lyft-comp-angled{grid-template-columns:1fr;gap:20px}.lyft-comp-angled>:nth-child(2n){margin-top:0}}
+.lyft-comp-contactsheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.lyft-comp-frame.is-contactsheet{aspect-ratio:4/3}
 /* Presentation sequence (2026-12). */
 .presentation{display:grid;gap:28px}
 .presentation-featured{display:grid;gap:32px;max-width:1200px;width:100%;margin:0 auto}
@@ -344,8 +369,10 @@ footer .present-toggle{border:0;padding:0;color:var(--text-secondary)}
 @media(max-width:560px){.presentation-toolbar{justify-content:flex-end;gap:10px;align-items:center}.presentation-mode-hint{display:none}.present-view .presentation-sequence{gap:28px}}
 /* Back to Selected Work (2026-12): first link on every case study. The eyebrow links get
    room between them so the arrows don't run into the next label. */
-.project-intro>a.eyebrow{margin-right:32px}
-.project-intro .back-link span{margin-right:.6em}
+/* Align inline-flex links to the same line box, regardless of SVG baseline.
+   Equal icon sizes and line heights also keep collection links on the same row. */
+.project-intro>a.eyebrow{display:inline-flex;align-items:center;vertical-align:middle;gap:.65em;line-height:1.4;margin:0 32px 0 0}
+.project-intro>a.eyebrow :is(.arrow,.link-arrow){flex:0 0 1.25em;width:1.25em;height:1.25em;margin:0;vertical-align:middle}
 @media(max-width:560px){.project-intro>a.eyebrow{display:flex;margin:0 0 12px}}
 
 /* Experiment cards: one semantic primary link stretches across the card. A second
@@ -520,5 +547,8 @@ footer .present-toggle{border:0;padding:0;color:var(--text-secondary)}
 @media(max-width:900px){.aohero-inner{flex-direction:column;align-items:stretch}.aohero-copy{flex-basis:auto}.aohero-module{flex:none;width:100%}}
 @media(max-width:560px){.aohero{border-radius:6px}.aohero-copy p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.aohero-grid{animation:none}.aohero-ring{animation:none}.aohero-caret{animation:none}}
+
+/* Primary portfolio content must not depend on a scroll-observer reveal. */
+#work.work{opacity:1;visibility:visible;transform:none}
 
 .preview{padding:32px;max-width:1100px;margin:auto}.preview h1{font-size:48px;line-height:1.05}.preview .summary{font-size:23px}.preview p{white-space:pre-line}.preview img{max-width:100%}.preview h2{margin-top:32px}.preview .gallery.layout-bento{display:block;columns:3;column-gap:24px}.preview .gallery.layout-bento figure{break-inside:avoid;margin:0 0 24px}.preview .gallery.layout-bento figure[data-size="wide"]{column-span:all}

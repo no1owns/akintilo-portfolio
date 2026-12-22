@@ -28,48 +28,92 @@
       "spacing": "generous"
     },
     {
-      "type": "gallery",
-      "title": "",
-      "columns": "2",
+      "type": "lyftComposition",
+      "variant": "overlap",
       "spacing": "regular",
+      "caption": "The AAAE webinar landing page and the GBTA event invite, framed together as desktop and mobile placements.",
       "images": [
         {
-          "image": "/media/lyft/lyft-landing-thankyou-sand.webp",
-          "width": 1440,
-          "height": 1477,
-          "alt": "A Lyft Business webinar thank-you landing page with a sand-toned illustrated cityscape, the headline \"Thank you!\", and a related-webinars section below",
-          "caption": ""
+          "image": "/media/lyft/lyft-email-aaae-conference.webp",
+          "width": 1253,
+          "height": 1980,
+          "alt": "A Lyft Business landing page promoting Lyft's presence at the AAAE conference, with a photo of travelers moving through an airport-style scene and the headline \"Two-line is an ideal headline\""
         },
         {
-          "image": "/media/lyft/lyft-landing-thankyou-purple.webp",
-          "width": 1440,
-          "height": 1251,
-          "alt": "A purple color treatment of the same Lyft Business webinar thank-you landing page, with the same \"Thank you!\" headline and related-webinars section",
-          "caption": ""
+          "image": "/media/lyft/lyft-email-reliable-ride.webp",
+          "width": 358,
+          "height": 2516,
+          "alt": "The same campaign's GBTA event invite page, \"Great things start with a reliable ride,\" shown at mobile width with a Register Now button",
+          "reviewedRatio": true
         }
-      ],
-      "layout": "justified"
+      ]
     },
     {
-      "type": "gallery",
-      "title": "",
+      "type": "lyftComposition",
+      "variant": "sequence",
       "spacing": "regular",
-      "layout": "justified",
+      "caption": "Scrolling through the GBTA event page \u2014 headline, meet-the-team and session details, then the registration form.",
       "images": [
         {
           "image": "/media/lyft/lyft-email-reliable-ride.webp",
           "width": 358,
           "height": 2516,
-          "alt": "A narrow Lyft Business event-invite email, \"Great things start with a reliable ride,\" with a Register Now button and a sidebar listing conference activities, a speaker session, and two speaker photos",
-          "caption": "",
+          "alt": "A Lyft Business GBTA event-invite landing page, \"Great things start with a reliable ride,\" with a sidebar listing conference activities, a speaker session, and two speaker photos",
+          "reviewedRatio": true
+        }
+      ]
+    },
+    {
+      "type": "lyftComposition",
+      "variant": "angled",
+      "spacing": "regular",
+      "caption": "Two color treatments of the webinar thank-you page, tested side by side.",
+      "images": [
+        {
+          "image": "/media/lyft/lyft-landing-thankyou-sand.webp",
+          "width": 1440,
+          "height": 1477,
+          "alt": "A Lyft Business webinar thank-you landing page with a sand-toned illustrated cityscape, the headline \"Thank you!\", and a related-webinars section below"
+        },
+        {
+          "image": "/media/lyft/lyft-landing-thankyou-purple.webp",
+          "width": 1440,
+          "height": 1251,
+          "alt": "A purple color treatment of the same Lyft Business webinar thank-you landing page, with the same \"Thank you!\" headline and related-webinars section"
+        }
+      ]
+    },
+    {
+      "type": "lyftComposition",
+      "variant": "contactSheet",
+      "spacing": "regular",
+      "caption": "The launch campaign at a glance \u2014 event invites, webinar page, and thank-you variants.",
+      "images": [
+        {
+          "image": "/media/lyft/lyft-email-reliable-ride.webp",
+          "width": 358,
+          "height": 2516,
+          "alt": "The GBTA event invite landing page, \"Great things start with a reliable ride\"",
+          "focus": "50% 22%",
           "reviewedRatio": true
         },
         {
           "image": "/media/lyft/lyft-email-aaae-conference.webp",
           "width": 1253,
           "height": 1980,
-          "alt": "A Lyft Business email promoting Lyft's presence at the AAAE conference, with a photo of travelers moving through an airport-style scene, session details for \"Anticipating Tomorrow's Trends,\" a booth number, and a promo code",
-          "caption": ""
+          "alt": "The AAAE webinar landing page, \"Two-line is an ideal headline\""
+        },
+        {
+          "image": "/media/lyft/lyft-landing-thankyou-sand.webp",
+          "width": 1440,
+          "height": 1477,
+          "alt": "The sand-toned color treatment of the webinar thank-you page"
+        },
+        {
+          "image": "/media/lyft/lyft-landing-thankyou-purple.webp",
+          "width": 1440,
+          "height": 1251,
+          "alt": "The purple color treatment of the webinar thank-you page"
         }
       ]
     },

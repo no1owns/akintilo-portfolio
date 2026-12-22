@@ -714,6 +714,85 @@ function AppomniHeroDemo({block}) {
     </figure>
   );
 }
+// Lyft "Portfolio Composer" layouts (2026-12, Lyft-only "lyftComposition" block): four
+// device/grid treatments recreated from Ayo's Figma composition templates, used on the
+// Lyft case study in place of plain two-up galleries for its launch-marketing screenshots.
+// Every image stays a real, unedited capture -- each variant only crops via CSS
+// (object-fit/object-position on the existing Img component), it never distorts or
+// fabricates artwork. Variants: "overlap" (a desktop card with a mobile card overlapping
+// its corner), "sequence" (one tall capture shown through several scroll-depth crops over
+// its own blurred background), "angled" (a staggered grid of full, uncropped pages), and
+// "contactSheet" (an even grid of uniformly cropped thumbnails).
+function LyftComposition({block}) {
+  const images = block.images || [];
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const triggerRef = useRef(null);
+  const open = (event, index) => { triggerRef.current = event.currentTarget; setLightboxIndex(index); };
+  const frame = (im, index, extraClass, style) => (
+    <button type="button" key={index} className={`lyft-comp-frame ${extraClass}`.trim()}
+      aria-label={`View full size: ${imageAccessibleName(im, index + 1, images.length)}`}
+      onClick={(event) => open(event, index)}>
+      <Img src={mediaURL(im.image)} alt={im.alt || ''} loading="lazy" style={{objectFit: 'cover', objectPosition: im.focus || 'top', ...style}} />
+    </button>
+  );
+  let body = null;
+  let viewerImages = images;
+  let viewerIndex = lightboxIndex;
+  if (block.variant === 'overlap' && images.length >= 2) {
+    const [desktop, mobile] = images;
+    body = <div className="lyft-comp-overlap">
+      {frame(desktop, 0, 'is-desktop')}
+      {frame(mobile, 1, 'is-mobile')}
+    </div>;
+  } else if (block.variant === 'sequence' && images.length >= 1) {
+    const source = images[0];
+    const positions = block.positions || [0, 45, 90];
+    viewerImages = [source];
+    viewerIndex = lightboxIndex !== null ? 0 : null;
+    body = <div className="lyft-comp-sequence">
+      <div className="lyft-comp-sequence-bg" aria-hidden="true"><Img src={mediaURL(source.image)} alt="" loading="lazy" /></div>
+      <div className="lyft-comp-sequence-frames">
+        {positions.map((y, i) => (
+          <button type="button" key={i} className="lyft-comp-frame is-sequence"
+            aria-label={`View full size: ${imageAccessibleName(source, 1, 1)}`}
+            onClick={(event) => open(event, 0)}>
+            <Img src={mediaURL(source.image)} alt={i === 0 ? (source.alt || '') : ''} loading="lazy" style={{objectFit: 'cover', objectPosition: `50% ${y}%`}} />
+          </button>
+        ))}
+      </div>
+    </div>;
+  } else if (block.variant === 'angled' && images.length >= 1) {
+    body = <div className="lyft-comp-angled">
+      {images.map((im, i) => (
+        <button type="button" key={i} className="lyft-comp-frame is-angled"
+          aria-label={`View full size: ${imageAccessibleName(im, i + 1, images.length)}`}
+          onClick={(event) => open(event, i)}>
+          <Img src={mediaURL(im.image)} alt={im.alt || ''} width={im.width} height={im.height} loading="lazy" style={{objectFit: 'contain'}} />
+        </button>
+      ))}
+    </div>;
+  } else if (block.variant === 'contactSheet' && images.length >= 1) {
+    body = <div className="lyft-comp-contactsheet">
+      {images.map((im, i) => frame(im, i, 'is-contactsheet'))}
+    </div>;
+  }
+  if (!body) return null;
+  return (
+    <figure className={`lyft-comp lyft-comp-${block.variant}`}>
+      {body}
+      {block.caption && <figcaption>{block.caption}</figcaption>}
+      {viewerIndex !== null && (
+        <Lightbox
+          images={viewerImages}
+          index={viewerIndex}
+          onClose={() => setLightboxIndex(null)}
+          onNavigate={(dir) => setLightboxIndex((c) => (c + dir + viewerImages.length) % viewerImages.length)}
+          restoreFocusRef={triggerRef}
+        />
+      )}
+    </figure>
+  );
+}
 function groupGalleries(blocks){return blocks.reduce((result,block)=>{const previous=result[result.length-1];const layout=block.layout||'bento';const previousLayout=previous?.layout||'bento';if(block.type==='gallery'&&previous?.type==='gallery'&&layout===previousLayout&&!block.title&&!previous.title&&!block.separate&&!block.singleRow&&!previous.singleRow){previous.images=[...(previous.images||[]),...(block.images||[])];return result;}result.push({...block,images:block.images?[...block.images]:block.images});return result;},[]);}
 // Optional anchor (2026-12): a block with `anchor` gets that id, so a link or a legacy redirect can land on a section.
 export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><div key={i} id={b.anchor||undefined} className={`block space-${b.spacing||'regular'} type-${b.type}`}>
@@ -731,6 +810,7 @@ export function Blocks({blocks=[]}){return groupGalleries(blocks).map((b,i)=><di
  {b.type==='ecosystem'&&<Ecosystem block={b}/>}
  {b.type==='presentation'&&<PresentationBlock block={b}/>}
  {b.type==='appomniHeroDemo'&&<AppomniHeroDemo block={b}/>}
+ {b.type==='lyftComposition'&&<LyftComposition block={b}/>}
  {b.type==='guide'&&<GuideViewer block={b}/>}
  {b.type==='videoPair'&&<div className="video-pair">{(b.videos||[]).map((v,j)=>v.image?<PairImage key={j} item={v}/>:<Video key={j} block={v}/>)}</div>}
  {/* Videos in a row (2026-12): two or three films side by side instead of one full-width film each. Same items as videoPair, any count; a row of 3 drops to 2 on a tablet and 1 on a phone. */}
