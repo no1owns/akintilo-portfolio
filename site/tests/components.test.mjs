@@ -113,3 +113,18 @@ test('primary Work content stays visible without a scroll reveal',()=>{
  assert.match(app,/<section id="work" className="work">/);
  assert.doesNotMatch(app,/<section id="work"[^>]*data-reveal/);
 });
+
+test('thumbnail edge sweep is decorative, bounded, and shared by both card types',()=>{
+  assert.match(app,/<ThumbnailFrame className="cover">/);
+  assert.match(app,/<ThumbnailFrame className="experiment-visual">/);
+  const frame=section('ThumbnailFrame');
+  assert.match(frame,/typeof IntersectionObserver==='undefined'\|\|prefersReducedMotion\(\)/);
+  assert.match(frame,/observer\.disconnect\(\)/);
+  assert.match(frame,/\{children\}/);
+  const css=fs.readFileSync(new URL('../src/styles.css',import.meta.url),'utf8');
+  assert.match(css,/\.thumbnail-edge::after\{[^}]*pointer-events:none/);
+  assert.match(css,/mask-composite:exclude/);
+  assert.match(css,/thumbnail-edge-arrive 4\.4s linear both/);
+  assert.match(css,/\.thumbnail-edge::after\{animation:none!important;opacity:0!important\}/);
+  assert.doesNotMatch(css,/animation:thumbnail-edge-[^;\n}]*infinite/);
+});
