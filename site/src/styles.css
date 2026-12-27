@@ -525,3 +525,52 @@ footer .present-toggle{border:0;padding:0;color:var(--text-secondary)}
 
 /* Primary portfolio content must not depend on a scroll-observer reveal. */
 #work.work{opacity:1;visibility:visible;transform:none}
+
+/* Thumbnail edge lighting. The inset, non-interactive ring never changes layout,
+   image crop, link hit areas or content visibility. One sweep on entry; interaction
+   can replay it. No infinite motion and no dependency on the seasonal system. */
+@property --thumbnail-edge-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+.thumbnail-edge{position:relative;isolation:isolate}
+.thumbnail-edge::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(231,224,211,.18);
+}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  .thumbnail-edge::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    border-radius:inherit;padding:2px;opacity:0;
+    --thumbnail-edge-angle:0deg;
+    background:conic-gradient(from var(--thumbnail-edge-angle),
+      transparent 0deg,transparent 258deg,rgba(177,194,177,0) 277deg,
+      rgba(177,194,177,.52) 307deg,rgba(197,184,213,.85) 329deg,
+      rgba(244,232,207,.92) 343deg,rgba(244,232,207,0) 360deg);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+  }
+  .thumbnail-edge.edge-entered::after{animation:thumbnail-edge-arrive 4.4s linear both}
+  .project-card:focus-within .thumbnail-edge::after,
+  .experiment-card:focus-within .thumbnail-edge::after{animation:thumbnail-edge-engage 4.4s linear both}
+  @media (hover:hover) and (pointer:fine){
+    .project-card:hover .thumbnail-edge::after,
+    .experiment-card:hover .thumbnail-edge::after{animation:thumbnail-edge-engage 4.4s linear both}
+  }
+  @keyframes thumbnail-edge-arrive{
+    0%{--thumbnail-edge-angle:0deg;opacity:0}
+    12%,88%{opacity:1}
+    100%{--thumbnail-edge-angle:360deg;opacity:0}
+  }
+  @keyframes thumbnail-edge-engage{
+    0%{--thumbnail-edge-angle:0deg;opacity:0}
+    12%,88%{opacity:1}
+    100%{--thumbnail-edge-angle:360deg;opacity:0}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .thumbnail-edge::after{animation:none!important;opacity:0!important}
+}
