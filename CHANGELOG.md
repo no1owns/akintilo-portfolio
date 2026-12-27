@@ -6,10 +6,15 @@ A concise release and handoff record for Ayo Akintilo's portfolio at [akintilo.c
 
 ## Unreleased
 
-- **Contact Wordplay monochrome refinement:** Ayo requested black letterforms on white negative-space cutouts instead of the original burgundy and cream. Updated artwork, interaction states and instruction copy; added subtle stationary grayscale ink grain on a white paper field so the revealed letters read clearly against the dark page. No game rules or form changes. Pending preview and deployment approval.
+- **Thumbnail edge lighting:** Original portfolio-colored gradient stroke travels around Work, collection, related-project and Experiment thumbnail images. One finite sweep on viewport entry, with hover/focus replay and reduced-motion fallback. Links, image crops, card dimensions, gallery assets and holiday system unchanged. Owner requested implementation; PR checks and visual/device review pending.
 - **Mobile review outstanding:** Ayo reported a missing Work section on iPhone after the freeform hero release. The fix in #90 is deployed; confirmation on the affected device remains pending. Do not treat desktop or responsive emulation as iPhone confirmation.
 
 ## 2026-12-17
+
+### Contact Wordplay monochrome refinement
+**Deployed:** [PR #93](https://github.com/no1owns/akintilo-portfolio/pull/93) · [production workflow succeeded](https://github.com/no1owns/akintilo-portfolio/actions/runs/50219538649) · merge commit `44964a1b`.
+
+- Black letterforms, white negative-space cutouts and subtle stationary grayscale ink texture; game mechanics and contact form unchanged. Live desktop visual QA passed; physical mobile touch review pending.
 
 ### Contact Wordplay and repository handoff
 **Deployed:** [PR #91](https://github.com/no1owns/akintilo-portfolio/pull/91) · [production workflow succeeded](https://github.com/no1owns/akintilo-portfolio/actions/runs/50217478050) · merge commit `2e6b8c34`.
