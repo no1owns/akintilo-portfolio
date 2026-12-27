@@ -54,3 +54,7 @@ Project media galleries default to a **justified photo grid** (Adobe Portfolio s
 - 2026-12-17: Main Work grid must always remain visible, including mobile Safari and slow or unsupported observers. Never attach a scroll-reveal opacity gate to the whole work section.
 
 - Contact Wordplay: Ayo prefers a strictly black-and-white puzzle palette, with black positive letterforms and white rotating cutouts. Keep active/focus states distinguishable without reintroducing color to the puzzle artwork. Black ink should retain subtle grayscale print grain on a white paper field for contrast against the dark portfolio; the white cutouts remain clean and the texture never moves with the rotations.
+
+## Seasonal atmosphere (2026-12-26)
+- Ayo approved the V6 backgrounds and explicitly requested production integration. Decorative seasonal effects live in a separate bounded, aria-hidden, pointer-transparent layer behind all important content. Mask headings, text, links, artwork, and existing interactive game areas; never overlay a card or change game behavior. Scope is Work and Experiments heroes plus Home/About Keep Exploring; no case studies or Contact.
+- Store holiday date rules centrally in `src/seasonal/calendar.js`; use the visitor's local date, no location permission or external calendar requests. Review the movable dates annually; see [seasonal atmosphere](../docs/seasonal-atmosphere.md). Only one effect is active at a time. Motion is finite and reduced-motion visitors see a still treatment.

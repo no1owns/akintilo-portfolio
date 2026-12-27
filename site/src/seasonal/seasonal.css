@@ -1,0 +1,10 @@
+/* A decorative background only. Explicit local stacking context: no document overlay. */
+.seasonal-region { position:relative; isolation:isolate; }
+.seasonal-region > .seasonal-atmosphere,
+.hero.seasonal-region > canvas.seasonal-atmosphere {
+  display:block; position:absolute; inset:0; width:100%; height:100%;
+  z-index:0; pointer-events:none; user-select:none; touch-action:none; opacity:.8;
+}
+.seasonal-region:has(> .seasonal-atmosphere) > :not(.seasonal-atmosphere) { position:relative; z-index:1; }
+.seasonal-region > .seasonal-atmosphere[data-seasonal-theme="kwanzaa"] { opacity:.56; }
+@media print { .seasonal-atmosphere { display:none!important; } }

@@ -1,3 +1,4 @@
+import SeasonalAtmosphere from './seasonal/SeasonalAtmosphere.jsx';
 import LinkArrow from './LinkArrow.jsx';
 import React,{useEffect,useRef,useState,useId} from 'react';
 import './about-experience.css';
@@ -60,7 +61,8 @@ export function ExploreScroll({home=false}){
   const target=direction>0?stops.find(x=>x>el.scrollLeft+2):stops.filter(x=>x<el.scrollLeft-2).at(-1);
   if(target!==undefined)el.scrollTo({left:target,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  };
- return <section className="explore-scroll" aria-labelledby={id+'-title'}>
+ return <section className="explore-scroll seasonal-region" aria-labelledby={id+'-title'}>
+  <SeasonalAtmosphere strength={.7}/>
   <div className="explore-content">
    <div className="explore-heading"><div><p className="eyebrow">Keep exploring</p><h2 id={id+'-title'}>There's always more to explore.</h2></div>
     <div className="explore-controls"><button type="button" aria-label="Previous exploration card" aria-controls={id+'-rail'} disabled={!position.canPrev} onClick={()=>go(-1)}><LinkArrow direction="left"/></button><button type="button" aria-label="Next exploration card" aria-controls={id+'-rail'} disabled={!position.canNext} onClick={()=>go(1)}><LinkArrow direction="right"/></button></div>

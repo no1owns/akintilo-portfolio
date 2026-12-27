@@ -1,5 +1,9 @@
 # Portfolio decisions log
 
+## 2026-12-26: Seasonal atmosphere
+
+Ayo approved the V6 background-only holiday effects and requested production deployment. The calendar and canvas are independent of games, copy and project artwork. Keep text and interaction areas clear, use the visitor’s local date, and select only one theme during overlaps. See [seasonal atmosphere](seasonal-atmosphere.md) for dates, preview controls, and annual maintenance.
+
 ## 2026-12-17: Contact negative-space word puzzle
 
 Ayo chose Contact for an original rotating-rectangle type puzzle: the colored field itself becomes the letters, while cutouts rotate in place to define their negative space. Start with HI and HELLO; retain the form as the primary action, with independent controls and responsive layout.

@@ -6,6 +6,8 @@ A concise release and handoff record for Ayo Akintilo's portfolio at [akintilo.c
 
 ## Unreleased
 
+- **Seasonal atmosphere:** Owner approved V6 background-only treatment and requested build/deployment. Eleven calendar-selected motifs on Work, Experiments, and Keep Exploring (Home/About); no changes to case studies, Contact, imagery or games. Content-safe canvas, four-second motion with static/reduced-motion fallback, explicit date overrides for review and a versioned 2026–2027 movable calendar. Build, PR and physical device verification tracked with the release below.
+
 - **Thumbnail edge lighting:** Original portfolio-colored gradient stroke travels around Work, collection, related-project and Experiment thumbnail images. One finite sweep on viewport entry, with hover/focus replay and reduced-motion fallback. Links, image crops, card dimensions, gallery assets and holiday system unchanged. Owner requested implementation; PR checks and visual/device review pending.
 - **Mobile review outstanding:** Ayo reported a missing Work section on iPhone after the freeform hero release. The fix in #90 is deployed; confirmation on the affected device remains pending. Do not treat desktop or responsive emulation as iPhone confirmation.
 
