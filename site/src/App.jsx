@@ -792,7 +792,26 @@ function prefersReducedMotion(){return window.matchMedia('(prefers-reduced-motio
 // cover image as its poster (cards and share previews keep using the cover image). It
 // does not autoplay for visitors who prefer reduced motion; the controls still play it.
 function HeroVideo({p}){const ref=useRef(null);const [reduce]=useState(()=>typeof window!=='undefined'&&prefersReducedMotion());useEffect(()=>{if(prefersReducedMotion())ref.current?.pause();},[]);return <video ref={ref} className="project-video hero-video" src={mediaURL(p.coverVideo)} poster={mediaURL(p.cover)} width={p.coverWidth} height={p.coverHeight} style={p.coverWidth&&p.coverHeight?{aspectRatio:`${p.coverWidth}/${p.coverHeight}`}:undefined} autoPlay={!reduce} muted loop playsInline controls preload="metadata" aria-label={p.coverAlt}/>;}
-function Card({p,context='grid'}){const onClick=()=>{track(context==='related'?'related_project_click':'project_card_click',{slug:p.slug,title:p.title,category:p.category});};return <article className="project-card" data-slug={p.slug} style={{viewTransitionName:'card-'+p.slug}}><a href={'/'+p.slug} onClick={onClick}><div className="cover"><Img src={mediaURL(p.cardImage||p.cover)} alt={p.cardImageAlt||p.coverAlt||p.title} style={{objectPosition:p.coverPosition||'center'}} loading={p.order<2?'eager':'lazy'}/></div><p className="eyebrow card-eyebrow">{CATEGORY_LABELS[p.category]||p.category}</p><h3>{p.title}</h3><p className="card-company">{p.company}</p>{p.summary&&<p className="card-summary">{p.summary}</p>}<span className="card-view">View case study<Arrow/></span></a></article>;}
+// A single decorative sweep on first viewport entry. The thumbnail and links
+// remain visible and usable even without IntersectionObserver or motion support.
+function ThumbnailFrame({className,children}){
+  const ref=useRef(null);
+  const [sweep,setSweep]=useState(false);
+  useEffect(()=>{
+    const node=ref.current;
+    if(!node||typeof IntersectionObserver==='undefined'||prefersReducedMotion())return;
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=.25)){
+        setSweep(true);
+        observer.disconnect();
+      }
+    },{threshold:.25});
+    observer.observe(node);
+    return()=>observer.disconnect();
+  },[]);
+  return <div ref={ref} className={className+' thumbnail-edge'+(sweep?' edge-entered':'')}>{children}</div>;
+}
+function Card({p,context='grid'}){const onClick=()=>{track(context==='related'?'related_project_click':'project_card_click',{slug:p.slug,title:p.title,category:p.category});};return <article className="project-card" data-slug={p.slug} style={{viewTransitionName:'card-'+p.slug}}><a href={'/'+p.slug} onClick={onClick}><ThumbnailFrame className="cover"><Img src={mediaURL(p.cardImage||p.cover)} alt={p.cardImageAlt||p.coverAlt||p.title} style={{objectPosition:p.coverPosition||'center'}} loading={p.order<2?'eager':'lazy'}/></ThumbnailFrame><p className="eyebrow card-eyebrow">{CATEGORY_LABELS[p.category]||p.category}</p><h3>{p.title}</h3><p className="card-company">{p.company}</p>{p.summary&&<p className="card-summary">{p.summary}</p>}<span className="card-view">View case study<Arrow/></span></a></article>;}
 // Signature interaction (2026-10): the Selected Work grid starts curated to `featured`
 // projects and expands in place to the full category-filtered list. Prefers the View
 // Transitions API (named per card, so the browser morphs position/size itself); falls
@@ -831,7 +850,7 @@ function ExperimentCard({e}){
   const {primary,secondary}=experimentLinks(e);
   const linkProps=(link)=>link.external?{target:'_blank',rel:'noopener noreferrer','aria-label':`${link.label}: ${e.title} (opens in a new tab)`}:{'aria-label':`${link.label}: ${e.title}`};
   return <article className={`experiment-card${primary?' has-destination':''}`}>
-    <div className="experiment-visual">{e.cover?<Img src={mediaURL(e.cover)} alt={e.coverAlt||e.title} style={{objectPosition:e.coverPosition||'center'}}/>:<span className="experiment-format" aria-hidden="true">{e.format}</span>}</div>
+    <ThumbnailFrame className="experiment-visual">{e.cover?<Img src={mediaURL(e.cover)} alt={e.coverAlt||e.title} style={{objectPosition:e.coverPosition||'center'}}/>:<span className="experiment-format" aria-hidden="true">{e.format}</span>}</ThumbnailFrame>
     <div className="experiment-body">
       <span className="experiment-format">{e.format}{e.status&&<span className="experiment-status"> · {e.status}</span>}</span>
       <h3>{e.title}</h3>
